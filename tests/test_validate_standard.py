@@ -318,6 +318,9 @@ class DistributionTests(unittest.TestCase):
 
     def test_visual_contract_sections_report_the_missing_owner(self):
         cases = (
+            ("skills/interface/SKILL.md", "### Consulta unica dos padroes visuais"),
+            ("skills/interface/SKILL.md", "### Conferencia integral em cada passagem"),
+            ("skills/interface/SKILL.md", "### Proposta estrutural quando falta referencia"),
             ("skills/interface/SKILL.md", "### Setup visual por referencia"),
             ("skills/interface/SKILL.md", "### Registro progressivo das decisoes visuais"),
             ("skills/interface/SKILL.md", "### Matriz de composicao e medidas verificaveis"),
@@ -325,6 +328,8 @@ class DistributionTests(unittest.TestCase):
             ("skills/interface/SKILL.md", "### Mapa visual documentado da tela"),
             ("skills/interface/SKILL.md", "### Consulta e justificativa antes da escrita"),
             ("templates/PADRAO_VISUAL.md", "## Setup e decisoes vigentes"),
+            ("templates/PADRAO_VISUAL.md", "## Entrada unica e indice de consulta"),
+            ("templates/PADRAO_VISUAL.md", "### Aplicacao em botoes, campos e colunas"),
             ("templates/PADRAO_VISUAL.md", "## Matriz de composicao"),
             ("templates/PADRAO_VISUAL.md", "## Mapa visual da tela"),
             ("templates/PADRAO_VISUAL.md", "## Medidas e evidencia"),
@@ -347,23 +352,40 @@ class DistributionTests(unittest.TestCase):
 
     def test_visual_contract_routes_cannot_degrade_to_a_generic_skill_link(self):
         cases = (
+            ("skills/interface/SKILL.md", "../../templates/PADRAO_VISUAL.md", "entrada-unica-e-indice-de-consulta"),
+            ("skills/interface/SKILL.md", "../../templates/PADRAO_VISUAL.md", "matriz-de-cobertura"),
+            ("skills/interface/SKILL.md", "../../templates/PADRAO_VISUAL.md", "aplicacao-em-botoes-campos-e-colunas"),
+            ("skills/interface/SKILL.md", "../../templates/PADRAO_VISUAL.md", "mapa-visual-da-tela"),
+            ("skills/analisar/SKILL.md", "../interface/SKILL.md", "consulta-unica-dos-padroes-visuais"),
+            ("skills/analisar/SKILL.md", "../interface/SKILL.md", "conferencia-integral-em-cada-passagem"),
+            ("skills/analisar/SKILL.md", "../interface/SKILL.md", "proposta-estrutural-quando-falta-referencia"),
             ("skills/iniciar-projeto/SKILL.md", "../interface/SKILL.md", "setup-visual-por-referencia"),
             ("skills/construir/SKILL.md", "../interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
             ("skills/construir/SKILL.md", "../interface/SKILL.md", "mapa-visual-documentado-da-tela"),
             ("skills/construir/SKILL.md", "../interface/SKILL.md", "consulta-e-justificativa-antes-da-escrita"),
+            ("skills/construir/SKILL.md", "../interface/SKILL.md", "consulta-unica-dos-padroes-visuais"),
+            ("skills/construir/SKILL.md", "../interface/SKILL.md", "conferencia-integral-em-cada-passagem"),
+            ("skills/construir/SKILL.md", "../interface/SKILL.md", "proposta-estrutural-quando-falta-referencia"),
             ("skills/documentacao/SKILL.md", "../interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
             ("skills/verificar/SKILL.md", "../interface/SKILL.md", "matriz-de-composicao-e-medidas-verificaveis"),
             ("skills/verificar/SKILL.md", "../interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
             ("skills/verificar/SKILL.md", "../interface/SKILL.md", "trava-de-encerramento-da-revisao-visual"),
             ("skills/verificar/SKILL.md", "../interface/SKILL.md", "mapa-visual-documentado-da-tela"),
             ("skills/verificar/SKILL.md", "../interface/SKILL.md", "consulta-e-justificativa-antes-da-escrita"),
+            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "consulta-unica-dos-padroes-visuais"),
+            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "conferencia-integral-em-cada-passagem"),
+            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "proposta-estrutural-quando-falta-referencia"),
             ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
             ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "matriz-de-composicao-e-medidas-verificaveis"),
             ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "mapa-visual-documentado-da-tela"),
+            ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "consulta-unica-dos-padroes-visuais"),
+            ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "conferencia-integral-em-cada-passagem"),
             ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "setup-visual-por-referencia"),
             ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
             ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "mapa-visual-documentado-da-tela"),
             ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "consulta-e-justificativa-antes-da-escrita"),
+            ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "consulta-unica-dos-padroes-visuais"),
+            ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "conferencia-integral-em-cada-passagem"),
         )
         for relative, owner, anchor in cases:
             with self.subTest(consumer=relative, contract=anchor):
@@ -372,6 +394,47 @@ class DistributionTests(unittest.TestCase):
                 try:
                     self.edit(relative, f"]({owner}#{anchor})", f"]({owner})")
                     self.assertIn(f"{relative}: ponte para contrato visual ausente: {anchor}",
+                                  validate(self.root))
+                finally:
+                    path.write_text(original, encoding="utf-8")
+        self.assertEqual(validate(self.root), [])
+
+    def test_visual_groups_are_complete_unique_and_inside_the_index(self):
+        path = self.root / "templates/PADRAO_VISUAL.md"
+        original = path.read_text(encoding="utf-8")
+        row = next(line for line in original.splitlines() if line.startswith("| GV-01 |"))
+        mutations = {
+            "omitted": original.replace(row + "\n", ""),
+            "duplicate_row": original.replace(row, row + "\n" + row),
+            "duplicate_replaces_missing": original.replace("| GV-16 |", "| GV-15 |"),
+            "unknown_replaces_missing": original.replace("| GV-16 |", "| GV-17 |"),
+            "outside_index": original.replace(row + "\n", "") + "\n" + row + "\n",
+        }
+        for index, field in ((2, "family"), (3, "search_terms"), (4, "contract")):
+            cells = row.split("|")
+            cells[index] = " "
+            mutations[f"empty_{field}"] = original.replace(row, "|".join(cells))
+        for name, candidate in mutations.items():
+            with self.subTest(case=name):
+                try:
+                    path.write_text(candidate, encoding="utf-8")
+                    self.assertIn("templates/PADRAO_VISUAL.md: grupos GV-01..GV-16 ausentes, duplicados ou incompletos",
+                                  validate(self.root))
+                finally:
+                    path.write_text(original, encoding="utf-8")
+        self.assertEqual(validate(self.root), [])
+
+    def test_visual_map_keeps_presence_reference_and_evidence_separate(self):
+        path = self.root / "templates/PADRAO_VISUAL.md"
+        original = path.read_text(encoding="utf-8")
+        for field in ("Grupos e presenca", "Contrato visual", "Selecao", "Fonte efetivamente usada",
+                      "Conformidade e evidencia"):
+            with self.subTest(field=field):
+                row = next(line for line in original.splitlines() if line.startswith(f"| {field} |"))
+                try:
+                    # Manter o mesmo campo fora do mapa nao deve mascarar a omissao no dono.
+                    path.write_text(original.replace(row + "\n", "") + "\n" + row + "\n", encoding="utf-8")
+                    self.assertIn(f"templates/PADRAO_VISUAL.md: campo separado do mapa ausente: {field}",
                                   validate(self.root))
                 finally:
                     path.write_text(original, encoding="utf-8")

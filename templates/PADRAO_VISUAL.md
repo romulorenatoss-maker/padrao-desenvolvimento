@@ -1,10 +1,18 @@
 # Modelo de padrao visual e de comportamento do projeto
 
-Usar para completar catalogo/briefing equivalente, conforme [DOCUMENTACAO](../references/DOCUMENTACAO.md#padroes-locais-preenchiveis) e [interface](../skills/interface/SKILL.md#catalogo-local-e-promocao-de-uma-peca). Sem equivalente, destino: `docs/architecture/componentes/sistema.padrao_visual.md`. Resolver links no destino; nao copiar valores de outro projeto nem salvar placeholders como fatos.
+Usar para completar catalogo/briefing equivalente, conforme [DOCUMENTACAO](../references/DOCUMENTACAO.md#padroes-locais-preenchiveis) e [interface](../skills/interface/SKILL.md#catalogo-local-e-promocao-de-uma-peca). Sem equivalente, destino: `docs/architecture/componentes/sistema.padrao_visual.md`. Resolver links no destino; perfil de outro projeto so mediante adocao expressa conforme a consulta abaixo, sem importar valores automaticamente nem salvar placeholders como fatos.
 
 ## Identidade e fontes
 
 Registrar projeto, dono do briefing/identidade, implementacao comum, sumario e revisao conferida. Valor tem um dono: se paleta/tipografia ja vivem no briefing ou tokens, referencia-los aqui. Preservar IDs e pecas parciais existentes. Este modelo define o que decidir; nao e uma colecao de escolhas previamente aprovadas.
+
+## Entrada unica e indice de consulta
+
+O sumario do projeto aponta para UM catalogo visual vigente, com caminho e ancora exatos. Esse e o ponto de entrada de qualquer decisao de aparencia/comportamento, inclusive borda, titulo, barra de titulo, coluna, campo ou botao. Aplicar a [consulta unica dos padroes](../skills/interface/SKILL.md#consulta-unica-dos-padroes-visuais): primeiro procurar tela/composicao aprovada compativel; depois resolver suas pecas. TELA.md registra a aplicacao, sem outro cardapio nem copia de valores.
+
+Usar a matriz abaixo como indice: ligar grupo, papel/termos de busca e contexto aos IDs/revisoes e ancoras das fichas adotadas. A ficha informa selecao padrao, variantes e fonte implementada; seu nome sozinho nao decide a escolha. Acrescentar sinonimos locais quando facilitarem localizar a mesma peca, sem criar outro ID por rotulo. Distinguir barra de titulo, titulo textual e acao do cabecalho quando tiverem contratos diferentes.
+
+Registrar na identidade o perfil adotado, origem/revisao e alcance, se houver biblioteca compartilhada entre projetos. A entrada local resolve o perfil vigente e suas adaptacoes aprovadas; um valor continua com um dono (token/fonte ou definicao local autorizada), sem copias editaveis concorrentes. Atualizar perfil ou pacote nao altera automaticamente a identidade de outros consumidores.
 
 ## Setup e decisoes vigentes
 
@@ -35,47 +43,28 @@ Uma regra escolhida pode estar APROVADA e NAO_IMPLEMENTADA. Uma captura aprovada
 
 ## Matriz de cobertura
 
-Preencher progressivamente ID/link dono, estado da definicao e implementacao. Estados de definicao: A_DEFINIR, OBSERVADO, PROPOSTO, APROVADO ou NAO_APLICAVEL justificado. Estado da definicao nao substitui cobertura dos consumidores. A matriz aponta para as decisoes vigentes; nao guarda perguntas abertas nem fila de trabalho.
+Preencher progressivamente IDs/revisoes e links para as fichas donas, estado da definicao e implementacao. Estados de definicao: A_DEFINIR, OBSERVADO, PROPOSTO, APROVADO ou NAO_APLICAVEL justificado. Estado da definicao nao substitui cobertura dos consumidores. A matriz aponta para as decisoes vigentes; nao guarda perguntas abertas nem fila de trabalho. GV-01 a GV-16 identificam grupos de descoberta, nao DNAs funcionais nem IDs novos para as pecas existentes.
 
-| Familia | Contrato a documentar conforme usada |
-|---|---|
-| Cores e tema | Papeis semanticos, valores/tokens, contraste, estados e temas adotados. |
-| Letras e titulos | Familia/arquivo e fallback, pesos reais, tamanhos, entrelinha, espaco entre letras; titulo de tela/secao, rotulos, dados e hierarquia. |
-| Medidas e composicao | Alturas/larguras fixas, minimas, maximas ou fluidas, margens/padding/gap, densidade, alinhamento, borda, raio, sombra e camadas. |
-| Casca da tela | Esqueleto, topo, menu lateral expandido/recolhido, navegacao/retorno, bordas de referencia e composicoes por tarefa. |
-| Abas e menus | Area de centralizacao/alinhamento, ordem, selecao, quebra do conjunto, teclado, contexto, abertura/ancora e fechamento. |
-| Botoes e icones | Tipos semanticos, tamanhos, conjunto/espessura, icone ou texto, alvo de interacao e estados. |
-| Barra de acoes, filtros e busca | Posicao, prioridades, combinacao, aplicacao/limpeza e comportamento. |
-| Campos | Texto, lista, sugestoes/cadastro, selecao, moeda, data, mascara, anexo e outros efetivamente usados. |
-| Formularios | Colunas, ordem, alinhamento de rotulos, ajuda, validacao e preservacao das entradas. |
-| Foco e indisponibilidade | Teclado, foco visivel, desabilitado, somente leitura, motivo e permissao. |
-| Listas e tabelas | Cabecalho/colunas, densidade, acoes por linha, pai/filhos, selecao e conteudo longo. |
-| Ciclo da lista | Consulta inicial, atualizacao, busca/filtros/ordem, paginacao, concorrencia, erro/retry e retorno apos mutacao. |
-| Vazio e carregando | Distinguir sem registros, sem resultados, carregamento inicial, atualizacao e falha. |
-| Desktop e mobile | Composicoes, tabela/cartoes, navegacao, condicao de troca e preservacao das tarefas/contexto. |
-| Modais e paineis | Padrao, confirmacao, pagamento quando houver; tamanho, acoes, foco e fechamento. |
-| Selos, links e anexos | Semantica, cores, estado, visualizacao, acao e acesso. |
-| Avisos e ajuda | Mensagem local, alerta, aviso rapido, tooltip e texto acessivel. |
-| Graficos | Tipos usados, cores semanticas, legenda, escala, estados e alternativa de leitura. |
-| Etapas e linha do tempo | Andamento, ordem, estado, eventos e rastro conforme a capacidade. |
-| Mapa | Pinos, agrupamento, cores, numeracao, legenda e selecao. |
-| Formatos | Data, hora/fuso, numero, moeda, unidade/quantidade e percentual conforme finalidade. |
-| Selecao em lote | Marcacao, barra de acoes do lote, contagem e limpeza. |
-| Ordenacao | Gatilho, indicador de direcao, ordem inicial e preservacao. |
-| Icones | Origem unica, um icone por significado, desenho, tamanho e nome acessivel. |
-| Valores financeiros | Sinal, cor de entrada/saida, zero, casas decimais e preco sem sinal. |
-| Topo da tela | Ordem/posicao de titulo, abas, contexto/empresa, ajuda, configuracao e acoes; condicao de presenca e regra quando falta espaco. |
-| Configuracao pendente | Indicador, contagem, onde aparece e quem pode resolver. |
-| Atalhos de teclado | Teclas adotadas, escopo e conflito com campos. |
-| Offline | Indicacao sem conexao, o que continua disponivel e sincronizacao. |
-| Notificacoes | Onde aparecem, contagem, leitura e destino. |
-| Permissao e sem acesso | Acao indisponivel com motivo, tela sem acesso e o que fica visivel. |
-| Senha e confirmacao forte | Quando pedir, formato e falha. |
-| Cancelar x apagar | Quando cancelar, quando apagar, texto do verbo, motivo e rastro. |
-| Impressao e exportar | Ordem de carregamento, recibo, etiqueta, tamanho, cortes, exportacao do filtrado e dados pertinentes. |
-| Movimento | Finalidade, duracao adotada, reducao de movimento e preservacao da operacao. |
+| Grupo | Familia | Procurar tambem por | Contrato a documentar conforme usada |
+|---|---|---|---|
+| GV-01 | Estrutura da pagina | tela, shell, layout, container, largura util | Composicoes por tarefa, limites/colunas da area util, alturas/larguras fixas/minimas/maximas/fluidas, alinhamento, margens/padding/gap e distancias entre menu, conteudo e bordas. |
+| GV-02 | Cabecalho da tela | topo, barra de titulo, empresa, engrenagem, ajuda | Ordem/posicao de titulo/subtitulo, abas, contexto/empresa, ajuda, configuracao e acoes; altura, ancoras, condicao de presenca/quebra e configuracao pendente com indicador, contagem, local e quem pode resolver. |
+| GV-03 | Menu e navegacao | lateral, submenu, breadcrumb, retorno, atalhos | Largura, itens/estados, recuos, icones, expandido/recolhido, abertura/fechamento, navegacao/retorno e contexto; teclado e atalhos com escopo e conflitos com campos. |
+| GV-04 | Abas | tab, guia, subaba, aba ativa | Area de centralizacao/alinhamento, ordem, dimensoes, espacamento, bordas/cores, selecao, foco/teclado, contexto, URL/retorno quando pertinentes e quebra do conjunto quando faltar espaco. |
+| GV-05 | Tipografia | fonte, letra, titulo, subtitulo, label, descricao | Familia/arquivo e fallback, pesos reais, tamanhos, entrelinha, espaco entre letras e hierarquia de tela/secao, rotulos, dados e textos auxiliares. |
+| GV-06 | Cores e acabamento | tema, fundo, superficie, borda, linha, raio, sombra | Papeis semanticos, valores/tokens, contraste e temas; borda por lado/espessura/estilo/cor, divisorias, cantos, sombras e camadas em cada estado. |
+| GV-07 | Botoes e icones | principal, secundario, destrutivo, botao de icone | Tipo semantico, dimensoes, padding, texto/icone, alvo, alinhamento e estados; icone pequeno nao exige alvo clicavel pequeno; origem unica e um icone por significado com desenho/espessura/nome acessivel; cancelar x apagar com verbo, motivo e rastro pertinentes. |
+| GV-08 | Campos e formularios | input, select, autocomplete, textarea, checkbox, radio, switch | Tipo de dado/controle, texto/lista/sugestoes/cadastro, moeda/data/mascara/anexo; alturas/larguras, colunas/ordem, labels, ajuda, obrigatoriedade, foco, validacao, leitura e preservacao das entradas. |
+| GV-09 | Busca e filtros | pesquisa, barra de filtros, avancados, filtros ativos | Posicao, medidas, prioridades, combinacao, gatilho, aplicacao/limpeza, filtros ativos, reset/retorno e comportamento da barra e do painel aberto. |
+| GV-10 | Listagens e tabelas | lista, tabela, cabecalho, linha, celula, densidade | Cabecalho/linhas, fonte/padding/bordas, colunas e conteudo longo, pai/filhos; ciclo da consulta inicial, atualizacao, filtros/ordem/pagina, concorrencia, erro/retry e retorno apos mutacao. |
+| GV-11 | Colunas e dados | nome, descricao, codigo, valor, data, status, tipo | Papel semantico, largura/limites, alinhamento, quebra/truncamento e acesso ao completo/multiplos valores/ausencia; selos, links e anexos com semantica, cores, estados, visualizacao, acao e acesso; data/hora/fuso, numero, moeda, unidade/quantidade/percentual, sinal/cor de entrada/saida, zero, casas decimais e preco sem sinal. |
+| GV-12 | Acoes da linha e controles da lista | acoes, menu da linha, expandir, ordenar, lote | Gatilho/icone, borda e alvo do botao distintos do painel aberto, ancora, itens/estados e fechamento; ordenacao inicial/direcao/preservacao, expansao/detalhe, selecao em lote, contagem, limpeza e barra de acoes. |
+| GV-13 | Paginacao e rodape | pagina, quantidade, contagem, total, exportar, imprimir | Posicao, dimensoes e navegacao, quantidade por pagina, totais, acoes fixas; exportacao do filtrado/dados pertinentes e impressao de recibo/etiqueta com ordem de carregamento, tamanho e cortes. |
+| GV-14 | Cards e modos de apresentacao | card, indicador, resumo, secao, acordeao, lista/grade | Composicao, densidade, agrupamentos e alternancia; graficos com paleta/legenda/escala/estados/leitura equivalente; etapas/linha do tempo com andamento/ordem/estados/eventos/rastro; mapas com pinos/agrupamento/cores/numeracao/legenda/selecao, somente quando usados. |
+| GV-15 | Modais e sobreposicoes | modal, drawer, painel, dropdown, popover, tooltip | Dimensoes/limites, posicao/ancora/camadas, cabecalho/corpo/rodape, acoes, abertura/colisao, foco/retorno e fechamento; ajuda acessivel, confirmacao/pagamento/senha/confirmacao forte quando pertinentes, incluindo quando pedir, formato e falha. |
+| GV-16 | Estados e mensagens | skeleton, loading, vazio, erro, alerta, toast, notificacao | Inicial/atualizacao/sem registros/sem resultados/falha/sucesso, aviso local/rapido; foco, selecionado, desabilitado, somente leitura e motivo; permissao/sem acesso e o que fica visivel, offline com indicacao/funcionalidades disponiveis/sync, notificacoes/contagem/leitura/destino; movimento com finalidade/duracao/reducao e preservacao da operacao. |
 
-Nao limitar a quantidade de pecas a esta tabela: cada responsabilidade reutilizavel necessaria ganha entrada; varias variantes podem pertencer a mesma peca. Familia nao usada nao exige implementacao futura.
+Em todos os grupos pertinentes, registrar desktop/mobile, condicao de troca, larguras intermediarias/zoom, toque/teclado, reflow/overflow/rolagem e preservacao das tarefas/contexto; tabela/cartoes podem ser variantes da mesma peca. Nao limitar a quantidade de pecas a esta matriz: incluir responsabilidades novas e extensoes especializadas no mesmo indice, sem perder contratos anteriores. Familia ausente na tela nao exige criar um controle nem implementar algo futuro.
 
 ## Ficha de peca
 
@@ -84,6 +73,7 @@ Repetir no dono somente para a peca realmente necessaria. Reutilizar ID existent
 | Campo | Conteudo |
 |---|---|
 | Identidade | ID, nome, finalidade e quando usar/nao usar. |
+| Busca e enquadramento | Grupo(s) do indice, papel semantico, termos/sinonimos usados no projeto e contexto; localizar a mesma peca por nome funcional sem duplicar seu ID. |
 | Definicao | Estado, origem/data e motivo conhecido da decisao, revisao aprovada e alcance; observado nao equivale a aprovado. |
 | Contrato comum | Aparencia, medidas/tokens por referencia, composicao, conteudo permitido, semantica, acoes, estados e acessibilidade. |
 | Desktop | Composicao, campos/acoes prioritarios e evidencia real da revisao. |
@@ -102,6 +92,18 @@ Repetir no dono somente para a peca realmente necessaria. Reutilizar ID existent
 Aprovacao de um exemplo como padrao nao prova que todos os consumidores ja usam a implementacao ou foram vistos pelo responsavel.
 
 Itens descobertos ainda nao adotados ficam OBSERVADO/PROPOSTO. Para sua inclusao como referencias reutilizaveis, apresentar o conjunto faltante e obter a decisao prevista no catalogo de `interface`; registrar a origem, o alcance aprovado e a selecao padrao. Autorizacao de inclusao ja expressa dispensa nova pergunta; ausencia de resposta nao promove o conjunto nem itens omitidos.
+
+### Aplicacao em botoes, campos e colunas
+
+Resolver a composicao aprovada antes de encaixar a peca. Mesmo nome nao basta; procurar papel, contexto e variante compativeis e completar o indice se o equivalente implementado nao estiver localizavel.
+
+| Ao criar ou editar | Recuperar na ficha e na composicao | Configuracao da tela |
+|---|---|---|
+| Botao | Hierarquia/variante, dimensoes/padding, fonte, cores/borda/icone/alvo, estados e posicao da acao na barra. | Rotulo, acao e permissao previstos pelo contrato; nao CSS proprio para repetir o mesmo botao. |
+| Campo | Tipo de controle/dado, altura/largura, label/ajuda, fonte/borda/cores, foco/erro/leitura e encaixe no formulario. | Nome, valor, opcoes e regra de negocio; outro assunto nao exige outro estilo de input/select. |
+| Coluna | Papel de nome/descricao/numero/status/tipo/acoes, largura minima/flexivel, alinhamento, densidade, formato, texto longo/multiplos valores e estado vazio. | Campo de origem, rotulo e acoes autorizadas; renderizador/apresentacao compartilhados sem confundir significados de negocio. |
+| Titulo ou barra de titulo | Nivel tipografico e composicao do cabecalho, altura, fundo/borda, espacos ate subtitulo/abas/conteudo e relacao com acoes/contexto. | Texto e presenca das acoes/contextos previstos; nao escolher nova fonte/altura por modulo. |
+| Cor, borda ou espacamento | Propriedade da peca no estado/modo pertinente, token/fonte dona e relacao de espacamento da composicao. | Somente configuracao permitida ou delta autorizado; uma borda nova nao recebe cor/espessura arbitrarias. |
 
 ## Matriz de composicao
 
@@ -141,6 +143,7 @@ Preencher no TELA.md/dono de cada tela, conforme [mapa documentado](../skills/in
 | Campo do mapa | Registro necessario |
 |---|---|
 | Identidade e cobertura | Tela/rota, plano, revisao das fontes, composicao adotada e partes inventariadas ou ainda nao verificadas. |
+| Grupos e presenca | Percurso de todos os grupos do indice: PRESENTE com locais/estados, AUSENTE com fundamento ou NAO_VERIFICADO com limite. Inacessivel/oculto por estado nao significa ausente; distinguir descoberta de conformidade. |
 | Regiao/local e responsabilidade | Hierarquia/localizador real e finalidade da parte; incluir overlays/estados acionados, sem ID por pixel ou registro de dados. |
 | Contrato visual | ID/revisao da composicao/peca no catalogo e vinculo ao DNA funcional/ELEMENTO_ID/COMPONENTE_ID existentes. |
 | Selecao | Padrao ou variante escolhida, condicao de uso e origem; ausencia de escolha especifica usa o padrao vigente. |
@@ -148,8 +151,9 @@ Preencher no TELA.md/dono de cada tela, conforme [mapa documentado](../skills/in
 | Configuracao local | Dados, rotulos, campos/colunas por papel, acoes/permissoes e regioes de extensao permitidas; somente o que difere entre consumidores. |
 | Estados e cenarios | Estados pertinentes, como acionar, contrato esperado por referencia e localizador/identidade da evidencia. |
 | Diferenca autorizada | Variante ou excecao com propriedades/modos/locais delimitados; o restante herda o comum. |
+| Conformidade e evidencia | Por local/estado, referencia esperada, classificacao da diferenca e resultado/evidencia da revisao; prova nova ou reutilizada com fonte/revisao/condicoes e validade conferidas. Grupo presente nao equivale a conforme. |
 
-Cobrir toda a estrutura da tela solicitada, incluindo menu/topo/abas, busca/filtros, campos, listas/cards, acoes, paginacao, modais/expansoes e outras partes realmente existentes. A linha repetida usa a mesma peca e cenarios de dados pertinentes; nao cadastrar cada linha. Ao adicionar, alterar, mover ou remover, atualizar somente os vinculos atingidos, sem reconstruir o restante. Ausencia de mapa/ID exige descoberta do existente; nao autoriza presumir aprovacao nem criar uma versao visual concorrente.
+Em cada criacao, edicao, revisao ou padronizacao, aplicar a [conferencia integral da tela](../skills/interface/SKILL.md#conferencia-integral-em-cada-passagem): reconciliar todos os grupos e locais da tela solicitada antes/depois do trabalho, inclusive estados abertos/condicionais e partes fora do diff. A linha repetida usa a mesma peca e cenarios de dados pertinentes; nao cadastrar cada registro. Reutilizar o mapa e prova validos, atualizando os vinculos/deltas necessarios, sem reconstruir o restante nem copiar valores. Ausencia de mapa/ID exige descoberta do existente; nao autoriza presumir aprovacao nem criar uma versao visual concorrente.
 
 Registrar consulta e justificativa anteriores a escrita no plano/andamento temporario previsto em [interface](../skills/interface/SKILL.md#consulta-e-justificativa-antes-da-escrita), por referencia ao mapa. O dono permanente guarda a decisao vigente, e o mecanismo de revisao guarda a evidencia do lote; nao publicar historico de perguntas pendentes nesta ficha.
 
@@ -240,6 +244,8 @@ Situacao: FALTA_APLICAR (peca APROVADA, corrigir), AGUARDANDO_DONO (peca OBSERVA
 ## Cobertura e conferencia
 
 Usar mapa existente com consumidor/DNA, peca/revisao, modo, classificacao, diferenca, implementacao e evidencias. Separar encontrado, migrado, verificado, apresentado e aprovado; locais inacessiveis ficam NAO_VERIFICADO. Nao marcar sistema inteiro conforme por um teste ou por um componente atualizado.
+
+Conferir o percurso integral dos grupos em toda passagem na tela, mesmo quando a entrega so altera um botao, campo ou borda. Registrar omissao, ausencia fundamentada e limite de descoberta separadamente do resultado visual. O fiscal deriva a cobertura das fontes/estados, sem aceitar a lista reduzida do construtor como universo; isso nao exige refazer teste inalterado com prova ainda valida nem autoriza alterar outro local.
 
 No mecanismo de revisao existente, confrontar cada parte/estado pertinente com a evidencia real:
 

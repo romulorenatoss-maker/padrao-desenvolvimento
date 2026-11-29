@@ -255,15 +255,20 @@ def validate(root: Path) -> list[str]:
         "references/DOCUMENTACAO.md": ("## Padroes locais preenchiveis",),
         "templates/PADRAO_TECNICO.md": ("## Stack por escopo", "## Estrutura e nomes",
                                       "## Referencias por linguagem", "## Verificacao e fiscal"),
-        "templates/PADRAO_VISUAL.md": ("## Setup e decisoes vigentes", "## Matriz de cobertura",
+        "templates/PADRAO_VISUAL.md": ("## Entrada unica e indice de consulta",
+                                     "## Setup e decisoes vigentes", "## Matriz de cobertura",
                                      "## Ficha de peca", "## Matriz de composicao", "## Mapa visual da tela",
+                                     "### Aplicacao em botoes, campos e colunas",
                                      "## Medidas e evidencia", "### Densidade de listas e tabelas",
                                      "## Diferencas e excecoes", "## Cobertura e conferencia"),
-        "skills/interface/SKILL.md": ("### Catalogo local e promocao de uma peca",
+        "skills/interface/SKILL.md": ("### Consulta unica dos padroes visuais",
+                                     "### Catalogo local e promocao de uma peca",
                                      "### Ciclo de vida de uma peca",
                                      "### Mapa visual documentado da tela",
+                                     "### Conferencia integral em cada passagem",
                                      "### Consulta e justificativa antes da escrita",
                                      "### Setup visual por referencia",
+                                     "### Proposta estrutural quando falta referencia",
                                      "### Registro progressivo das decisoes visuais",
                                      "### Matriz de composicao e medidas verificaveis",
                                      "### Desktop e mobile no mesmo padrao",
@@ -289,20 +294,37 @@ def validate(root: Path) -> list[str]:
     # As entradas apontam para os contratos donos, sem duplicar regras no bootstrap/fiscal.
     # Esta guarda detecta perda de distribuicao; nao mede pixels nem avalia decisoes de um agente.
     visual_routes = {
+        "skills/interface/SKILL.md": ("../../templates/PADRAO_VISUAL.md#entrada-unica-e-indice-de-consulta",
+                                     "../../templates/PADRAO_VISUAL.md#matriz-de-cobertura",
+                                     "../../templates/PADRAO_VISUAL.md#aplicacao-em-botoes-campos-e-colunas",
+                                     "../../templates/PADRAO_VISUAL.md#mapa-visual-da-tela"),
+        "skills/analisar/SKILL.md": ("../interface/SKILL.md#consulta-unica-dos-padroes-visuais",
+                                    "../interface/SKILL.md#conferencia-integral-em-cada-passagem",
+                                    "../interface/SKILL.md#proposta-estrutural-quando-falta-referencia"),
         "skills/iniciar-projeto/SKILL.md": ("../interface/SKILL.md#setup-visual-por-referencia",),
         "skills/construir/SKILL.md": ("../interface/SKILL.md#registro-progressivo-das-decisoes-visuais",
                                      "../interface/SKILL.md#mapa-visual-documentado-da-tela",
+                                     "../interface/SKILL.md#consulta-unica-dos-padroes-visuais",
+                                     "../interface/SKILL.md#conferencia-integral-em-cada-passagem",
+                                     "../interface/SKILL.md#proposta-estrutural-quando-falta-referencia",
                                      "../interface/SKILL.md#consulta-e-justificativa-antes-da-escrita"),
         "skills/documentacao/SKILL.md": ("../interface/SKILL.md#registro-progressivo-das-decisoes-visuais",),
         "skills/verificar/SKILL.md": ("../interface/SKILL.md#matriz-de-composicao-e-medidas-verificaveis",
                                      "../interface/SKILL.md#registro-progressivo-das-decisoes-visuais",
                                      "../interface/SKILL.md#mapa-visual-documentado-da-tela",
+                                     "../interface/SKILL.md#consulta-unica-dos-padroes-visuais",
+                                     "../interface/SKILL.md#conferencia-integral-em-cada-passagem",
+                                     "../interface/SKILL.md#proposta-estrutural-quando-falta-referencia",
                                      "../interface/SKILL.md#consulta-e-justificativa-antes-da-escrita",
                                      "../interface/SKILL.md#trava-de-encerramento-da-revisao-visual"),
         "references/DOCUMENTACAO.md": ("../skills/interface/SKILL.md#registro-progressivo-das-decisoes-visuais",
                                        "../skills/interface/SKILL.md#mapa-visual-documentado-da-tela",
+                                       "../skills/interface/SKILL.md#consulta-unica-dos-padroes-visuais",
+                                       "../skills/interface/SKILL.md#conferencia-integral-em-cada-passagem",
                                        "../skills/interface/SKILL.md#matriz-de-composicao-e-medidas-verificaveis"),
         "templates/PADRAO_VISUAL.md": ("../skills/interface/SKILL.md#setup-visual-por-referencia",
+                                      "../skills/interface/SKILL.md#consulta-unica-dos-padroes-visuais",
+                                      "../skills/interface/SKILL.md#conferencia-integral-em-cada-passagem",
                                       "../skills/interface/SKILL.md#mapa-visual-documentado-da-tela",
                                       "../skills/interface/SKILL.md#consulta-e-justificativa-antes-da-escrita",
                                       "../skills/interface/SKILL.md#registro-progressivo-das-decisoes-visuais"),
@@ -311,6 +333,21 @@ def validate(root: Path) -> list[str]:
         for target in targets:
             if f"]({target})" not in texts.get(consumer, ""):
                 errors.append(f"{consumer}: ponte para contrato visual ausente: {target.split('#', 1)[1]}")
+    # Protege o indice unico e o mapa distribuidos, nao a descoberta/medicao de uma tela.
+    visual_template = docs.get("templates/PADRAO_VISUAL.md", "")
+    visual_index = visual_template.partition("## Matriz de cobertura\n")[2].partition("\n## ")[0]
+    visual_groups = re.findall(r"^\| (GV-\d{2}) \| ([^|]*) \| ([^|]*) \| ([^|]*) \|$",
+                               visual_index, re.M)
+    expected_groups = {f"GV-{number:02d}" for number in range(1, 17)}
+    if (len(visual_groups) != len(expected_groups)
+            or {row[0] for row in visual_groups} != expected_groups
+            or any(not cell.strip() for row in visual_groups for cell in row[1:])):
+        errors.append("templates/PADRAO_VISUAL.md: grupos GV-01..GV-16 ausentes, duplicados ou incompletos")
+    visual_map = visual_template.partition("## Mapa visual da tela\n")[2].partition("\n## ")[0]
+    for field in ("Grupos e presenca", "Contrato visual", "Selecao", "Fonte efetivamente usada",
+                  "Conformidade e evidencia"):
+        if f"| {field} |" not in visual_map:
+            errors.append(f"templates/PADRAO_VISUAL.md: campo separado do mapa ausente: {field}")
     # O pacote deve distribuir a receita e os instrumentos, sem certificar apps.
     mobile_root = "skills/desempenho-mobile"
     mobile_contracts = {
