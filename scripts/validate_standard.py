@@ -251,11 +251,13 @@ def validate(root: Path) -> list[str]:
         "templates/PADRAO_TECNICO.md": ("## Stack por escopo", "## Estrutura e nomes",
                                       "## Referencias por linguagem", "## Verificacao e fiscal"),
         "templates/PADRAO_VISUAL.md": ("## Setup e decisoes vigentes", "## Matriz de cobertura",
-                                     "## Ficha de peca", "## Matriz de composicao",
+                                     "## Ficha de peca", "## Matriz de composicao", "## Mapa visual da tela",
                                      "## Medidas e evidencia", "### Densidade de listas e tabelas",
                                      "## Diferencas e excecoes", "## Cobertura e conferencia"),
         "skills/interface/SKILL.md": ("### Catalogo local e promocao de uma peca",
                                      "### Ciclo de vida de uma peca",
+                                     "### Mapa visual documentado da tela",
+                                     "### Consulta e justificativa antes da escrita",
                                      "### Setup visual por referencia",
                                      "### Registro progressivo das decisoes visuais",
                                      "### Matriz de composicao e medidas verificaveis",
@@ -263,6 +265,7 @@ def validate(root: Path) -> list[str]:
                                      "### Contrato de listas e carregamento",
                                      "### Trava de encerramento da revisao visual"),
         "skills/verificar/SKILL.md": ("## Conferencia obrigatoria do fiscal",
+                                     "### Cobertura do mapa visual e dos estados",
                                      "### Conferencia da composicao e das medidas"),
     }
     for relative, headings in local_contracts.items():
@@ -281,14 +284,21 @@ def validate(root: Path) -> list[str]:
     # Esta guarda detecta perda de distribuicao; nao mede pixels nem avalia decisoes de um agente.
     visual_routes = {
         "skills/iniciar-projeto/SKILL.md": ("../interface/SKILL.md#setup-visual-por-referencia",),
-        "skills/construir/SKILL.md": ("../interface/SKILL.md#registro-progressivo-das-decisoes-visuais",),
+        "skills/construir/SKILL.md": ("../interface/SKILL.md#registro-progressivo-das-decisoes-visuais",
+                                     "../interface/SKILL.md#mapa-visual-documentado-da-tela",
+                                     "../interface/SKILL.md#consulta-e-justificativa-antes-da-escrita"),
         "skills/documentacao/SKILL.md": ("../interface/SKILL.md#registro-progressivo-das-decisoes-visuais",),
         "skills/verificar/SKILL.md": ("../interface/SKILL.md#matriz-de-composicao-e-medidas-verificaveis",
                                      "../interface/SKILL.md#registro-progressivo-das-decisoes-visuais",
+                                     "../interface/SKILL.md#mapa-visual-documentado-da-tela",
+                                     "../interface/SKILL.md#consulta-e-justificativa-antes-da-escrita",
                                      "../interface/SKILL.md#trava-de-encerramento-da-revisao-visual"),
         "references/DOCUMENTACAO.md": ("../skills/interface/SKILL.md#registro-progressivo-das-decisoes-visuais",
+                                       "../skills/interface/SKILL.md#mapa-visual-documentado-da-tela",
                                        "../skills/interface/SKILL.md#matriz-de-composicao-e-medidas-verificaveis"),
         "templates/PADRAO_VISUAL.md": ("../skills/interface/SKILL.md#setup-visual-por-referencia",
+                                      "../skills/interface/SKILL.md#mapa-visual-documentado-da-tela",
+                                      "../skills/interface/SKILL.md#consulta-e-justificativa-antes-da-escrita",
                                       "../skills/interface/SKILL.md#registro-progressivo-das-decisoes-visuais"),
     }
     for consumer, targets in visual_routes.items():

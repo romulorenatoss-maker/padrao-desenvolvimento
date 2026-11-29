@@ -92,6 +92,7 @@ Repetir no dono somente para a peca realmente necessaria. Reutilizar ID existent
 | Implementacao | Arquivo, classe/simbolo/componente, fonte de estilo e controle de comportamento compartilhados. |
 | Medidas e comportamento | Referenciar fichas abaixo com propriedades, condicoes e evidencia; separar regra aprovada do resultado efetivamente medido. |
 | Configuracao permitida | Dados, colunas, textos e acoes que consumidores podem informar sem criar outro padrao. |
+| Selecao padrao | Base/variante e revisao usadas automaticamente por contexto, condicoes de selecao e origem da escolha; sem dois defaults concorrentes. |
 | Variantes | Nome, condicao, propriedades diferentes e decisao; sem duplicar regra comum. |
 | Consumidores | Rotas/telas/modais e DNAs/fontes reais, diretamente ou por mapa existente. |
 | Excecoes | Links para excecoes nominais, propriedades protegidas e limites. |
@@ -99,6 +100,8 @@ Repetir no dono somente para a peca realmente necessaria. Reutilizar ID existent
 | Migracao | Alcance autorizado e cobertura factual; fila aberta permanece no mecanismo temporario previsto. |
 
 Aprovacao de um exemplo como padrao nao prova que todos os consumidores ja usam a implementacao ou foram vistos pelo responsavel.
+
+Itens descobertos ainda nao adotados ficam OBSERVADO/PROPOSTO. Para sua inclusao como referencias reutilizaveis, apresentar o conjunto faltante e obter a decisao prevista no catalogo de `interface`; registrar a origem, o alcance aprovado e a selecao padrao. Autorizacao de inclusao ja expressa dispensa nova pergunta; ausencia de resposta nao promove o conjunto nem itens omitidos.
 
 ## Matriz de composicao
 
@@ -130,6 +133,25 @@ Registrar as distancias pertinentes entre bordas identificadas, com direcao, con
 - borda de modal/painel -> cabecalho/corpo/rodape e controle disparador -> menu/popover.
 
 Se a distancia resultar da soma de padding, margin, gap e borda, registrar essa composicao e os tokens donos; nao criar uma segunda margem para compensar sem localizar a causa.
+
+## Mapa visual da tela
+
+Preencher no TELA.md/dono de cada tela, conforme [mapa documentado](../skills/interface/SKILL.md#mapa-visual-documentado-da-tela). O catalogo e dono de fundamentos, pecas e composicoes; a tela apenas referencia esses contratos e registra sua configuracao. Usar tabela/arvore equivalente existente, sem outro catalogo nem copia manual de cores/medidas.
+
+| Campo do mapa | Registro necessario |
+|---|---|
+| Identidade e cobertura | Tela/rota, plano, revisao das fontes, composicao adotada e partes inventariadas ou ainda nao verificadas. |
+| Regiao/local e responsabilidade | Hierarquia/localizador real e finalidade da parte; incluir overlays/estados acionados, sem ID por pixel ou registro de dados. |
+| Contrato visual | ID/revisao da composicao/peca no catalogo e vinculo ao DNA funcional/ELEMENTO_ID/COMPONENTE_ID existentes. |
+| Selecao | Padrao ou variante escolhida, condicao de uso e origem; ausencia de escolha especifica usa o padrao vigente. |
+| Fonte efetivamente usada | Arquivo/simbolo/componente/partial, estilos/tokens e comportamento compartilhados; planejado nao e implementado. |
+| Configuracao local | Dados, rotulos, campos/colunas por papel, acoes/permissoes e regioes de extensao permitidas; somente o que difere entre consumidores. |
+| Estados e cenarios | Estados pertinentes, como acionar, contrato esperado por referencia e localizador/identidade da evidencia. |
+| Diferenca autorizada | Variante ou excecao com propriedades/modos/locais delimitados; o restante herda o comum. |
+
+Cobrir toda a estrutura da tela solicitada, incluindo menu/topo/abas, busca/filtros, campos, listas/cards, acoes, paginacao, modais/expansoes e outras partes realmente existentes. A linha repetida usa a mesma peca e cenarios de dados pertinentes; nao cadastrar cada linha. Ao adicionar, alterar, mover ou remover, atualizar somente os vinculos atingidos, sem reconstruir o restante. Ausencia de mapa/ID exige descoberta do existente; nao autoriza presumir aprovacao nem criar uma versao visual concorrente.
+
+Registrar consulta e justificativa anteriores a escrita no plano/andamento temporario previsto em [interface](../skills/interface/SKILL.md#consulta-e-justificativa-antes-da-escrita), por referencia ao mapa. O dono permanente guarda a decisao vigente, e o mecanismo de revisao guarda a evidencia do lote; nao publicar historico de perguntas pendentes nesta ficha.
 
 ## Medidas e evidencia
 
@@ -203,8 +225,10 @@ Estado da definicao: VIGENTE, AGUARDANDO_DONO ou ENCERRADA; aplicacao e evidenci
 
 ### Variantes aprovadas
 
-| ID | Peca | Modo | Diferenca | Origem | Estado |
+| ID | Peca (rev.) | Condicao/modo de uso | Diferenca | Origem | Estado |
 |---|---|---|---|---|---|
+
+O padrao de selecao fica na ficha da peca, por referencia ao ID, sem repetir valores. Uma variante aprovada pode ser alternativa; aprovacao sozinha nao a torna default. Registrar regras que nao disputem o mesmo contexto; mudar o default exige decisao expressa. Uma diferenca exclusivamente local continua excecao, sem virar alternativa reutilizavel por inferencia.
 
 ### Divergencias
 
@@ -216,5 +240,12 @@ Situacao: FALTA_APLICAR (peca APROVADA, corrigir), AGUARDANDO_DONO (peca OBSERVA
 ## Cobertura e conferencia
 
 Usar mapa existente com consumidor/DNA, peca/revisao, modo, classificacao, diferenca, implementacao e evidencias. Separar encontrado, migrado, verificado, apresentado e aprovado; locais inacessiveis ficam NAO_VERIFICADO. Nao marcar sistema inteiro conforme por um teste ou por um componente atualizado.
+
+No mecanismo de revisao existente, confrontar cada parte/estado pertinente com a evidencia real:
+
+| Local/peca e variante | Candidata/contexto | Estado/cenario | Esperado (referencia) | Observado/evidencia | Resultado |
+|---|---|---|---|---|---|
+
+Derivar a cobertura do mapa e das fontes, nao so da lista do construtor. Controle fechado nao comprova painel aberto; borda do gatilho e borda do menu sao propriedades distintas. Registrar PASSOU/FALHOU/NAO_EXECUTADO/NAO_SE_APLICA justificado, reutilizando prova ainda valida quando compativel. Lacuna nao vira PASSOU. Testes estruturais do mapa, verificacao de codigo, verificacao renderizada e aceite humano sao evidencias diferentes.
 
 O fiscal compara candidato, catalogo, matriz, medidas, implementacao comum, diferencas e consumidores reais em toda criacao/correcao. Excecao so cobre a base/revisao, propriedades, modos e locais autorizados; ter `E##` nao aprova o restante. Falhas corrigiveis voltam a construcao; atualizacao da referencia para esconder desvio e invalida. Definicoes visuais escolhidas ficam imediatamente no dono, com aplicacao/aceite separados e historico no Git. Perguntas, tarefas e confirmacoes abertas ficam somente na pasta temp de construir, por referencia.

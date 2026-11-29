@@ -308,11 +308,15 @@ class DistributionTests(unittest.TestCase):
             ("skills/interface/SKILL.md", "### Registro progressivo das decisoes visuais"),
             ("skills/interface/SKILL.md", "### Matriz de composicao e medidas verificaveis"),
             ("skills/interface/SKILL.md", "### Trava de encerramento da revisao visual"),
+            ("skills/interface/SKILL.md", "### Mapa visual documentado da tela"),
+            ("skills/interface/SKILL.md", "### Consulta e justificativa antes da escrita"),
             ("templates/PADRAO_VISUAL.md", "## Setup e decisoes vigentes"),
             ("templates/PADRAO_VISUAL.md", "## Matriz de composicao"),
+            ("templates/PADRAO_VISUAL.md", "## Mapa visual da tela"),
             ("templates/PADRAO_VISUAL.md", "## Medidas e evidencia"),
             ("templates/PADRAO_VISUAL.md", "### Densidade de listas e tabelas"),
             ("skills/verificar/SKILL.md", "### Conferencia da composicao e das medidas"),
+            ("skills/verificar/SKILL.md", "### Cobertura do mapa visual e dos estados"),
         )
         for relative, heading in cases:
             with self.subTest(owner=relative, heading=heading):
@@ -330,14 +334,21 @@ class DistributionTests(unittest.TestCase):
         cases = (
             ("skills/iniciar-projeto/SKILL.md", "../interface/SKILL.md", "setup-visual-por-referencia"),
             ("skills/construir/SKILL.md", "../interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
+            ("skills/construir/SKILL.md", "../interface/SKILL.md", "mapa-visual-documentado-da-tela"),
+            ("skills/construir/SKILL.md", "../interface/SKILL.md", "consulta-e-justificativa-antes-da-escrita"),
             ("skills/documentacao/SKILL.md", "../interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
             ("skills/verificar/SKILL.md", "../interface/SKILL.md", "matriz-de-composicao-e-medidas-verificaveis"),
             ("skills/verificar/SKILL.md", "../interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
             ("skills/verificar/SKILL.md", "../interface/SKILL.md", "trava-de-encerramento-da-revisao-visual"),
+            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "mapa-visual-documentado-da-tela"),
+            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "consulta-e-justificativa-antes-da-escrita"),
             ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
             ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "matriz-de-composicao-e-medidas-verificaveis"),
+            ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "mapa-visual-documentado-da-tela"),
             ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "setup-visual-por-referencia"),
             ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
+            ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "mapa-visual-documentado-da-tela"),
+            ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "consulta-e-justificativa-antes-da-escrita"),
         )
         for relative, owner, anchor in cases:
             with self.subTest(consumer=relative, contract=anchor):
