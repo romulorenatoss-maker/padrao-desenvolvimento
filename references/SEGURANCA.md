@@ -8,7 +8,7 @@ A analise e proporcional ao risco. Nao inserir mecanismos sem ameaca ou requisit
 
 ## Auditoria dirigida — oito riscos
 
-Aplicar ao recorte autorizado, seguindo DNA -> dono -> entrada/consumidores -> controle -> evidencia. Os oito temas orientam a triagem; executar somente os cenarios pertinentes, preservando guardas obrigatorias. Reutilizar controles e runners existentes; esta referencia nao instala scanner, dependencia, servico, CI ou permissao.
+Aplicar ao recorte autorizado, seguindo DNA -> dono -> entrada/consumidores -> controle -> evidencia. Em trabalho de tela, a [triagem cobre suas capacidades inventariadas](../skills/seguranca/SKILL.md#triagem-de-seguranca-da-tela-inteira), inclusive partes preservadas fora do diff; o alcance de correcao/ensaio continua autorizado e proporcional. Os oito temas orientam a triagem; executar somente os cenarios pertinentes, preservando guardas obrigatorias. Reutilizar controles e runners existentes; esta referencia nao instala scanner, dependencia, servico, CI ou permissao.
 
 | Risco | Conferir na fonte e no runtime autorizado |
 |---|---|

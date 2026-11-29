@@ -348,6 +348,53 @@ def validate(root: Path) -> list[str]:
                   "Conformidade e evidencia"):
         if f"| {field} |" not in visual_map:
             errors.append(f"templates/PADRAO_VISUAL.md: campo separado do mapa ausente: {field}")
+    # Preserva o contrato de cobertura e seus encaminhamentos, nao a execucao
+    # da descoberta, fiscalizacao ou testes em uma tela consumidora.
+    coverage_contracts = {
+        "skills/analisar/SKILL.md": "## Cobertura integral da tela por dominio",
+        "references/DOCUMENTACAO.md": "### Cobertura da tela por dominio",
+        "skills/seguranca/SKILL.md": "## Triagem de seguranca da tela inteira",
+        "skills/verificar/SKILL.md": "### Cobertura integral da tela por dominio",
+        "skills/prototipo-real/SKILL.md": "## Conferencia antes do fechamento do prototipo",
+    }
+    for owner, heading in coverage_contracts.items():
+        if heading not in texts.get(owner, "").splitlines():
+            errors.append(f"{owner}: contrato de cobertura ausente: {heading.lstrip('# ')}")
+    coverage_anchor = "#cobertura-integral-da-tela-por-dominio"
+    coverage_record = "#cobertura-da-tela-por-dominio"
+    coverage_routes = {
+        "README.md": ("skills/analisar/SKILL.md" + coverage_anchor,
+                      "skills/verificar/SKILL.md" + coverage_anchor,
+                      "skills/prototipo-real/SKILL.md#conferencia-antes-do-fechamento-do-prototipo"),
+        "skills/analisar/SKILL.md": ("../../references/DOCUMENTACAO.md" + coverage_record,
+                                    "../verificar/SKILL.md" + coverage_anchor),
+        "references/DOCUMENTACAO.md": ("../skills/analisar/SKILL.md" + coverage_anchor,
+                                       "../skills/verificar/SKILL.md" + coverage_anchor),
+        "templates/PADRAO_TECNICO.md": ("../skills/analisar/SKILL.md" + coverage_anchor,),
+        "skills/construir/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,),
+        "skills/interface/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,),
+        "skills/seguranca/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,),
+        "skills/desempenho-mobile/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,),
+        "skills/desempenho-mobile/references/construcao.md": ("../../analisar/SKILL.md" + coverage_anchor,),
+        "skills/desempenho-mobile/references/medicao-aceite.md": ("../../analisar/SKILL.md" + coverage_anchor,),
+        "references/SEGURANCA.md": ("../skills/seguranca/SKILL.md#triagem-de-seguranca-da-tela-inteira",),
+        "skills/verificar/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,
+                                     "../../references/DOCUMENTACAO.md" + coverage_record,
+                                     "../seguranca/SKILL.md#triagem-de-seguranca-da-tela-inteira"),
+        "skills/prototipo-real/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,
+                                         "../verificar/SKILL.md" + coverage_anchor),
+    }
+    for consumer, targets in coverage_routes.items():
+        for target in targets:
+            if f"]({target})" not in texts.get(consumer, ""):
+                errors.append(f"{consumer}: ponte para cobertura integral ausente: {target}")
+    coverage_document = texts.get("references/DOCUMENTACAO.md", "")
+    coverage_section = coverage_document.partition("### Cobertura da tela por dominio\n")[2].partition("\n## ")[0]
+    for field in ("Capacidade e locais", "Descoberta e esperado", "Dominio e fonte",
+                  "Aplicabilidade", "Implementacao e estagio", "Verificacao e evidencia",
+                  "Achado e encaminhamento"):
+        if f"| {field} |" not in coverage_section:
+            errors.append(f"references/DOCUMENTACAO.md: campo separado da cobertura ausente: {field}")
     # O pacote deve distribuir a receita e os instrumentos, sem certificar apps.
     mobile_root = "skills/desempenho-mobile"
     mobile_contracts = {

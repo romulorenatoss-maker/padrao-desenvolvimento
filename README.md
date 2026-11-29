@@ -1,6 +1,6 @@
 # Padrao de Desenvolvimento
 
-Versao: 1.0.28
+Versao: 1.0.29
 Repositorio oficial: `romulorenatoss-maker/padrao-desenvolvimento`.
 
 Orienta IAs a trabalhar com o mesmo metodo: criar prototipos visuais com dados e regras simulados, revisar o comportamento com o responsavel e converter o aprovado ao real com documentacao por DNA de ponta a ponta. Modularizacao, contratos/RPCs, analise de impacto, preservacao do visual aprovado e limpeza verificada tornam alteracoes e remocoes rastreaveis; instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
@@ -25,7 +25,7 @@ A tabela e tambem o catalogo nominal conferido pelo validador. Nao repetir uma c
 
 | Skill | Quando consultar | Responsabilidade |
 |---|---|---|
-| [analisar](skills/analisar/SKILL.md) | Toda execucao tecnica | Leitura dirigida, impacto e gate de criacao de arquivos. |
+| [analisar](skills/analisar/SKILL.md) | Toda execucao tecnica | Leitura dirigida, cobertura integral da tela por dominio, impacto e gate de criacao de arquivos. |
 | [iniciar-projeto](skills/iniciar-projeto/SKILL.md) | Projeto novo; implantacao/migracao do bootstrap | AGENTS minimo, CLAUDE.md ponte e primeira capacidade necessaria. |
 | [auditar-projeto](skills/auditar-projeto/SKILL.md) | Organizar projeto existente ou diagnostico amplo | Descobrir, mapear modulos e propor organizacao por lacunas comprovadas. |
 | [especificar](skills/especificar/SKILL.md) | Capacidade, regra, fluxo, tela, aba ou acao | Perguntas faltantes, proposta, utilidade dos elementos e aprovacao. |
@@ -33,7 +33,7 @@ A tabela e tambem o catalogo nominal conferido pelo validador. Nao repetir uma c
 | [motion-principles](skills/motion-principles/SKILL.md) | Criar/revisar movimento no recorte de interface autorizado | Pacote completo Design Motion Principles, acessibilidade e movimento com finalidade na stack aprovada. |
 | [construir](skills/construir/SKILL.md) | Construcao, alteracao ou bug autorizado | Cadeia funcional completa, correcao com reteste e salvamento dos lotes aprovados. |
 | [desempenho-mobile](skills/desempenho-mobile/SKILL.md) | Analisar/criar/editar/revisar pagina web/mobile e dependencias; lentidao, offline, APK ou atualizacao | Inventario condicional por pagina/recurso, receita de abertura/resposta, persistencia/sync, atualizacao segura, build e aceite por medicao. |
-| [seguranca](skills/seguranca/SKILL.md) | Entrada, acesso, dados, banco, integracao ou efeito critico | Controles no runtime, autorizacao e integridade. |
+| [seguranca](skills/seguranca/SKILL.md) | Triagem de toda tela trabalhada; entrada, acesso, dados, banco, integracao ou efeito critico | Superficies por capacidade, controles no runtime, autorizacao e integridade. |
 | [documentacao](skills/documentacao/SKILL.md) | Conhecimento canonico alterado | Destinos, nomes e vinculos documentais sem duplicacao. |
 | [prototipo-real](skills/prototipo-real/SKILL.md) | Prototipo convertido/integrado/comparado ao real | Preservar proposta e trocar simulacao por contratos reais. |
 | [backup-recuperacao](skills/backup-recuperacao/SKILL.md) | Saude de backup na entrada/bootstrap; portabilidade, contingencia e restauracao | Cobrar copia independente ativa; setup de destinos/acessos, corte consistente, restauracao isolada e virada conferida. |
@@ -46,6 +46,7 @@ Ponytail e complemento externo oficial `DietrichGebert/ponytail`, em modo `full`
 O catalogo acima descobre as skills. O [mapa rapido por pedido](skills/analisar/SKILL.md#mapa-rapido-por-pedido) classifica o efeito e encaminha somente as leituras necessarias; nao repetir esse mapa nos AGENTS consumidores.
 
 ## Quem define cada padrao
+- Cobertura da pagina: [analisar](skills/analisar/SKILL.md#cobertura-integral-da-tela-por-dominio) exige reconciliar todas as capacidades e dominios antes/depois de qualquer passagem, inclusive partes fora do diff; [verificar](skills/verificar/SKILL.md#cobertura-integral-da-tela-por-dominio) confere descoberta, requisitos, evidencias e achados. Alcance de escrita e testes proporcionais continuam separados da cobertura.
 - Consulta visual: [entrada unica e ordem de escolha](skills/interface/SKILL.md#consulta-unica-dos-padroes-visuais) para qualquer peca/propriedade. O catalogo do projeto indexa composicoes e fichas; toda passagem confere a cobertura da tela inteira, preservando o alcance autorizado.
 - Padroes locais progressivos: [modelo tecnico](templates/PADRAO_TECNICO.md) e [modelo visual](templates/PADRAO_VISUAL.md) completam os donos existentes do projeto; [documentacao](references/DOCUMENTACAO.md#padroes-locais-preenchiveis) define os destinos. Toda criacao/correcao consulta esses contratos e passa pela [conferencia do fiscal](skills/verificar/SKILL.md#conferencia-obrigatoria-do-fiscal).
 - Estrutura, modulos, nomes e catalogo condicional de artefatos: [references/ARQUITETURA.md](references/ARQUITETURA.md), consultado pelas skills de analise/auditoria/construcao.
@@ -79,6 +80,8 @@ Executar `python3 scripts/validate_standard.py` e `python3 -m unittest discover 
 Correcao fiel: DNA -> trecho vigente no dono -> codigo/consumidores -> teste atingido. Evolucao: briefing visual, fluxo do app e TRD pertinentes; reconstrucao: revisao exata de fontes/assets e guia modular com contratos/RPCs/dados/seguranca/ordem/aceite. Conteudo e destinos em [references/DOCUMENTACAO.md](references/DOCUMENTACAO.md#contratos-de-projeto-e-reconstrucao); implementacao e limpeza em `construir`, verificacao/fiscal em `verificar`. Resumo rapido e referencia ao detalhe, sem retirar mapas nominais ou checks locais.
 
 A tela do prototipo aprovado ja e documentada no dono vigente, com estado PROTOTIPO, DNAs, regras, revisao/fontes e simulacoes/contratos a integrar. Conversao atualiza a mesma fonte e verifica prototipo x real, sem refazer entendimento nem duplicar manual. Falta indispensavel e resolvida antes da implementacao dependente; a entrega visual local continua rapida conforme `prototipo-real`.
+
+Migracao 1.0.29: completar a [cobertura por dominio](references/DOCUMENTACAO.md#cobertura-da-tela-por-dominio) no TELA.md/dono existente, aproveitando mapas e inventarios sem duplicar regras. Em toda passagem, inclusive ajuste de uma funcao, reconciliar capacidades, componentes, estados e requisitos da tela inteira; triar visual, 31 criterios, seguranca e demais dominios pertinentes, inclusive fora do diff. Reutilizar provas validas e executar ensaios conforme efeito/risco/lacuna. O fiscal deriva cobertura independente, cobra omissoes, correcoes autorizadas e propostas para os demais achados. Aplicar tambem no [fechamento do prototipo](skills/prototipo-real/SKILL.md#conferencia-antes-do-fechamento-do-prototipo), preservando salvamento progressivo, aceite visual, pendencias reais e autorizacao de conversao. A guarda central verifica distribuicao/encaminhamentos, nao executa auditoria de apps nem comprova ativacao; sem scanner no runtime ou reforma global. Instalacao/recarga seguem [INSTALL](INSTALL.md). Rollback por nova versao restrita a este lote, preservando inventarios, fontes, decisoes, evidencias, pendencias e trabalho alheio.
 
 Migracao 1.0.28: completar a entrada unica do catalogo visual vigente pela [matriz de grupos](templates/PADRAO_VISUAL.md#matriz-de-cobertura), preservando IDs, fichas e familias especializadas existentes. Vincular papel/contexto a selecao padrao, medidas e implementacao; procurar tela/composicao aprovada compativel antes de propor outra. Sem referencia/escolha indispensavel, apresentar estrutura concreta e perguntar antes da escrita dependente, sem repetir decisao ja dada. Em cada criacao/edicao/revisao/padronizacao, [reconciliar a cobertura da tela inteira](skills/interface/SKILL.md#conferencia-integral-em-cada-passagem) no mapa existente, separando presenca, conformidade e evidencia; reutilizar prova valida e declarar lacunas. Perfil entre projetos exige adocao expressa e origem/revisao, sem trocar identidade por atualizar o plugin. Fiscal cobra consulta, cobertura e estados independentemente do resumo do construtor. Guardas estruturais nao comprovam comportamento, renderizacao, aceite ou ativacao. Preservar os contratos de desempenho, fila e estagio; nao criar segundo catalogo, scanner de runtime ou reforma fora do alcance. Rollback por nova versao restrita a este lote, preservando mapas, decisoes, fontes e trabalho alheio; instalacao/recarga seguem [INSTALL](INSTALL.md).
 

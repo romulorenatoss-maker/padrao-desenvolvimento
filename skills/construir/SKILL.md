@@ -23,7 +23,7 @@ Nao misture refatoracao conveniente com o alcance pedido. Nao reverta trabalho a
 
 Em criacao ou separacao de JavaScript autorizada, aplicar [responsabilidades, nomes e limites](../../references/ARQUITETURA.md#javascript-por-responsabilidade-e-tamanho) e [cabecalho/DNA junto da unidade funcional](../../references/DOCUMENTACAO.md#identificacao-e-documentacao-interna-do-codigo). Reconciliar carregamento, interface publica, mapas e consumidores; comentario/ID nao substitui contrato ou teste. Prototipo segue a mesma organizacao reutilizavel, com simulacao isolada.
 
-Aplique seguranca quando houver superficie de seguranca e documentacao quando o conhecimento canonico mudar. Termine com verificar.
+Em tela/funcao, aplicar antes e depois a [cobertura integral por dominio](../analisar/SKILL.md#cobertura-integral-da-tela-por-dominio), mesmo em ajuste pontual. Reconciliar capacidades preservadas e entregar ao fiscal cobertura, fontes, evidencias e achados; executar somente o alcance autorizado. Aplique seguranca nas superficies identificadas e documentacao quando o conhecimento canonico mudar. Termine com verificar.
 
 ## Construcao de app e velocidade de uso
 

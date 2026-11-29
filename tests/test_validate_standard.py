@@ -568,6 +568,84 @@ class DistributionTests(unittest.TestCase):
                     path.write_text(original, encoding="utf-8")
         self.assertEqual(validate(self.root), [])
 
+    def test_screen_coverage_owners_are_required(self):
+        cases = [
+            ("skills/analisar/SKILL.md", "## Cobertura integral da tela por dominio"),
+            ("references/DOCUMENTACAO.md", "### Cobertura da tela por dominio"),
+            ("skills/seguranca/SKILL.md", "## Triagem de seguranca da tela inteira"),
+            ("skills/verificar/SKILL.md", "### Cobertura integral da tela por dominio"),
+            ("skills/prototipo-real/SKILL.md", "## Conferencia antes do fechamento do prototipo"),
+        ]
+        for owner, heading in cases:
+            with self.subTest(owner=owner):
+                path = self.root / owner
+                original = path.read_text(encoding="utf-8")
+                try:
+                    self.edit(owner, heading, "## Contrato removido")
+                    self.assertIn(f"{owner}: contrato de cobertura ausente: {heading.lstrip('# ')}",
+                                  validate(self.root))
+                finally:
+                    path.write_text(original, encoding="utf-8")
+
+    def test_screen_coverage_routes_cannot_degrade_to_generic_links(self):
+        anchor = "#cobertura-integral-da-tela-por-dominio"
+        record = "#cobertura-da-tela-por-dominio"
+        cases = [
+            ("README.md", "skills/analisar/SKILL.md", anchor),
+            ("README.md", "skills/verificar/SKILL.md", anchor),
+            ("README.md", "skills/prototipo-real/SKILL.md", "#conferencia-antes-do-fechamento-do-prototipo"),
+            ("skills/analisar/SKILL.md", "../../references/DOCUMENTACAO.md", record),
+            ("skills/analisar/SKILL.md", "../verificar/SKILL.md", anchor),
+            ("references/DOCUMENTACAO.md", "../skills/analisar/SKILL.md", anchor),
+            ("references/DOCUMENTACAO.md", "../skills/verificar/SKILL.md", anchor),
+            ("templates/PADRAO_TECNICO.md", "../skills/analisar/SKILL.md", anchor),
+            ("skills/construir/SKILL.md", "../analisar/SKILL.md", anchor),
+            ("skills/interface/SKILL.md", "../analisar/SKILL.md", anchor),
+            ("skills/seguranca/SKILL.md", "../analisar/SKILL.md", anchor),
+            ("skills/desempenho-mobile/SKILL.md", "../analisar/SKILL.md", anchor),
+            ("skills/desempenho-mobile/references/construcao.md", "../../analisar/SKILL.md", anchor),
+            ("skills/desempenho-mobile/references/medicao-aceite.md", "../../analisar/SKILL.md", anchor),
+            ("references/SEGURANCA.md", "../skills/seguranca/SKILL.md", "#triagem-de-seguranca-da-tela-inteira"),
+            ("skills/verificar/SKILL.md", "../analisar/SKILL.md", anchor),
+            ("skills/verificar/SKILL.md", "../../references/DOCUMENTACAO.md", record),
+            ("skills/verificar/SKILL.md", "../seguranca/SKILL.md", "#triagem-de-seguranca-da-tela-inteira"),
+            ("skills/prototipo-real/SKILL.md", "../analisar/SKILL.md", anchor),
+            ("skills/prototipo-real/SKILL.md", "../verificar/SKILL.md", anchor),
+        ]
+        for owner, target, section in cases:
+            with self.subTest(owner=owner, target=target, section=section):
+                path = self.root / owner
+                original = path.read_text(encoding="utf-8")
+                try:
+                    self.edit(owner, f"]({target}{section})", f"]({target})")
+                    self.assertIn(f"{owner}: ponte para cobertura integral ausente: {target}{section}",
+                                  validate(self.root))
+                finally:
+                    path.write_text(original, encoding="utf-8")
+        self.assertEqual(validate(self.root), [])
+
+    def test_screen_coverage_records_keep_discovery_applicability_and_proof_separate(self):
+        owner = "references/DOCUMENTACAO.md"
+        path = self.root / owner
+        original = path.read_text(encoding="utf-8")
+        heading = "### Cobertura da tela por dominio\n"
+        prefix, _, rest = original.partition(heading)
+        section, separator, suffix = rest.partition("\n## ")
+        for field in ("Capacidade e locais", "Descoberta e esperado", "Dominio e fonte",
+                      "Aplicabilidade", "Implementacao e estagio", "Verificacao e evidencia",
+                      "Achado e encaminhamento"):
+            with self.subTest(field=field):
+                try:
+                    row = next(line for line in section.splitlines() if line.startswith(f"| {field} |"))
+                    # A linha deslocada para outra secao nao satisfaz o contrato dono.
+                    changed = section.replace(row + "\n", "")
+                    path.write_text(prefix + heading + changed + separator + suffix + "\n" + row + "\n",
+                                    encoding="utf-8")
+                    self.assertIn(f"{owner}: campo separado da cobertura ausente: {field}", validate(self.root))
+                finally:
+                    path.write_text(original, encoding="utf-8")
+        self.assertEqual(validate(self.root), [])
+
     def test_mobile_missing_resource_or_evaluator_fails(self):
         for relative in ("skills/desempenho-mobile/references/offline-atualizacao.md",
                          "skills/desempenho-mobile/scripts/verificar_desempenho.py",

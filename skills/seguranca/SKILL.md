@@ -1,6 +1,6 @@
 ---
 name: seguranca
-description: Use junto da skill principal quando a tarefa toca autenticacao, autorizacao, sessao, entrada, banco, upload, segredo, integracao, permissao, escopo, dados sensiveis ou efeitos financeiros/criticos.
+description: Use na triagem das superficies de toda tela criada, alterada ou revisada, inclusive funcoes preservadas; tambem quando a tarefa toca autenticacao, autorizacao, sessao, entrada, banco, upload, segredo, integracao, permissao, escopo, dados sensiveis ou efeitos financeiros/criticos.
 ---
 
 # Seguranca
@@ -20,6 +20,12 @@ Nunca exponha segredos em resposta, commit, log ou documentacao.
 Reutilizar controles centrais por referencia; nao repetir politica generica em cada modulo. Campo do cliente nao comprova permissao, empresa, preco, credito, saldo ou MFA.
 
 Dados compartilhados nao ampliam acesso entre empresas, papeis ou finalidades. Validar escopo na leitura/escrita pelo contrato; avaliar constraints de identidade/empresa e RLS/grants pertinentes. Conta de servico privilegiada nao dispensa verificacao no backend. Retirada/anonimizacao/expurgo exige politica, autorizacao, auditoria e corrida concorrente verificadas; nao registrar telefones, mensagens ou segredos em evidencias publicas. Fonte: [retirada segura](../../references/DADOS.md#retirada-segura-de-dados-e-modulos).
+
+## Triagem de seguranca da tela inteira
+
+Em cada passagem por tela/funcao, aplicar a [cobertura integral por dominio](../analisar/SKILL.md#cobertura-integral-da-tela-por-dominio) a todas as capacidades inventariadas, inclusive preexistentes fora do diff. Identificar entradas/saidas, dados, identidades/empresas, acoes e contratos reais ou previstos; triar os controles pertinentes e os [oito riscos](../../references/SEGURANCA.md#auditoria-dirigida--oito-riscos), agrupando somente condicoes equivalentes e nomeando os locais. Pedido visual nao dispensa essa triagem.
+
+Registrar aplicabilidade/motivo, controle encontrado ou faltante, fonte/revisao e evidencia/limite no dono existente. No prototipo, distinguir protecao local exercitada e obrigacao real pendente: simulacao nao comprova servidor seguro; ausencia de backend/acesso nao torna o requisito nao aplicavel. Reutilizar prova valida; aprofundar e testar conforme efeito, risco ou lacuna, sem executar todas as suites novamente por rotina. Achados e propostas seguem a cobertura central; consulta/triagem nao autoriza teste invasivo, leitura de segredo, alteracao de permissao/dados ou ampliacao da escrita.
 
 ## Observabilidade compatível e sem vazamento
 

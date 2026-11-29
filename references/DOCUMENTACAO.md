@@ -165,6 +165,22 @@ Intencoes futuras ainda sem pagina ficam em PREVISTO no dono atual/assunto do pr
 
 Ao receber uma decisao, atualizar o item correspondente pelo ID. Ao mover, preservar identidade e ajustar LOCAL/rotas e links. Ao remover/alterar capacidade, conferir e atualizar os itens consumidores comprovadamente afetados, dizendo o novo destino e como a informacao continua (ou que interrupcao foi explicitamente aprovada). Mudanca apenas de aparencia nao presume alterar contrato. A manutencao e consulta seguem `documentacao` e `especificar`; nenhum documento passa a permitir uma regra de negocio nova por si.
 
+### Cobertura da tela por dominio
+
+Em cada passagem, manter no TELA.md/documento dono a [cobertura integral](../skills/analisar/SKILL.md#cobertura-integral-da-tela-por-dominio), junto dos itens funcionais, mapa visual e inventario de desempenho existentes. A tabela/bloco equivalente referencia esses registros, sem duplicar seus valores/regras. Usar os seguintes campos factuais; agrupar somente locais de condicoes equivalentes e conservar a rastreabilidade de cada um:
+
+| Campo | Conteudo |
+|---|---|
+| Capacidade e locais | IDs existentes, regioes/acoes/estados, efeitos e dependencias; inclusive partes preservadas fora do diff. |
+| Descoberta e esperado | Presente, ausencia comprovada no alcance ou NAO_VERIFICADO; requisito ausente com decisao/contrato que o exige. |
+| Dominio e fonte | Requisito aplicavel e link/ancora/revisao do catalogo, contrato, perfil ou criterio existente. |
+| Aplicabilidade | APLICA, NAO_SE_APLICA ou A_DEFINIR, condicao e motivo; enumerar os dominios/locais de cada agrupamento. |
+| Implementacao e estagio | Encontrado e delta, fonte efetivamente usada, decidido/simulado/construido e PROTOTIPO/REAL; pendencia real nao vira implementacao. |
+| Verificacao e evidencia | PASSOU, FALHOU, NAO_EXECUTADO ou NAO_SE_APLICA justificado; esperado/observado, revisao/ambiente/condicoes, evidencia nova ou herdada com validade. |
+| Achado e encaminhamento | Desvio, requisito faltante ou limite; corrigido/preservado/proposto/impedido, motivo, impacto e vinculo para ajuste/levantamento na fila existente. |
+
+Registrar tambem a revisao e o alcance da reconciliacao, partes inacessiveis e lacunas. Nao transformar um check de presenca em conformidade. Evidencia detalhada continua no mecanismo existente e a tela aponta para ela; perguntas/tarefas abertas ficam na temp, sem segundo backlog. Registrar fontes, fatos e decisoes imediatamente, sem esperar o fechamento do [fiscal](../skills/verificar/SKILL.md#cobertura-integral-da-tela-por-dominio); esse salvamento nao aprova nem certifica o conteudo.
+
 ## Rastreabilidade DNA, issue, PR e commit
 
 No item/secao do documento dono, associar os IDs existentes aos links completos de issue e PR do repositorio correto e ao commit conferido. DNA identifica a capacidade/elemento estavel; issue identifica tarefa; PR identifica entrega. Nunca substituir/sufixar o DNA com o numero GitHub, inventar identificador para preencher campo ou usar numero solto sem repositorio. Uma issue/PR pode atingir varios DNAs e um DNA pode ter varias entregas; nao exigir correspondencia um-para-um.
@@ -184,7 +200,7 @@ Proibidos como atalhos: PLANO.md, FINAL.md, V2.md, notas de agente, resumo/memor
 
 ## Conexoes funcionais e rastreabilidade bidirecional
 
-Fonte dona do mapa de ligacoes; atualizar a cadeia/documento existente do projeto, sem arquivo YAML, indice universal, banco ou skill nova por campo. Aplicar sob demanda a campos, acoes, status, modais, eventos, calculos e contratos novos/alterados. Pedido direto claro continua executavel imediatamente no prototipo no local solicitado; analise/proposta sem ordem nao escreve codigo; REAL expresso nao presume deploy.
+Fonte dona do mapa de ligacoes; atualizar a cadeia/documento existente do projeto, sem arquivo YAML, indice universal, banco ou skill nova por campo. Aplicar a descoberta/triagem pela [cobertura integral da tela](../skills/analisar/SKILL.md#cobertura-integral-da-tela-por-dominio); aprofundar campos, acoes, status, modais, eventos, calculos e contratos conforme alteracao, dependencia, risco ou lacuna identificados, preservando evidencia valida. Pedido direto claro continua executavel imediatamente no prototipo no local solicitado; analise/proposta sem ordem nao escreve codigo; REAL expresso nao presume deploy.
 
 Rastrear pedido/regra -> capacidade/DNA -> entradas -> processamento/contrato -> saidas -> consumidores -> testes -> aprovacao, e o percurso inverso do consumidor ate a decisao aprovada. Investigar finalidade, origem, entrada, modulo dono, destino, quem usa, reflexos de editar/excluir/cancelar/recalcular, prova e autorizacao. Buscar sinonimos e simbolos tecnicos em eventos, handlers, rotas, imports, DTOs, queries, tabelas, jobs e chamadas dinamicas; ampliar o recorte conforme evidencias. Busca literal vazia nao comprova ausencia.
 
