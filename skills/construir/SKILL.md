@@ -76,6 +76,8 @@ Antes de criar/alterar, consultar `especificar` e a revisao aprovada aplicavel; 
 
 Para UI, resolver o [mapa visual documentado da tela](../interface/SKILL.md#mapa-visual-documentado-da-tela) e registrar [consulta e justificativa antes da escrita](../interface/SKILL.md#consulta-e-justificativa-antes-da-escrita). Montar com a composicao/pecas escolhidas; nao substituir essa consulta por aparencia lembrada ou por uma justificativa escrita depois do codigo.
 
+Ao criar/editar pagina web/mobile ou dependencia, consultar e manter o [inventario de desempenho](../desempenho-mobile/references/construcao.md#inventario-de-desempenho-por-tela-e-recurso), aplicar criterios pertinentes e entregar ao fiscal o que existia, mudou, foi verificado e falta, com motivo/fonte por item/local. Reutilizar os mecanismos comuns e preservar visual, contratos e seguranca; item fora do alcance nao vira nao aplicavel nem permite afirmar otimizacao integral.
+
 Toda alteracao visual/interativa, inclusive indireta em consumidor compartilhado, entra na fila persistente de `interface` secao 6. Autorizar antes da escrita somente locais fora do alcance vigente; migracao global expressa dos equivalentes dispensa nova permissao por tela conforme `interface`. Mostrar uma tela/modal por vez depois da implementacao, com print real e confirmacao explicita. Nao encerrar o pedido nem promover regra pendente antes de conferir todos os locais atingidos. Verificacao tecnica nao substitui a resposta do responsavel.
 
 Cada elemento novo/alterado precisa da tarefa e do efeito definidos no contrato de utilidade. Nao fabricar botoes, abas, campos ou funcoes para parecer completo. Preserve requisito aprovado: remover/esconder um botao necessario nao corrige sua implementacao.

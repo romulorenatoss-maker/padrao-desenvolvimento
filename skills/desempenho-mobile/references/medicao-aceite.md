@@ -5,6 +5,7 @@
 - [Contrato de medicao](#contrato-de-medicao)
 - [Orcamentos iniciais](#orcamentos-iniciais)
 - [Cenarios de aceite](#cenarios-de-aceite)
+- [Conferencia do inventario](#conferencia-do-inventario)
 - [Avaliador de evidencias](#avaliador-de-evidencias)
 - [Fontes tecnicas](#fontes-tecnicas)
 
@@ -102,6 +103,58 @@ Fiscal confronta trace/artefato e diff, nao apenas o resumo do executor.
 Nao certificar performance no aparelho por build, print, teste de parser,
 types, numero de arquivos ou texto "offline first". Nao desativar permissao,
 integridade, idempotencia ou durabilidade para atingir um tempo.
+
+## Conferencia do inventario
+
+Ao revisar pagina/recurso, confrontar o [inventario e seus 31 criterios](construcao.md#inventario-de-desempenho-por-tela-e-recurso)
+com pedido, mapa, codigo, contratos, configuracao ativa e evidencias pertinentes.
+Derivar a cobertura independentemente do resumo do construtor: todos os IDs
+precisam de classificacao ou vinculo ao dono comum, incluindo usos/estados
+atingidos. Lista parcial nao vira completa por conter somente os itens feitos.
+
+Conferir se a consulta antecedeu a escrita dependente e se cada conclusao tem
+fonte/revisao e alcance. Se a etapa foi omitida, registrar a omissao e realizar
+consulta, revisao/correcao e nova conferencia reais; nao inventar leitura
+retroativa nem reescrever codigo conforme somente para aparentar a ordem.
+
+Para cada item/local, conferir separadamente aplicabilidade e motivo,
+implementacao encontrada/delta, resultado da verificacao e o que falta/por que.
+Inspecao de codigo pode comprovar uma propriedade estatica, mas nao substitui
+resposta HTTP, consulta executada, trace, teste de falha ou tempo quando esses
+forem a evidencia exigida. Reconciliar evidencias herdadas com recurso, ambiente
+e condicoes atuais; mudanca invalida somente a prova dependente.
+
+| Caso de conferencia | Resultado exigido |
+|---|---|
+| Item omitido, NAO_SE_APLICA sem motivo ou lista so dos concluidos | Corrigir cobertura/classificacao; falta de acesso ou escopo e limite, nao inexistencia. |
+| Codigo/configuracao existe, mas comportamento pertinente nao foi exercitado | IMPLEMENTADO/PARCIAL conforme fonte e NAO_EXECUTADO na verificacao; nao declarar ganho medido. |
+| Fonte comum verificada, mas rota/origem/ambiente consumidor mudou | Revalidar o vinculo e o efeito atingidos antes de herdar PASSOU. |
+| Dez itens conferidos e restante desconhecido | Inventario/cobertura parcial; completar triagem dos IDs sem inventar verificacao. |
+| Todos os IDs classificados, varios itens sem implementacao/prova | Inventario completo pode ter atendimento parcial; nao declarar tela otimizada/conforme integralmente. |
+| Ajuste local com achado independente preexistente | Preservar achado/limite e concluir somente o recorte comprovado; nao exigir provisionamento/refatoracao global. |
+| Item aplicavel faltante apenas anotado, sem correcao nem proposta | Cobrar a correcao ja autorizada ou a proposta concreta de ajuste/levantamento, preservando o alcance e o estado factual. |
+| Falha aplicavel no alcance ou verificacao indispensavel ausente | Retornar correcao/reteste ou declarar parte bloqueada; nao dispensar requisito para fechar. |
+| Skeleton rapido, UI otimista ou stream usados como prova de conclusao | Conferir primeira tarefa, persistencia/efeito oficial ou fim real do stream separadamente. |
+| Mais cache/instancias/telemetria adicionados sem demonstrar necessidade | Conferir custo, limites e autorizacao; infraestrutura extra nao comprova otimizacao. |
+
+Entregar no registro de revisao existente os IDs/locais analisados, o que ja
+existia, o que mudou, o que passou/falhou/nao foi executado e os motivos dos
+nao aplicaveis/indefinidos. O resumo pode agrupar resultados, mas cada item
+permanece rastreavel no dono. Preservar lacunas fora do lote; nao esconde-las
+nem tornar todo ajuste dependente de medi-las. Fiscal tecnico nao substitui
+aceite visual quando houve efeito de interface.
+
+Conferir as [propostas de ajuste](construcao.md#achados-e-proposta-de-ajuste):
+IDs/locais, fato, mudanca sugerida ou levantamento, beneficio esperado, impacto,
+dependencias e verificacao prevista. Confirmar que foram apresentadas no
+alcance pertinente; anotar pendencia silenciosa nao satisfaz essa etapa.
+Proposta aceita segue a execucao autorizada, sem marcar o item como feito antes.
+
+Encaminhar somente checks aplicaveis e exigidos ao perfil/runner adotado.
+O avaliador abaixo verifica medicoes fornecidas; nao valida este inventario
+documental nem aceita NAO_SE_APLICA como PASSOU. Nao colocar os 31 IDs em
+required_checks indiscriminadamente. Guardas da distribuicao protegem presenca
+e roteamento da lista, sem medir o consumidor nem provar obediencia da IA.
 
 ## Avaliador de evidencias
 

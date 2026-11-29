@@ -164,6 +164,8 @@ Nao padronizar apenas classes: verificar tamanho computado/renderizado do icone,
 
 ## Estados de carregamento e movimento com finalidade
 
+Em toda pagina criada, alterada ou revisada, consultar o [inventario de desempenho](../desempenho-mobile/references/construcao.md#inventario-de-desempenho-por-tela-e-recurso) e registrar a aplicacao dos estados e recursos pertinentes no dono. Aparencia aprovada de skeleton, busca ou lista nao comprova custo, rede ou tempo; preservar a verificacao visual e a de desempenho separadamente.
+
 Toda interface criada/alterada trata os estados pertinentes; reutilizar o componente existente e registrar a aplicacao no documento dono. Skeleton cabe no conteudo assincrono ainda desconhecido, preservando dimensoes/foco e sem esconder dados ja conhecidos; operacao instantanea nao precisa de skeleton artificial. Lazy loading cabe em imagens/conteudo secundario pesado, nunca atrasa controles, alertas ou informacao essenciais. Carregamento termina em sucesso/erro recuperavel, preserva entradas e impede envio duplicado.
 
 Progresso determinado usa medicao real; sem total conhecido, usar indicador indeterminado, nunca percentual inventado. Comando enviado nao e estado confirmado nem tarefa concluida. Animacao de entrada/saida ou troca de estado deve explicar a mudanca sem atrasar clique, teclado ou operacao frequente. Respeitar `prefers-reduced-motion`, sem perder a informacao/atencao do alerta. Nao colocar spinner, skeleton, fade ou hover em todo elemento por rotina.

@@ -80,6 +80,12 @@ Decisao do fiscal para cada diferenca visual:
 | Peca OBSERVADO/A_DEFINIR ou origem incerta | Registrar `D##` e resolver somente a decisao dependente, uma pergunta por vez; nao presumir excecao ou padrao. |
 | Peca PROPOSTO sem promocao decidida | Nao certificar como padrao nem impor heranca; preservar base aprovada e aceite local que existirem, resolver a lacuna pertinente. Proposta recusada nao volta como padrao. |
 
+### Cobertura do inventario de desempenho
+
+Em pagina/capacidade web ou mobile e dependencias, aplicar a [conferencia do inventario](../desempenho-mobile/references/medicao-aceite.md#conferencia-do-inventario). Confrontar os criterios, mapa, diff, fontes e evidencias, derivando a cobertura independentemente da lista do construtor. Conferir consulta anterior a escrita, justificativa de aplicabilidade, implementacao/delta, resultado e limite por item/local; ausencia de prova nao e PASSOU.
+
+Reprovar omissoes, nao aplicabilidade sem fundamento e alegacao de tela otimizada com cobertura parcial. Revalidar heranca quando fonte/ambiente/condicao mudou. Corrigir falhas do alcance; preservar achados independentes sem exigir reforma global. Entregar o que foi feito, nao feito, nao verificado e por que, incluindo as propostas concretas para faltas pertinentes ainda fora da execucao autorizada; pendencia apenas anotada nao cumpre a etapa. Manter separados inventario completo, conformidade do recorte e desempenho medido.
+
 ### Cobertura do mapa visual e dos estados
 
 Confrontar o [mapa documentado da tela](../interface/SKILL.md#mapa-visual-documentado-da-tela), catalogo, pedido, diff e fontes realmente consumidas. Conferir tambem a [consulta e justificativa anteriores a escrita](../interface/SKILL.md#consulta-e-justificativa-antes-da-escrita): referencias efetivamente lidas, revisoes, escolha de reutilizacao/configuracao/variante e motivo de cada diferenca. Link ou declaracao acrescentados apos construir nao comprovam a etapa previa. Ausencia de evidencia e FALHOU nesse requisito; devolver para revisao/correcao contra o contrato e registrar a omissao, sem fabricar cumprimento retroativo.

@@ -2,12 +2,129 @@
 
 ## Indice
 
+- [Inventario por tela e recurso](#inventario-de-desempenho-por-tela-e-recurso)
+- [Criterios de desempenho](#criterios-de-desempenho)
 - [Perfil e estrutura](#perfil-e-estrutura)
 - [Sequencia de abertura](#sequencia-de-abertura)
 - [Interacao e carregamento](#interacao-e-carregamento)
 - [Persistencia e contratos](#persistencia-e-contratos)
 - [Preparacao do APK](#preparacao-do-apk)
 - [Fontes tecnicas](#fontes-tecnicas)
+
+## Inventario de desempenho por tela e recurso
+
+Ao analisar, criar, editar ou revisar uma pagina/capacidade web ou mobile,
+consultar seu inventario antes da escrita. Na primeira passagem sem inventario,
+triar os 31 criterios abaixo a partir do mapa da tela, fontes e dependencias
+reais. Incluir abas, modais, buscas/autocompletes, listas e estados acionados
+pertinentes. Criterio pode atingir varios locais: conferir cada uso ou grupo
+com implementacao/condicoes equivalentes, identificando os locais cobertos.
+Os IDs PERF-01 a PERF-31 identificam criterios, nao substituem DNA funcional.
+
+Guardar a aplicacao local no TELA.md/documento dono existente, junto do mapa e
+por referencia ao [perfil tecnico](../../../templates/PADRAO_TECNICO.md#inventario-de-desempenho).
+API/consulta/job guardam contrato no seu dono; CDN, compressao, cache comum,
+pool, regioes, escala e observabilidade ficam no TRD/processo de infraestrutura
+equivalente. A tela aponta para o trecho comum, recurso, revisao e ambiente
+efetivamente consumidos. Nao copiar configuracoes nem criar um arquivo por item.
+
+Manter separados os campos abaixo, em tabela/bloco equivalente preenchido:
+
+| Campo do inventario | Registro factual |
+|---|---|
+| Item e local | PERF-##, rota/operacao/regiao, modo e DNAs existentes; ocorrencias cobertas. |
+| Dono e contrato | Link/ancora, fonte/revisao, criterio esperado, mecanismo compartilhado e configuracao pertinente. |
+| Aplicabilidade | APLICA, NAO_SE_APLICA ou A_DEFINIR, sempre com condicao e motivo verificaveis. |
+| Implementacao | IMPLEMENTADO, PARCIAL, NAO_IMPLEMENTADO ou NAO_VERIFICADO, com arquivos/configuracao; usar NAO_SE_APLICA somente quando a pratica nao se aplicar. |
+| Acao no lote | Ja existia e foi preservado, alterado agora, herdado por referencia ou somente analisado/nao alterado neste lote; identificar o delta real. |
+| Verificacao | PASSOU, FALHOU, NAO_EXECUTADO ou NAO_SE_APLICA, sem converter implementacao em prova de resultado. |
+| Evidencia e validade | Inspecao/teste/medicao, esperado e observado, fonte/candidata, artefato/ambiente, dados/rede/cache/aparelho pertinentes, data e local recuperavel. |
+| Limite e motivo | O que falta saber, implementar ou comprovar e por que; dependencia/decisao/impedimento concreto. |
+
+Nao omitir IDs da triagem; itens com a mesma justificativa podem compartilhar
+um registro que os enumere. NAO_SE_APLICA exige ausencia da condicao de uso ou
+decisao tecnica sustentada, nao falta de acesso, ferramenta, tempo ou escopo.
+Redis ausente nao prova que cache seja desnecessario. Configuracao encontrada
+nao prova resposta HTTP, deploy, trace ou uso real. Perfil APROVADO nao prova
+implementacao nem aprova automaticamente todos os consumidores.
+
+Em visitas seguintes, revalidar o que mudou, suas dependencias e a validade das
+evidencias reutilizadas. Nao repetir levantamento integral nem testes de infra
+inalterada por correcao local. Mudanca de origem, rota, build, dataset, contrato,
+ambiente ou configuracao invalida a evidencia dependente. Fonte comum verificada
+so sustenta a tela quando seu vinculo efetivo e as condicoes tambem conferem.
+
+Aplicar as regras pertinentes no alcance autorizado e corrigir falhas desse
+alcance; achado independente fica factual, sem virar NAO_SE_APLICA para fechar
+o lote. Registrar tarefas/perguntas abertas na temp privada ja prevista, por
+referencia a lacuna no dono; nao duplicar backlog no inventario. Uma inspecao
+nao autoriza refatorar outras telas, contratar servicos ou mover producao.
+Respeitar pedido somente leitura. Esta passagem e trabalho da IA/fiscal;
+nao instalar varredura dos 31 itens em cada navegacao do usuario.
+
+### Achados e proposta de ajuste
+
+Antes de encerrar a edicao/revisao, tratar cada item aplicavel ausente, parcial,
+falho ou sem verificacao exigida. Corrigir e conferir o que ja estiver no
+alcance autorizado; para o restante, apresentar proposta concreta por ID/local,
+agrupando somente ajustes coerentes. Informar fato encontrado, ajuste sugerido,
+beneficio esperado sem ganho inventado, prioridade/motivo, impacto em visual,
+funcao, dados ou infraestrutura, dependencias e como verificar o resultado.
+Se aplicabilidade for A_DEFINIR, propor o levantamento necessario, sem inventar
+uma otimizacao antes de conhecer o problema. Nao pedir de novo autorizacao ja dada.
+
+Registrar proposta/tarefa aberta no plano/temp existente e apresenta-la ao
+responsavel; o dono permanente conserva estado factual, limite e referencias.
+Proposto nao vira implementado/verificado. Na entrega, identificar o que foi
+corrigido e o que foi proposto, nao apenas dizer que ha pendencias. Proposta
+de melhoria independente nao bloqueia a conclusao do ajuste comprovado, mas
+sua ausencia nao cumpre a obrigacao de apresentar os achados pertinentes.
+
+## Criterios de desempenho
+
+Usar os mecanismos existentes e a stack escolhida; cumprir o contrato quando
+a condicao se aplicar. Comparar custo/beneficio antes de acrescentar servico,
+dependencia, cache, worker ou camada de renderizacao. Valores de debounce,
+timeout, pagina, pool e cache pertencem ao perfil local, com motivo/medida;
+nao impor numeros universais. Preservar seguranca, semantica e visual aprovado.
+Dados seguem [DADOS](../../../references/DADOS.md#desempenho-e-prova-de-consolidacao),
+acesso/telemetria seguem [seguranca](../../seguranca/SKILL.md), estados visuais
+seguem [interface](../../interface/SKILL.md) e resultados seguem
+[medicao e aceite](medicao-aceite.md#conferencia-do-inventario).
+
+| ID | Pratica e aplicabilidade | Contrato e evidencia pertinente |
+|---|---|---|
+| PERF-01 | Skeleton: regiao assincrona com espera perceptivel e conteudo ainda desconhecido. | Reutilizar estado de carregamento aprovado, reservar geometria, acessibilidade e movimento reduzido; preservar dados ja conhecidos e nao criar espera artificial. Conferir carregando/vazio/erro/conteudo e medir primeira tarefa utilizavel separadamente. |
+| PERF-02 | WebP/AVIF: imagens raster servidas pela pagina. | Preferir formato moderno quando bytes, qualidade e custo de decodificacao forem adequados aos clientes; tamanhos responsivos/miniaturas, dimensoes e fallback quando necessario. Preservar SVG/vetor apropriado; conferir arquivo efetivamente servido e bytes, nao apenas extensao. |
+| PERF-03 | Deduplicacao: leituras API equivalentes simultaneas ou repetidas sem necessidade. | Reutilizar uma consulta em voo/cache valido por operacao, parametros, usuario/empresa/permissao e contexto. Conferir rede em montagem, troca de aba e navegacao; evitar listeners/polls duplicados. Nao fundir mutacoes distintas; efeito repetido usa idempotencia propria. |
+| PERF-04 | Debounce: busca e autocomplete que disparam trabalho durante digitacao. | Aplicar intervalo adequado do perfil sem atrasar o texto digitado; preservar confirmacao explicita, cancelar quando suportado e descartar resposta obsoleta por identidade/contexto. Ensaiar digitacao rapida, resposta fora de ordem e troca de empresa; medir chamadas e resposta. |
+| PERF-05 | Paginacao: API/consulta de colecoes potencialmente crescentes. | Filtrar e limitar na origem, impor teto no servidor, ordenar de modo estavel com desempate e cursor/offset adequado. Medir itens/bytes/consultas; nao baixar tudo para recortar ou contar. Exportacao completa e operacao distinta, com limites/fila quando pertinente. |
+| PERF-06 | CDN: entrega de estaticos quando topologia/volume/latencia justificarem. | Reutilizar CDN do provedor quando adequada; registrar origem, cache, versionamento e invalidacao. Conferir resposta/latencia e falha do destino; nao cachear resposta privada publicamente nem tornar CDN requisito da abertura offline com assets locais. |
+| PERF-07 | Fila de jobs: tarefa lenta que pode concluir depois da interacao. | Reutilizar worker/fila duravel com ID/status, idempotencia, retry/backoff limitados, timeout/lease, concorrencia e recuperacao/falhas. Confirmar aceite duravel antes de dizer agendado; conclusao e separada. Testar reentrega/crash; nao adiar validacao critica nem confundir job, Web Worker e outbox offline. |
+| PERF-08 | N+1: consulta/chamada por linha ou entidade em uma colecao. | Usar lote/join/projecao pertinente, preservando cardinalidade e autorizacao. Medir numero de idas e volume em pagina representativa; nao trocar N+1 por join que multiplica dados ou busca ilimitada. |
+| PERF-09 | Brotli/gzip: respostas HTTP compressiveis. | Negociar Accept-Encoding/Content-Encoding e Vary corretos; conferir headers e bytes recebidos no ambiente real. Nao recomprimir midia ja comprimida; medir CPU e, em streaming, flush/buffering por rota, sem desativar compressao globalmente por tentativa. |
+| PERF-10 | Redis/cache de dados: leituras repetidas com ganho e tolerancia a desatualizacao demonstrados. | Reutilizar cache adequado; Redis quando houver necessidade. Definir chave isolada por contexto/permissao, TTL/invalidacao, limite de memoria, protecao contra recomputacao simultanea e falha/recuperacao. Conferir hit/miss, escrita, troca de contexto e indisponibilidade; cache nao concede acesso nem substitui fonte oficial. |
+| PERF-11 | Dependencias sem uso: pacotes/imports/recursos do cliente ou servidor. | Comprovar desuso incluindo imports dinamicos, build, plugins e consumidores; retirar dependencias exclusivas e reconciliar manifesto/lockfile. Conferir build/cadeia afetada e bytes quando objetivo for bundle; busca vazia nao autoriza remover. |
+| PERF-12 | Timeout: chamadas a APIs/servicos externos. | Definir limites de conexao, inatividade/resposta e total conforme cliente/operacao, cancelamento e erro recuperavel; retry so quando seguro, limitado e com backoff/jitter. Testar lentidao/queda; timeout ou abort local nao prova que mutacao remota nao ocorreu. |
+| PERF-13 | Streaming de IA: resposta interativa incremental suportada pelo provedor/canal. | Encaminhar deltas/eventos conforme chegam, medir primeira parcela e conclusao, tratar parcial/erro/cancelamento, renderizar lotes pequenos e conferir proxy/buffering. Nao simular digitacao apos receber tudo nem exigir um evento por token; sanitizar conteudo incremental e preservar decisao/moderacao exigida pelo fluxo. |
+| PERF-14 | UI otimista: acao reversivel cujo contrato permita antecipar apresentacao. | Mostrar estado pendente, manter ultimo confirmado e reconciliar/voltar em recusa ou conflito. Efeito oficial/financeiro depende da confirmacao adequada; offline exige recibo duravel conforme contrato. Ensaiar sucesso, erro, repeticao e concorrencia; feedback nao e falso salvo. |
+| PERF-15 | Lazy loading: imagens fora da primeira area util e do caminho critico. | Adiar carregamento com mecanismo nativo/compativel e dimensoes reservadas; conferir rolagem e trafego. Nao aplicar lazy a imagem principal/LCP; preservar descoberta/prioridade dos recursos essenciais. |
+| PERF-16 | Paralelismo: requisicoes realmente independentes. | Disparar com concorrencia limitada e falhas/cancelamento isolados; manter dependencias de sessao, permissao e ordem. Conferir waterfall e tempo util; nao esperar todos os complementos para liberar a tela nem disparar lote ilimitado. |
+| PERF-17 | Indices: consultas frequentes/custosas com plano e seletividade pertinentes. | Usar filtros, joins, ordenacao, cardinalidade e custo de escrita para decidir; conferir plano/tempo antes e depois. Nao criar indice por coluna por rotina. EXPLAIN ANALYZE executa a consulta: usar ambiente/operacao autorizados; migration segue contrato de dados. |
+| PERF-18 | OpenTelemetry: diagnostico por etapas de requisicoes lentas/distribuidas. | Reutilizar instrumentacao existente ou OTel quando adotado, propagacao de contexto e spans de API/banco/provedor com exportacao em lote, amostragem e limite de custo. Capturar trace real correlacionado e sanitizado; nao coletar corpos, tokens ou dados pessoais por padrao. Configurado sem captura nao e verificado. |
+| PERF-19 | Proximidade app/banco: comunicacao remota no caminho critico. | Registrar regioes/rede/topologia reais e medir latencia entre aplicacao e banco; preferir proximidade quando compativel com disponibilidade, residencia e custo. Mudanca de regiao exige alcance/autorizacao e recuperacao; nome da regiao sozinho nao prova latencia. |
+| PERF-20 | Renderizacao no servidor/build: conteudo cuja entrega inicial possa se beneficiar. | Escolher SSR/SSG/CSR ou combinacao pela tarefa, personalizacao, atualidade e perfil offline, preservando a stack adequada. Medir TTFB, JS/hidratacao e interatividade; build nao inclui dados privados. Nao reescrever toda tela por sigla nem confundir HTML recebido com tarefa pronta. |
+| PERF-21 | Terceiros: scripts/widgets nao essenciais a primeira tarefa. | Adiar por defer/async/import ou gatilho adequado, preservando ordem/dependencias e consentimento pertinente. Conferir rede/CPU/falha sem bloquear tarefa; nao adiar controle de seguranca indispensavel nem inserir terceiro que o projeto nao usa. |
+| PERF-22 | JavaScript por pagina: app com rotas/recursos que nao sao todos essenciais na entrada. | Separar entradas/chunks por uso e carregar recursos pesados sob demanda; verificar grafo/bundle e rede inicial, dependencias transitivas e duplicacao. Um arquivo por funcao nao basta; nao introduzir build/framework apenas para satisfazer o item em pagina simples. |
+| PERF-23 | Virtualizacao: lista longa cujo DOM/layout custe trabalho relevante. | Combinar janela de renderizacao com paginacao na origem; preservar foco, teclado, leitura assistiva, selecao e altura/rolagem. Medir DOM/jank/memoria e acessibilidade; lista curta nao exige virtualizador. |
+| PERF-24 | Projecao: consultas/payloads com campos alem do necessario ao contrato. | Solicitar/retornar somente colunas autorizadas usadas, incluindo identidade/cursor/versao necessarios; nao SELECT * nem objetos privados descartados apenas no frontend. Conferir SQL, payload e consumidores. |
+| PERF-25 | Pool: conexoes ao banco/servico reutilizaveis no runtime adotado. | Reutilizar pool/driver adequado, limite total somando instancias/workers, espera/timeout e devolucao em erro. Conferir saturacao/latencia e compatibilidade de transacao/sessao/prepared statements no modo escolhido; nao abrir pool novo por requisicao. |
+| PERF-26 | Re-render: atualizacoes de UI que repetem trabalho desnecessario. | Estado localizado, seletores/keys estaveis e atualizacao do afetado; cleanup de listeners/timers. Usar profiler para medir renders/DOM/heap; memoizacao somente com beneficio, preservando consistencia e sem remontar a pagina em cada toque. |
+| PERF-27 | Cache de estaticos no navegador: recursos HTTP reutilizaveis. | Assets versionados/hash podem ter cache longo/immutable; HTML/configuracao/manifesto/SW seguem revalidacao e atualizacao compatibilizadas. Conferir headers, cache frio/quente e nova versao; nao aplicar cache publico a privado nem conservar HTML antigo indefinidamente. |
+| PERF-28 | Varias instancias: carga/disponibilidade justificam escala horizontal. | Medir capacidade antes de escalar; balanceamento, readiness, drenagem, sessao/arquivos compartilhados, jobs idempotentes e teto do banco/pools. Conferir concorrencia/falha no alcance; uma instancia suficiente nao exige mais por checklist. |
+| PERF-29 | Fontes: webfonts usadas na interface. | Preferir hospedagem propria/embarcada quando adequada, respeitar licenca, limitar familias/pesos/subsets realmente usados e politica font-display/fallback. Medir bytes, conexoes, texto visivel e deslocamento; preload so essencial, preservar tipografia aprovada e caracteres necessarios. |
+| PERF-30 | RUM: experiencia real em ambiente com usuarios. | Definir coleta de campo por versao/rota/dispositivo/rede, metricas/alertas e canal existentes, amostragem, privacidade e orcamento. Conferir recebimento de amostras sanitizadas; sem trafego/amostra registrar limite. Laboratorio nao representa usuarios reais e telemetria nao deve bloquear a interacao. |
+| PERF-31 | Celular e rede lenta: paginas pertinentes ao uso mobile e caminho de rede. | Testar build de producao, aparelho/perfil, volume representativo, rede lenta, cache frio/quente e offline quando contratado; comparar baseline/candidato. Separar emulacao/throttling de aparelho fisico; falta de dispositivo e NAO_EXECUTADO, sem certificar velocidade por screenshot/score. |
 
 ## Perfil e estrutura
 
@@ -170,3 +287,12 @@ Conferir compatibilidade na versao realmente adotada:
 - [Arquitetura offline Android](https://developer.android.com/topic/architecture/data-layer/offline-first).
 - [Dividir tarefas longas na web](https://web.dev/articles/optimize-long-tasks).
 - [Riscos de bridge WebView](https://developer.android.com/privacy-and-security/risks/insecure-webview-native-bridges).
+- [Imagens criticas e prioridade de carregamento](https://web.dev/articles/optimize-lcp/).
+- [Cache HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching) e [compressao](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression).
+- [Reentrega de jobs e idempotencia](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html).
+- [Cache-aside Redis, validade e invalidacao](https://redis.io/docs/latest/develop/use-cases/cache-aside/).
+- [Eventos incrementais/SSE](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).
+- [Planos e execucao de consultas](https://www.postgresql.org/docs/current/sql-explain.html).
+- [Dimensionamento de pools entre instancias](https://node-postgres.com/guides/pool-sizing) e [compatibilidade PgBouncer](https://www.pgbouncer.org/features.html).
+- [Escolha da renderizacao](https://web.dev/articles/rendering-on-the-web) e [carregamento de fontes](https://web.dev/articles/font-best-practices).
+- [Custo do OpenTelemetry](https://opentelemetry.io/docs/specs/otel/performance/) e [dados sensiveis](https://opentelemetry.io/docs/security/handling-sensitive-data/).

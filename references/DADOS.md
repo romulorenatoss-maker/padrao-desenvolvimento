@@ -141,6 +141,8 @@ Atualizar contagens afetadas depois de uma acao confirmada ou por mecanismo exis
 
 ### Verificacao por pagina
 
+Na pagina/API/consulta atingida, consultar o [inventario de desempenho](../skills/desempenho-mobile/references/construcao.md#inventario-de-desempenho-por-tela-e-recurso) e registrar aplicabilidade/evidencia no dono dos dados, por referencia na tela. Paginacao, projecao, N+1, indices, cache, fila e pool seguem o contrato pertinente; ausencia de tecnologia nao justifica nao aplicabilidade nem autoriza instalacao automatica.
+
 Medir abertura util, consultas/idas ao banco, bytes, espera de rede/backend e processamento/renderizacao no navegador com cardinalidade representativa; distinguir primeiro acesso e cache aquecido. Conferir planos/indices das consultas custosas, consultas por linha e agregados repetidos. Mover trabalho pesado para JavaScript pode apenas trocar a espera de rede por travamento da interface. Registrar orcamento de tempo pertinente ao fluxo, sem prometer velocidade por contagem de tabelas ou teste com banco vazio.
 
 No recorte alterado, testar que badge lento/com erro nao prende a pagina nem falsifica zero; troca de usuario/empresa nao reaproveita resultado indevido; previa adulterada nao muda o total oficial; gravacao concorrente/repetida preserva os valores e efeitos relacionados. Registrar evidencia e limites no dono da pagina; ensaio textual do padrao nao certifica tempo, integridade ou comportamento de consumidor.
