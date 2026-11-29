@@ -60,6 +60,32 @@ class DistributionTests(unittest.TestCase):
         self.assertIn("Somente quando nao houver outro item independente executavel", ui)
         self.assertIn("nenhum item pronto autorizado abandonado por entrega parcial", verify)
         self.assertNotIn("limpar e excluir a `temp/` inteira", build)
+        # Contratos negativos de encerramento/passagem; nao ensaio de modelo.
+        for invariant in (
+            'marcador ativo "FAZENDO por [executor]"',
+            "retirar somente o proprio marcador ativo", "preservando o pedido, a autoria e o trabalho",
+            "Nao deixar dono ativo fantasma", "Etapa=PARCIAL",
+            "o que foi feito, o que falta, arquivos/revisao, testes",
+            "PARCIAL nao e APROVADO", "diagnostico sem acao nao encerra",
+            "IDs/DNA_ID existentes", "nao criar DNA para cada fragmento",
+            "comportamento efetivamente implementado", "estado de implementacao PARCIAL",
+            "nao criar fila aberta em TELA.md", "hash ou candidata identificavel",
+            "liberar a propria reserva de escrita e vez do Git",
+            "registrando nova reserva", "nao precisa pedir liberacao ao executor anterior ausente",
+            "Leitura da tela/prototipo nao depende de reserva de edicao",
+            "nunca apagados ou substituidos para contornar a guarda",
+        ):
+            with self.subTest(handoff_invariant=invariant):
+                self.assertIn(invariant, queue)
+        for rejected_case in (
+            "Erro corrigivel autorizado diagnosticado, resposta final so explica a causa",
+            'Executor interrompe, mas o pedido continua "FAZENDO por X"',
+            "Alteracao incompleta passada a outro executor",
+        ):
+            with self.subTest(rejected_case=rejected_case):
+                self.assertIn(rejected_case, verify)
+        self.assertIn("Antes de uma resposta final de encerramento ou passagem", verify)
+        self.assertIn("devolver a construcao para corrigir e verificar", verify)
 
     def test_missing_skill_fails(self):
         shutil.rmtree(self.root / "skills/interface")
