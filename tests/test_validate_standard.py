@@ -206,6 +206,20 @@ class DistributionTests(unittest.TestCase):
             ("skills/construir/SKILL.md", "## Integracao de trabalhos concorrentes", "## Secao retirada"),
         ])
 
+    def test_revision_stage_owner_and_consumer_links_are_required(self):
+        self.assert_mutations_fail([
+            ("skills/prototipo-real/SKILL.md", "### Preservacao por estagio e retirada apos aceite", "### Secao retirada"),
+        ])
+        for consumer in ("construir", "verificar"):
+            with self.subTest(consumer=consumer):
+                path = self.root / "skills" / consumer / "SKILL.md"
+                original = path.read_text(encoding="utf-8")
+                path.write_text(original.replace(
+                    "../prototipo-real/SKILL.md#preservacao-por-estagio-e-retirada-apos-aceite",
+                    "../prototipo-real/SKILL.md#fonte-unica-ativa-da-tela-local"), encoding="utf-8")
+                self.assertTrue(any("ponte para preservacao por estagio ausente" in e for e in validate(self.root)))
+                path.write_text(original, encoding="utf-8")
+
     def test_data_ownership_owner_and_links_required(self):
         self.assert_mutations_fail([
             ("references/DADOS.md", "## Reutilizacao e propriedade de dados", "## Secao retirada"),

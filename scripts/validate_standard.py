@@ -228,6 +228,11 @@ def validate(root: Path) -> list[str]:
     # Distribuicao das responsabilidades, nao certificacao de runtime ou obediencia da IA.
     if "## Instancia e fonte ativa verificaveis" not in skills.get("prototipo-real", ""):
         errors.append("prototipo-real: fonte dona da paridade ausente")
+    if "### Preservacao por estagio e retirada apos aceite" not in skills.get("prototipo-real", ""):
+        errors.append("prototipo-real: fonte dona da preservacao por estagio ausente")
+    for consumer in ("construir", "verificar"):
+        if "../prototipo-real/SKILL.md#preservacao-por-estagio-e-retirada-apos-aceite" not in skills.get(consumer, ""):
+            errors.append(f"{consumer}: ponte para preservacao por estagio ausente")
     if "## Integracao de trabalhos concorrentes" not in skills.get("construir", ""):
         errors.append("construir: integracao concorrente ausente")
     for consumer in ("analisar", "interface", "verificar", "documentacao"):

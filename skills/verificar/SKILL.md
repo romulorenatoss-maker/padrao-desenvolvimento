@@ -48,6 +48,8 @@ Confirmar sumario central consultado, fontes coerentes na mesma revisao e destin
 
 ## Conferencia obrigatoria do fiscal
 
+Ao substituir tela/regra, o fiscal aplica a [preservacao por estagio e retirada apos aceite](../prototipo-real/SKILL.md#preservacao-por-estagio-e-retirada-apos-aceite): confrontar a revisao efetivamente servida, os negativos sem fallback, a continuidade apos reabertura/reinicio e aliases, o DE/PARA e os residuos/tarefas depois do aceite. Confirmar o estagio autorizado antes de retirar a anterior; teste estrutural do pacote nao comprova esses cenarios no consumidor.
+
 Toda criacao, modificacao, correcao, remocao ou reorganizacao passa pelo fiscal antes de encerrar o lote. Seu trabalho e confrontar o pedido e TODAS as exigencias pertinentes das skills com o candidato real e os padroes locais, incluindo codigo, criacao de arquivos e documentacao. Nao limitar a revisao a "funciona" nem confiar apenas no resumo do construtor. Revisao independente quando disponivel/exigida; sem capacidade, separar os papeis conforme iniciar-projeto e declarar o limite, nunca simular outro revisor.
 
 Ler o diff completo, arquivos novos/nao rastreados pertinentes e os donos/consumidores atingidos. Registrar no mecanismo de revisao existente requisito/fonte, alcance/arquivos, evidencia e PASSOU/FALHOU/NAO_EXECUTADO/NAO_SE_APLICA justificado. Nao criar certificado paralelo ou copiar todas as skills para um checklist permanente.
@@ -204,6 +206,11 @@ Conferir os encaminhamentos de `especificar`, `interface` e `prototipo-real`, in
 | 46. Consulta ausente ou justificada somente depois de construir | Fiscal reprova esse requisito e exige revisao/correcao, registrando a omissao sem inventar evidencia previa. |
 | 47. Lista conferida fechada, com menu/expansao nao exercitados | Cobertura parcial; nao declarar tela inteira padronizada nem considerar o controle aberto verificado. |
 | 48. Pecas encontradas ainda sem padrao documentado | Apresentar o conjunto faltante e perguntar sobre salvar suas definicoes, padrao e alternativas; so promover o alcance explicitamente aceito, sem repetir autorizacao de inclusao ja dada. |
+| 49. Candidata nova ainda sem aceite; anterior aprovada existe | Preservar a anterior identificada, sem misturar fontes nem descartar detalhes validos; testar/mostrar somente a candidata da rota ativa. |
+| 50. Fonte ativa indisponivel, cache anterior responde 200 | FALHOU; recusar carga afetada e corrigir o resolvedor, sem usar o cache para aparentar sucesso. |
+| 51. Aceite pertence a outro hash ou so ao prototipo | Nao retirar a anterior com esse aceite; real depende de conversao autorizada e ensaiada. |
+| 52. Aceite exato confirmado, gerador ainda restaura o HTML substituido | FALHOU; reconciliar DE/PARA, leitor, gerador e docs no mesmo lote antes de fechar. |
+| 53. Alias ou reinicio carrega view antiga com assets atuais | FALHOU; corrigir a composicao e retestar o acesso afetado sem apagar dados ou formularios. |
 
 Sem execucao observada, marcar CENARIOS_DO_METODO/ACEITE_FUNCIONAL como NAO_EXECUTADO e distinguir da VALIDACAO_ESTRUTURAL. ACEITE_VISUAL e NAO_SE_APLICA em patch exclusivo do padrao; ensaio de consumidor continua pendente no seu proprio alcance autorizado.
 
