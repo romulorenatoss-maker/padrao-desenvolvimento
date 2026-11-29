@@ -75,15 +75,18 @@ contratos em cada documento nem criar arquivos vazios para completar campos.
 
 | Campo local | Conteudo |
 |---|---|
-| Cobertura | IDs de criterio e locais/operacoes atingidos; vinculos aos donos comuns. |
+| Cobertura | IDs de criterio e locais/operacoes da tela inteira, inclusive capacidades preservadas fora do diff; vinculos aos donos comuns. |
 | Aplicabilidade | APLICA/NAO_SE_APLICA/A_DEFINIR e motivo factual, independente da implementacao. |
 | Implementacao | Estado do codigo/configuracao real e acao do lote: existente, alterado, herdado ou somente analisado. |
 | Verificacao | PASSOU/FALHOU/NAO_EXECUTADO/NAO_SE_APLICA, evidencia, revisao/ambiente/condicoes e esperado x observado. |
 | Limite | O que falta e por que; acompanhamento temporario usa o mecanismo existente por referencia. |
 
-Na primeira passagem, triar a lista completa; depois revalidar somente o
-afetado e evidencias invalidadas. Configurado nao equivale a ativo/medido;
-pendencia independente nao vira NAO_SE_APLICA nem autoriza alegacao integral.
+Triar a lista completa inicialmente. Em toda passagem, reconciliar a cobertura
+da tela inteira pela [cobertura por dominio](../skills/analisar/SKILL.md#cobertura-integral-da-tela-por-dominio),
+inclusive usos preservados; reaproveitar o inventario e provas validas.
+Reexecutar somente testes afetados ou necessarios a risco/lacuna concreta.
+Configurado nao equivale a ativo/medido; pendencia independente nao vira
+NAO_SE_APLICA nem autoriza alegacao integral.
 
 ### Offline e sincronizacao
 

@@ -79,7 +79,7 @@ Documento reservado/desatualizado exige conciliar o delta com o dono; preservar 
 
 ### Conferencia integral em cada passagem
 
-Em TODA criacao, edicao, correcao, revisao ou padronizacao de uma tela, reconciliar a cobertura da tela inteira antes e depois do trabalho, mesmo que o pedido altere somente um botao/campo/borda. Passagem e trabalho da IA sobre a tela, nao cada navegacao do usuario; nao instalar scanner ou custo de runtime por esta regra.
+Em TODA criacao, edicao, correcao, revisao ou padronizacao de uma tela, reconciliar a cobertura da tela inteira antes e depois do trabalho, mesmo que o pedido altere somente um botao/campo/borda. Esta conferencia visual integra a [cobertura por dominio](../analisar/SKILL.md#cobertura-integral-da-tela-por-dominio); nao substitui a triagem das capacidades, seguranca e demais contratos da pagina. Passagem e trabalho da IA sobre a tela, nao cada navegacao do usuario; nao instalar scanner ou custo de runtime por esta regra.
 
 1. Percorrer todos os grupos do indice vigente contra mapa, fontes atuais e renderizacao disponivel. Identificar regioes, composicoes, pecas e ocorrencias por contexto, incluindo abas, modais, menus, expansoes e estados condicionais. Usar o mapa existente e fontes compartilhadas; nao cadastrar cada div/pixel/registro repetido.
 2. Registrar no [mapa da tela](../../templates/PADRAO_VISUAL.md#mapa-visual-da-tela) a presenca e os locais de cada grupo, ausencia fundamentada ou limite NAO_VERIFICADO. Grupo nao visivel no estado inicial pode existir por interacao; falta de acesso/permissao/dados nao prova ausencia. Grupos sem alteracao continuam incluidos na reconciliacao; cobertura ainda incompleta fica explicita.

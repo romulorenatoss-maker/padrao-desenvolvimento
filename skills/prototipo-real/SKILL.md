@@ -19,13 +19,13 @@ Prototipo deve ser isolado e reversivel, sem banco/dados/rotas de producao nem p
 
 ## Leitura proporcional e documento reutilizavel
 
-Prototipo visual/comportamental com simulacao isolada consulta somente o DNA e seu documento dono, regras/conexoes do recorte e briefing/componentes pertinentes. Nao cria banco, API real nem executa checks de implantacao por rotina; preserva modularidade, separacao de dados e guardas locais. Dados reais, credenciais, acesso ou integracao reais exigem a consulta de seguranca pertinente antes da operacao, mesmo no prototipo.
+Prototipo visual/comportamental com simulacao isolada consulta DNA/documento dono, regras/conexoes e briefing/componentes, aplicando a [cobertura integral da tela por dominio](../analisar/SKILL.md#cobertura-integral-da-tela-por-dominio). Aprofundar conforme efeito, risco ou lacuna; nao cria banco, API real nem executa checks de implantacao por rotina. Preservar modularidade, separacao de dados e guardas locais. Dados reais, credenciais, acesso ou integracao reais exigem a consulta de seguranca pertinente antes da operacao, mesmo no prototipo.
 
 Usar o mesmo documento canonico e DNA na conversao: registrar finalidade (para que/por que/para quem), regras, gatilhos/estados, origem/saida, fornecedor/consumidores e contrato real previsto no detalhe do recorte, sem repetir o manual tecnico. Marcar PROTOTIPO/PENDENTE e distinguir decidido, simulado e construido. Na ordem de construir no real, completar somente lacunas tecnicas indispensaveis, substituir adaptadores simulados pelos contratos autorizados e validar a cadeia atingida; nao inventar backend pronto nem recriar a especificacao.
 
 ## Revisao rapida do prototipo e documentacao paralela
 
-No trabalho iterativo definido como prototipo, manter o contexto e as correcoes na conversa coordenadora e na fila persistente do projeto. Encaminhar ao construtor pedidos curtos e fieis, com alvo e resultado esperado, sem ampliar pedido visual para construcao real. Investigar somente a cadeia atingida e executar a alteracao ja autorizada sem repetir autorizacao de construcao; a confirmacao visual posterior do resultado continua obrigatoria.
+No trabalho iterativo definido como prototipo, manter o contexto e as correcoes na conversa coordenadora e na fila persistente do projeto. Encaminhar ao construtor pedidos curtos e fieis, com alvo e resultado esperado, sem ampliar pedido visual para construcao real. Reconciliar a cobertura integral da tela e aprofundar a cadeia conforme efeito, risco ou lacuna; executar a alteracao ja autorizada sem repetir autorizacao de construcao. A confirmacao visual posterior do resultado continua obrigatoria.
 
 Pedido direto claro segue `especificar`: informar entendimento curto e construir na mesma execucao no ambiente seguro definido acima, sem parar na explicacao. Previa de imagem somente quando solicitada ou quando ha decisao visual indispensavel, conforme `interface` secao 4. Depois de construir/testar, mostrar a tela renderizada na mesma aba visivel apos cada entrega. Conferir que a fonte alterada foi realmente carregada; editar arquivo, abrir URL ou enviar mensagem nao comprova atualizacao visual. Preservar edicoes nao salvas; segunda aba somente se o responsavel pedir. Sem acesso visual, declarar o limite e preservar a pendencia.
 
@@ -36,6 +36,14 @@ Com documentacao autorizada e delegacao disponivel, outro agente aplica `documen
 Documentar ou aprovar o prototipo nao autoriza construir, integrar ou publicar no real. Exigir pedido explicito para essa conversao. Novo pedido nao cancela trabalho anterior em execucao quando o responsavel mandou aguardar sua conclusao.
 
 Issue e PR seguem `construir`, sem atrasar a entrega visual local por check externo opcional. Registrar alcance PROTOTIPO e fechar somente o que esse alcance entrega; tarefa de conversao real permanece aberta ate seu proprio aceite. Vincular DNA/issue/PR no dono, sem mapa paralelo. Publicar a skill ou atualizar plugin nao autoriza alterar interfaces de todos os projetos; adocao e incremental, preservando o lote em curso.
+
+## Conferencia antes do fechamento do prototipo
+
+Antes de declarar o prototipo concluido/conferido e sua documentacao consolidada como referencia para conversao, aplicar a [cobertura integral do fiscal](../verificar/SKILL.md#cobertura-integral-da-tela-por-dominio) na revisao concreta. Confrontar o inventario da tela inteira, visual/estados, 31 criterios, seguranca e demais dominios pertinentes, com fontes e evidencias; alcance pequeno do pedido nao dispensa essa cobertura.
+
+Registrar no dono e na revisao existentes o que foi demonstrado, verificado e aceito, lacunas/limites e obrigacoes para a implementacao real por capacidade/contrato. Falha corrigivel do alcance atual volta para correcao; ausencia de cobertura ou prova indispensavel impede declarar esse fechamento completo/conforme. Requisito pertinente ao real ainda nao implementado/verificado fica pendente nesse estagio, com criterio de aceite e vinculo; falta de backend nao e NAO_SE_APLICA nem obriga criar infraestrutura no mock.
+
+Salvar imediatamente fontes, fatos, propostas e decisoes continua obrigatorio, sem esperar o fiscal. Aceite visual segue a pergunta/resposta da fila; nao substitui a conferencia tecnica. Concluir o prototipo com limites e contratos reais explicitos nao certifica o real nem autoriza sua construcao/publicacao. Na conversao autorizada, revalidar a cobertura, implementar os contratos pertinentes e comprovar os efeitos reais antes de declarar o alcance integrado.
 
 ## Fonte unica ativa da tela local
 
@@ -74,7 +82,7 @@ Antes da conversao identifique: finalidade, usuario/tarefa, gatilho, campos/orig
 
 Conferir no [documento dono](../../references/DOCUMENTACAO.md#contratos-de-projeto-e-reconstrucao) a revisao/fontes aprovadas, DNAs e regras de cada item do recorte, simulacoes e contratos reais correspondentes. Documentacao ausente indispensavel e completada antes da implementacao dependente, sem repetir entrevista resolvida ou copiar regra para um novo dossie. Preservar a entrega visual rapida e a documentacao paralela autorizada; pendencia documental fica no registro existente ate o fechamento, nao equivale a backend pronto.
 
-Compare somente a cadeia atingida. Preserve interface e regras aprovadas. Troque simulacoes pelos contratos reais necessarios. Nao redesenhe durante a integracao sem aprovacao.
+Reconciliar a cobertura da tela inteira e aprofundar a comparacao da cadeia conforme efeito, risco ou lacuna. Preserve interface e regras aprovadas. Troque simulacoes pelos contratos reais necessarios. Nao redesenhe durante a integracao sem aprovacao.
 
 Direcao dos dados: real -> prototipo, nunca prototipo -> real. Nao transporte contas, usuarios, lancamentos, anexos, IDs, valores de exemplo, fixtures, localStorage/sessionStorage ou banco de prototipo para producao.
 

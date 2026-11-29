@@ -17,7 +17,7 @@ Nao definir quantidade fixa de testes ou tentativas como meta. Escolher cenarios
 
 Executar o recorte. Se falhar, corrigir a causa e retestar o cenario que falhou e as dependencias atingidas pela correcao. Continuar enquanto houver falha corrigivel no alcance. Bloqueio externo concreto deve ser informado; repetir sem nova evidencia nao resolve.
 
-Quando o comportamento solicitado e os pontos afetados estiverem validados, parar de ampliar ou repetir a bateria e entregar imediatamente o resultado. Nova rodada ou cobertura maior exige motivo concreto: nova alteracao, falha, dependencia afetada ou preocupacao ainda nao resolvida. Preservar verificacoes obrigatorias do projeto; nao trocar criterio de aceite por rapidez.
+Quando o comportamento solicitado e os pontos afetados estiverem validados, parar de ampliar ou repetir a bateria e entregar imediatamente o resultado. Nova rodada ou cobertura maior de testes exige motivo concreto: nova alteracao, falha, dependencia afetada ou preocupacao ainda nao resolvida. Isso nao dispensa a reconciliacao obrigatoria da tela inteira por dominio; cobertura/triagem e execucao de testes sao etapas distintas. Preservar verificacoes obrigatorias do projeto; nao trocar criterio de aceite por rapidez.
 
 No prototipo iterativo, mostrar o recorte apos a checagem minima pertinente conforme `prototipo-real`, deixando claro o que ainda nao foi verificado. Com divisao expressamente autorizada, o documentador/revisor testa a funcao e pode corrigir desvios estritamente dentro do pedido; antes de editar codigo, combinar propriedade dos arquivos com o construtor. So marcar verificado depois da evidencia, sem confundir entrega visual com integracao real.
 
@@ -79,6 +79,16 @@ Decisao do fiscal para cada diferenca visual:
 | Desvio sem cobertura de peca APROVADA | FALHOU; corrigir no alcance autorizado. Nao mudar a referencia para aceitar o desvio. |
 | Peca OBSERVADO/A_DEFINIR ou origem incerta | Registrar `D##` e resolver somente a decisao dependente, uma pergunta por vez; nao presumir excecao ou padrao. |
 | Peca PROPOSTO sem promocao decidida | Nao certificar como padrao nem impor heranca; preservar base aprovada e aceite local que existirem, resolver a lacuna pertinente. Proposta recusada nao volta como padrao. |
+
+### Cobertura integral da tela por dominio
+
+Em toda passagem por tela/funcao, conferir a [cobertura integral exigida por analisar](../analisar/SKILL.md#cobertura-integral-da-tela-por-dominio), inclusive capacidades preexistentes fora do diff. Derivar independentemente o universo de locais, funcoes, estados, contratos e dominios pertinentes pelas fontes atuais, mapa, pedido e requisitos vigentes; a lista do construtor nao define o limite da revisao. Confrontar o que existe, o que deveria existir e o que permanece desconhecido. Funcao/controle ausente so vira requisito com fonte vigente, nao por preferencia do fiscal.
+
+Conferir no [registro do dono](../../references/DOCUMENTACAO.md#cobertura-da-tela-por-dominio) descoberta, aplicabilidade, implementacao/estagio e prova separadamente. Cobrar triagem visual, dos 31 criterios e das superficies de seguranca, alem de comportamento, dados, contratos, arquitetura e demais requisitos pertinentes em toda a pagina. Revalidar a cobertura e a validade das provas herdadas; executar testes proporcionais aos efeitos, riscos e lacunas. Um achado fora do diff nao desaparece, mas a descoberta nao autoriza reforma global, teste invasivo ou alteracao de dados/permissoes.
+
+Reprovar capacidade/dominio omitido, NAO_SE_APLICA sem fundamento, referencia sem uso real comprovado quando exigido e conclusao sem evidencia suficiente. Omissao deve voltar para descoberta/triagem e nova conferencia, sem fabricar cumprimento anterior. Entregar todos os achados e limites da cobertura: locais vistos/nao vistos, requisitos faltantes, esperado/observado, provas novas/herdadas, feito/nao feito e motivo. Falha corrigivel no alcance volta ao construtor; para o restante, cobrar proposta concreta com local/fonte, impacto, ajuste/levantamento e verificacao, apresentada ao responsavel.
+
+Distinguir resultado do ajuste, cobertura da tela e conformidade por dominio/estagio. Nao fechar como integralmente conferido se faltou cobertura, nem como conforme/seguro/otimizado se a prova nao sustenta. Ajuste independente pode ser apresentado com pendencias e limite explicitos; risco/falha que compromete a entrega ou verificacao indispensavel bloqueia a conclusao dependente. No prototipo, preservar as obrigacoes do real e o aceite visual separado. Registrar fatos/decisoes nao espera este fechamento; a conferencia nao instala fiscal executavel nem promete ausencia universal de defeitos.
 
 ### Cobertura do inventario de desempenho
 
@@ -229,7 +239,7 @@ Executar os comandos do README central. Separar VALIDACAO_ESTRUTURAL, CENARIOS_D
 
 ## Fechamento de seguranca por risco
 
-Quando o recorte tocar acesso, entrada, integracao ou efeito critico, aplicar seguranca e [a matriz de riscos/evidencia](../../references/SEGURANCA.md#auditoria-dirigida--oito-riscos). Triar pertinencia dos oito temas, sem exigir oito suites em todo ajuste; preservar recusas e checks locais obrigatorios. Achado deve apontar evidencia sanitizada, revisao/ambiente, fonte/runtime/aplicacao e estado COMPROVADO/SUSPEITA/NAO_VERIFICADO/NAO_SE_APLICA.
+Em tela, aplicar a [triagem das superficies inventariadas](../seguranca/SKILL.md#triagem-de-seguranca-da-tela-inteira), inclusive funcoes preservadas fora do diff. Nos demais trabalhos, aplicar seguranca quando o recorte tocar acesso, entrada, integracao ou efeito critico. Usar [a matriz de riscos/evidencia](../../references/SEGURANCA.md#auditoria-dirigida--oito-riscos): triar pertinencia dos oito temas, sem exigir oito suites em todo ajuste; preservar recusas e checks locais obrigatorios. Achado deve apontar evidencia sanitizada, revisao/ambiente, fonte/runtime/aplicacao e estado COMPROVADO/SUSPEITA/NAO_VERIFICADO/NAO_SE_APLICA.
 
 Retestar a correcao e consumidores afetados em ambiente autorizado com dados controlados. Nao concluir controle ativo por leitura/scanner, promover backend simulado ou omitir risco comprovado relevante para liberar a entrega; limites de acesso/ensaio ficam explicitos no registro existente. Auditoria em leitura nao autoriza abrir segredos, modificar dados/roles ou atacar producao. Fiscal independente confronta candidato e evidencias quando exigido; resultado estrutural do padrao nao certifica seguranca dos consumidores.
 

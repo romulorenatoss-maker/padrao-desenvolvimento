@@ -109,8 +109,11 @@ integridade, idempotencia ou durabilidade para atingir um tempo.
 Ao revisar pagina/recurso, confrontar o [inventario e seus 31 criterios](construcao.md#inventario-de-desempenho-por-tela-e-recurso)
 com pedido, mapa, codigo, contratos, configuracao ativa e evidencias pertinentes.
 Derivar a cobertura independentemente do resumo do construtor: todos os IDs
-precisam de classificacao ou vinculo ao dono comum, incluindo usos/estados
-atingidos. Lista parcial nao vira completa por conter somente os itens feitos.
+precisam de classificacao ou vinculo ao dono comum, incluindo usos/estados da
+tela inteira e capacidades preservadas fora do diff, em toda passagem.
+Conferir a [cobertura por dominio](../../analisar/SKILL.md#cobertura-integral-da-tela-por-dominio);
+reuso de prova valida reduz repeticao de ensaios, nao a reconciliacao da cobertura.
+Lista parcial nao vira completa por conter somente os itens feitos.
 
 Conferir se a consulta antecedeu a escrita dependente e se cada conclusao tem
 fonte/revisao e alcance. Se a etapa foi omitida, registrar a omissao e realizar

@@ -48,11 +48,17 @@ Redis ausente nao prova que cache seja desnecessario. Configuracao encontrada
 nao prova resposta HTTP, deploy, trace ou uso real. Perfil APROVADO nao prova
 implementacao nem aprova automaticamente todos os consumidores.
 
-Em visitas seguintes, revalidar o que mudou, suas dependencias e a validade das
-evidencias reutilizadas. Nao repetir levantamento integral nem testes de infra
-inalterada por correcao local. Mudanca de origem, rota, build, dataset, contrato,
-ambiente ou configuracao invalida a evidencia dependente. Fonte comum verificada
-so sustenta a tela quando seu vinculo efetivo e as condicoes tambem conferem.
+Em TODA passagem, reconciliar a cobertura dos 31 criterios e seus usos/estados
+na tela inteira, incluindo capacidades preservadas fora do diff, conforme a
+[cobertura por dominio](../../analisar/SKILL.md#cobertura-integral-da-tela-por-dominio).
+Confrontar inventario e fontes atuais para descobrir usos/requisitos omitidos
+e reavaliar aplicabilidade/limites; classificacao anterior nao dispensa essa
+conferencia. Reaproveitar o inventario e as provas validas, sem reconstrui-los
+do zero; reexecutar somente testes afetados ou necessarios a risco/lacuna concreta.
+Nao repetir ensaios de infra inalterada por correcao local. Mudanca de origem,
+rota, build, dataset, contrato, ambiente ou configuracao invalida a evidencia
+dependente. Fonte comum verificada so sustenta a tela quando seu vinculo
+efetivo e as condicoes tambem conferem.
 
 Aplicar as regras pertinentes no alcance autorizado e corrigir falhas desse
 alcance; achado independente fica factual, sem virar NAO_SE_APLICA para fechar

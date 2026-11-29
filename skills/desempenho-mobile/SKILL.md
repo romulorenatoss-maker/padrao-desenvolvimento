@@ -21,7 +21,7 @@ aceite continuam em `interface`. Nao criar outra fonte de regras de negocio.
 
 | Efeito | Ler antes de construir |
 |---|---|
-| Passagem de trabalho em pagina/capacidade ou dependencia, criacao, edicao ou revisao | [Inventario por tela e recurso](references/construcao.md#inventario-de-desempenho-por-tela-e-recurso) e os criterios pertinentes; classificar a lista completa na primeira passagem, manter o afetado nas seguintes. |
+| Passagem de trabalho em pagina/capacidade ou dependencia, criacao, edicao ou revisao | [Inventario por tela e recurso](references/construcao.md#inventario-de-desempenho-por-tela-e-recurso) e os criterios pertinentes; classificar a lista completa inicialmente e reconciliar sua cobertura em toda passagem, preservando provas validas. |
 | Nova tela/app, abertura ou resposta lenta, organizacao para APK | [Receita de construcao](references/construcao.md), incluindo a tabela de arquivos e a sequencia de abertura. |
 | Persistencia local, fila, sincronizacao, sessao offline | [Contrato offline](references/offline-atualizacao.md#persistencia-e-sessao-local). |
 | Atualizacao automatica, service worker, nova versao ou APK | [Atualizacao segura](references/offline-atualizacao.md#atualizacao-automatica-desde-a-primeira-versao). |
@@ -34,10 +34,12 @@ aceite continuam em `interface`. Nao criar outra fonte de regras de negocio.
    Preservar padrao visual, seguranca, IDs e APIs. Diferenciar fato medido,
    achado no codigo e hipotese. Nao trocar framework como primeiro tratamento
    de lentidao.
-   Consultar/atualizar o inventario no dono existente, separando aplicabilidade,
-   implementacao, verificacao e motivo por item/local. Reutilizar fontes comuns
-   e evidencias validas; registrar lacunas, sem transformar visita em auditoria
-   global nem adicionar verificacao pesada a cada navegacao do usuario.
+   Consultar/atualizar o inventario no dono existente pela
+   [cobertura integral por dominio](../analisar/SKILL.md#cobertura-integral-da-tela-por-dominio),
+   separando aplicabilidade, implementacao, verificacao e motivo por item/local.
+   Reconciliar tambem capacidades preservadas fora do diff; reutilizar fontes
+   comuns e evidencias validas, sem transformar visita em auditoria global nem
+   adicionar verificacao pesada a cada navegacao do usuario.
 2. **Fixar o perfil no dono.** Completar [PADRAO_TECNICO](../../templates/PADRAO_TECNICO.md#execucao-web-mobile-e-desempenho)
    no TRD equivalente: plataforma, dispositivos, volume, operacoes offline,
    validade da sessao, prioridades, orcamentos, canais de atualizacao e comandos.
