@@ -270,6 +270,7 @@ def validate(root: Path) -> list[str]:
                                      "### Contrato de listas e carregamento",
                                      "### Trava de encerramento da revisao visual"),
         "skills/verificar/SKILL.md": ("## Conferencia obrigatoria do fiscal",
+                                     "### Cobertura do inventario de desempenho",
                                      "### Cobertura do mapa visual e dos estados",
                                      "### Conferencia da composicao e das medidas"),
     }
@@ -316,15 +317,20 @@ def validate(root: Path) -> list[str]:
         f"{mobile_root}/SKILL.md": ("## Procedimento obrigatorio", "## Perfis de tecnologia",
                                   "## Documentos e arquivos desde a primeira capacidade",
                                   "## Conferencia e estados de entrega"),
-        f"{mobile_root}/references/construcao.md": ("## Perfil e estrutura", "## Sequencia de abertura",
+        f"{mobile_root}/references/construcao.md": ("## Inventario de desempenho por tela e recurso",
+                                                   "### Achados e proposta de ajuste",
+                                                   "## Criterios de desempenho",
+                                                   "## Perfil e estrutura", "## Sequencia de abertura",
                                                    "## Preparacao do APK"),
         f"{mobile_root}/references/offline-atualizacao.md": ("## Persistencia e sessao local",
                                                             "## Operacao e sincronizacao",
                                                             "## Atualizacao automatica desde a primeira versao",
                                                             "## Canais de distribuicao"),
         f"{mobile_root}/references/medicao-aceite.md": ("## Contrato de medicao", "## Orcamentos iniciais",
+                                                       "## Conferencia do inventario",
                                                        "## Cenarios de aceite", "## Avaliador de evidencias"),
         "templates/PADRAO_TECNICO.md": ("## Execucao web mobile e desempenho", "### Abertura e resposta",
+                                      "### Inventario de desempenho",
                                       "### Offline e sincronizacao", "### Atualizacao e pacote"),
     }
     for relative, headings in mobile_contracts.items():
@@ -342,6 +348,39 @@ def validate(root: Path) -> list[str]:
     for consumer, target in mobile_routes.items():
         if f"]({target})" not in texts.get(consumer, ""):
             errors.append(f"{consumer}: ponte para contrato mobile ausente")
+    # Protege a cobertura distribuida; nao valida inventarios ou desempenho de consumidores.
+    inventory_anchor = "#inventario-de-desempenho-por-tela-e-recurso"
+    review_anchor = "#conferencia-do-inventario"
+    performance_routes = {
+        f"{mobile_root}/SKILL.md": ("references/construcao.md" + inventory_anchor,
+                                   "references/medicao-aceite.md" + review_anchor),
+        f"{mobile_root}/references/construcao.md": ("../../../templates/PADRAO_TECNICO.md#inventario-de-desempenho",
+                                                   "medicao-aceite.md" + review_anchor),
+        f"{mobile_root}/references/medicao-aceite.md": ("construcao.md" + inventory_anchor,
+                                                       "construcao.md#achados-e-proposta-de-ajuste"),
+        "templates/PADRAO_TECNICO.md": ("../skills/desempenho-mobile/references/construcao.md" + inventory_anchor,),
+        "references/DOCUMENTACAO.md": ("../skills/desempenho-mobile/references/construcao.md" + inventory_anchor,),
+        "references/DADOS.md": ("../skills/desempenho-mobile/references/construcao.md" + inventory_anchor,),
+        "skills/analisar/SKILL.md": ("../desempenho-mobile/references/construcao.md" + inventory_anchor,),
+        "skills/construir/SKILL.md": ("../desempenho-mobile/references/construcao.md" + inventory_anchor,),
+        "skills/interface/SKILL.md": ("../desempenho-mobile/references/construcao.md" + inventory_anchor,),
+        "skills/verificar/SKILL.md": ("../desempenho-mobile/references/medicao-aceite.md" + review_anchor,),
+    }
+    for consumer, targets in performance_routes.items():
+        for target in targets:
+            if f"]({target})" not in texts.get(consumer, ""):
+                errors.append(f"{consumer}: ponte para inventario/fiscal de desempenho ausente: {target}")
+    criteria_text = texts.get(f"{mobile_root}/references/construcao.md", "")
+    criteria_rows = re.findall(r"^\| (PERF-[^|\s]+) \| ([^|\n]*) \| ([^|\n]*) \|$", criteria_text, re.M)
+    expected_criteria = {f"PERF-{number:02d}" for number in range(1, 32)}
+    if (len(criteria_rows) != len(expected_criteria)
+            or {row[0] for row in criteria_rows} != expected_criteria
+            or any(not condition.strip() or not evidence.strip() for _, condition, evidence in criteria_rows)):
+        errors.append("desempenho-mobile: criterios PERF-01..PERF-31 ausentes, duplicados ou incompletos")
+    for owner in (f"{mobile_root}/references/construcao.md", "templates/PADRAO_TECNICO.md"):
+        for field in ("Aplicabilidade", "Implementacao", "Verificacao"):
+            if f"| {field} |" not in texts.get(owner, ""):
+                errors.append(f"{owner}: campo separado do inventario ausente: {field}")
     try:
         if not read(f"{mobile_root}/scripts/verificar_desempenho.py").strip():
             raise ValueError("avaliador vazio")

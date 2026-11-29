@@ -64,6 +64,27 @@ Preencher desde a primeira capacidade de app, usando [desempenho-mobile](../skil
 | Orcamentos | Metrica/unidade, cenario, dispositivo/rede/cache/dataset, percentil/numero de amostras, teto absoluto e regressao permitida, origem da decisao. |
 | Evidencias | Comandos/instrumentacao, baseline/candidato/SHA/artefato, traces recuperaveis e limites NAO_EXECUTADO; nao usar print como medicao. |
 
+### Inventario de desempenho
+
+Registrar no dono existente o [inventario por tela e recurso](../skills/desempenho-mobile/references/construcao.md#inventario-de-desempenho-por-tela-e-recurso).
+TELA.md guarda aplicacao local e vinculos; API/consulta/job ficam nos respectivos
+contratos; este perfil ou processo equivalente guarda decisoes comuns de CDN,
+compressao/cache HTTP, cache de dados, pool, regioes, escala e observabilidade.
+Identificar consumidores, implementacao, revisao e ambiente, sem copiar os 31
+contratos em cada documento nem criar arquivos vazios para completar campos.
+
+| Campo local | Conteudo |
+|---|---|
+| Cobertura | IDs de criterio e locais/operacoes atingidos; vinculos aos donos comuns. |
+| Aplicabilidade | APLICA/NAO_SE_APLICA/A_DEFINIR e motivo factual, independente da implementacao. |
+| Implementacao | Estado do codigo/configuracao real e acao do lote: existente, alterado, herdado ou somente analisado. |
+| Verificacao | PASSOU/FALHOU/NAO_EXECUTADO/NAO_SE_APLICA, evidencia, revisao/ambiente/condicoes e esperado x observado. |
+| Limite | O que falta e por que; acompanhamento temporario usa o mecanismo existente por referencia. |
+
+Na primeira passagem, triar a lista completa; depois revalidar somente o
+afetado e evidencias invalidadas. Configurado nao equivale a ativo/medido;
+pendencia independente nao vira NAO_SE_APLICA nem autoriza alegacao integral.
+
 ### Offline e sincronizacao
 
 | Campo | Definicao verificavel do projeto |

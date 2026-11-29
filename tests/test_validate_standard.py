@@ -331,6 +331,7 @@ class DistributionTests(unittest.TestCase):
             ("templates/PADRAO_VISUAL.md", "### Densidade de listas e tabelas"),
             ("skills/verificar/SKILL.md", "### Conferencia da composicao e das medidas"),
             ("skills/verificar/SKILL.md", "### Cobertura do mapa visual e dos estados"),
+            ("skills/verificar/SKILL.md", "### Cobertura do inventario de desempenho"),
         )
         for relative, heading in cases:
             with self.subTest(owner=relative, heading=heading):
@@ -411,10 +412,15 @@ class DistributionTests(unittest.TestCase):
         self.assert_mutations_fail([
             ("skills/desempenho-mobile/SKILL.md", "## Procedimento obrigatorio", "## Retirado"),
             ("skills/desempenho-mobile/references/construcao.md", "## Sequencia de abertura", "## Retirado"),
+            ("skills/desempenho-mobile/references/construcao.md", "## Inventario de desempenho por tela e recurso", "## Retirado"),
+            ("skills/desempenho-mobile/references/construcao.md", "### Achados e proposta de ajuste", "### Retirado"),
+            ("skills/desempenho-mobile/references/construcao.md", "## Criterios de desempenho", "## Retirado"),
             ("skills/desempenho-mobile/references/offline-atualizacao.md",
              "## Atualizacao automatica desde a primeira versao", "## Retirado"),
             ("skills/desempenho-mobile/references/medicao-aceite.md", "## Cenarios de aceite", "## Retirado"),
+            ("skills/desempenho-mobile/references/medicao-aceite.md", "## Conferencia do inventario", "## Retirado"),
             ("templates/PADRAO_TECNICO.md", "### Abertura e resposta", "### Retirado"),
+            ("templates/PADRAO_TECNICO.md", "### Inventario de desempenho", "### Retirado"),
             ("templates/PADRAO_TECNICO.md", "### Offline e sincronizacao", "### Retirado"),
             ("templates/PADRAO_TECNICO.md", "### Atualizacao e pacote", "### Retirado"),
             ("skills/desempenho-mobile/assets/perfil-desempenho.exemplo.json",
@@ -430,6 +436,74 @@ class DistributionTests(unittest.TestCase):
              "../skills/desempenho-mobile/references/offline-atualizacao.md#persistencia-e-sessao-local",
              "../skills/desempenho-mobile/SKILL.md"),
         ])
+
+    def test_performance_inventory_criteria_coverage_is_complete_and_unique(self):
+        path = self.root / "skills/desempenho-mobile/references/construcao.md"
+        original = path.read_text(encoding="utf-8")
+        row = next(line for line in original.splitlines() if line.startswith("| PERF-01 |"))
+        empty_condition = row.split("|")
+        empty_condition[2] = " "
+        empty_evidence = row.split("|")
+        empty_evidence[3] = " "
+        mutations = {
+            "omitted": original.replace(row + "\n", ""),
+            "duplicate_row": original.replace(row, row + "\n" + row),
+            "duplicate_replaces_missing": original.replace("| PERF-31 |", "| PERF-30 |"),
+            "unknown_replaces_missing": original.replace("| PERF-31 |", "| PERF-32 |"),
+            "empty_condition": original.replace(row, "|".join(empty_condition)),
+            "empty_evidence": original.replace(row, "|".join(empty_evidence)),
+        }
+        for name, candidate in mutations.items():
+            with self.subTest(case=name):
+                try:
+                    path.write_text(candidate, encoding="utf-8")
+                    self.assertIn("desempenho-mobile: criterios PERF-01..PERF-31 ausentes, duplicados ou incompletos",
+                                  validate(self.root))
+                finally:
+                    path.write_text(original, encoding="utf-8")
+        self.assertEqual(validate(self.root), [])
+
+    def test_performance_inventory_statuses_remain_separate(self):
+        for owner in ("skills/desempenho-mobile/references/construcao.md", "templates/PADRAO_TECNICO.md"):
+            for field in ("Aplicabilidade", "Implementacao", "Verificacao"):
+                with self.subTest(owner=owner, field=field):
+                    path = self.root / owner
+                    original = path.read_text(encoding="utf-8")
+                    try:
+                        self.edit(owner, f"| {field} |", "| Status unico |")
+                        self.assertIn(f"{owner}: campo separado do inventario ausente: {field}", validate(self.root))
+                    finally:
+                        path.write_text(original, encoding="utf-8")
+
+    def test_performance_inventory_routes_cannot_degrade_to_generic_links(self):
+        inventory = "#inventario-de-desempenho-por-tela-e-recurso"
+        review = "#conferencia-do-inventario"
+        cases = [
+            ("skills/desempenho-mobile/SKILL.md", "references/construcao.md", inventory),
+            ("skills/desempenho-mobile/SKILL.md", "references/medicao-aceite.md", review),
+            ("skills/desempenho-mobile/references/construcao.md", "../../../templates/PADRAO_TECNICO.md", "#inventario-de-desempenho"),
+            ("skills/desempenho-mobile/references/construcao.md", "medicao-aceite.md", review),
+            ("skills/desempenho-mobile/references/medicao-aceite.md", "construcao.md", inventory),
+            ("skills/desempenho-mobile/references/medicao-aceite.md", "construcao.md", "#achados-e-proposta-de-ajuste"),
+            ("templates/PADRAO_TECNICO.md", "../skills/desempenho-mobile/references/construcao.md", inventory),
+            ("references/DOCUMENTACAO.md", "../skills/desempenho-mobile/references/construcao.md", inventory),
+            ("references/DADOS.md", "../skills/desempenho-mobile/references/construcao.md", inventory),
+            ("skills/analisar/SKILL.md", "../desempenho-mobile/references/construcao.md", inventory),
+            ("skills/construir/SKILL.md", "../desempenho-mobile/references/construcao.md", inventory),
+            ("skills/interface/SKILL.md", "../desempenho-mobile/references/construcao.md", inventory),
+            ("skills/verificar/SKILL.md", "../desempenho-mobile/references/medicao-aceite.md", review),
+        ]
+        for owner, target, anchor in cases:
+            with self.subTest(owner=owner, anchor=anchor):
+                path = self.root / owner
+                original = path.read_text(encoding="utf-8")
+                try:
+                    self.edit(owner, f"]({target}{anchor})", f"]({target})")
+                    self.assertIn(f"{owner}: ponte para inventario/fiscal de desempenho ausente: {target}{anchor}",
+                                  validate(self.root))
+                finally:
+                    path.write_text(original, encoding="utf-8")
+        self.assertEqual(validate(self.root), [])
 
     def test_mobile_missing_resource_or_evaluator_fails(self):
         for relative in ("skills/desempenho-mobile/references/offline-atualizacao.md",

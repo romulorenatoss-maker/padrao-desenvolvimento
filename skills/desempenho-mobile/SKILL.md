@@ -1,6 +1,6 @@
 ---
 name: desempenho-mobile
-description: "Use desde a primeira construcao de app web/mobile e ao corrigir lentidao de abertura, toque ou navegacao, preparar PWA/offline/sincronizacao, empacotar APK ou implementar atualizacao automatica. Define caminho critico, contratos locais, receita de construcao, medicao e aceite, preservando a stack e as regras do projeto."
+description: "Use ao analisar, criar, editar ou revisar pagina/capacidade web/mobile e suas dependencias, mesmo sem queixa de lentidao; tambem em PWA/offline/sincronizacao, APK e atualizacao automatica. Exige inventario condicional de desempenho, caminho critico, contratos locais, medicao e fiscalizacao, preservando a stack e as regras do projeto."
 ---
 
 # Desempenho Web e Mobile
@@ -10,8 +10,9 @@ capacidade. Aplicar tambem ao navegador; empacotar em APK nao corrige trabalho
 excessivo. TypeScript organiza contratos, mas compila para JavaScript e nao
 garante velocidade. Medir o resultado no ambiente alvo.
 
-Esta skill e dona do perfil de execucao do cliente, abertura, resposta, offline,
-empacotamento e atualizacao do app. Aplicar `analisar`, `construir`,
+Esta skill e dona do inventario de desempenho por pagina/recurso e do perfil
+de execucao do cliente, abertura, resposta, offline, empacotamento e atualizacao
+do app. Aplicar `analisar`, `construir`,
 `documentacao`, `seguranca` e `verificar` no alcance pertinente. Regras gerais
 de dados continuam em [DADOS](../../references/DADOS.md); identidade visual e
 aceite continuam em `interface`. Nao criar outra fonte de regras de negocio.
@@ -20,6 +21,7 @@ aceite continuam em `interface`. Nao criar outra fonte de regras de negocio.
 
 | Efeito | Ler antes de construir |
 |---|---|
+| Passagem de trabalho em pagina/capacidade ou dependencia, criacao, edicao ou revisao | [Inventario por tela e recurso](references/construcao.md#inventario-de-desempenho-por-tela-e-recurso) e os criterios pertinentes; classificar a lista completa na primeira passagem, manter o afetado nas seguintes. |
 | Nova tela/app, abertura ou resposta lenta, organizacao para APK | [Receita de construcao](references/construcao.md), incluindo a tabela de arquivos e a sequencia de abertura. |
 | Persistencia local, fila, sincronizacao, sessao offline | [Contrato offline](references/offline-atualizacao.md#persistencia-e-sessao-local). |
 | Atualizacao automatica, service worker, nova versao ou APK | [Atualizacao segura](references/offline-atualizacao.md#atualizacao-automatica-desde-a-primeira-versao). |
@@ -32,6 +34,10 @@ aceite continuam em `interface`. Nao criar outra fonte de regras de negocio.
    Preservar padrao visual, seguranca, IDs e APIs. Diferenciar fato medido,
    achado no codigo e hipotese. Nao trocar framework como primeiro tratamento
    de lentidao.
+   Consultar/atualizar o inventario no dono existente, separando aplicabilidade,
+   implementacao, verificacao e motivo por item/local. Reutilizar fontes comuns
+   e evidencias validas; registrar lacunas, sem transformar visita em auditoria
+   global nem adicionar verificacao pesada a cada navegacao do usuario.
 2. **Fixar o perfil no dono.** Completar [PADRAO_TECNICO](../../templates/PADRAO_TECNICO.md#execucao-web-mobile-e-desempenho)
    no TRD equivalente: plataforma, dispositivos, volume, operacoes offline,
    validade da sessao, prioridades, orcamentos, canais de atualizacao e comandos.
@@ -78,8 +84,8 @@ Preencher o dono existente, sem arvore antecipada nem manual paralelo:
 
 | Dono local | Conteudo obrigatorio no recorte |
 |---|---|
-| TRD/padrao tecnico | Perfil de plataforma, pastas, linguagem, adaptadores, abertura, budgets, dados/limites locais e atualizador. |
-| Documento da tela | Acao que prova prontidao; essencial/adiado/sob demanda; estados local/pendente/confirmado/erro; metricas e consumidores. |
+| TRD/padrao tecnico | Perfil de plataforma, pastas, linguagem, adaptadores, abertura, budgets, dados/limites locais e atualizador; decisoes compartilhadas de entrega, cache, infraestrutura e observabilidade por referencia aos donos. |
+| Documento da tela | Inventario de criterios/locais e vinculos ao comum; acao que prova prontidao; essencial/adiado/sob demanda; estados local/pendente/confirmado/erro; metricas e consumidores. |
 | Contrato da operacao/API | Identidade, permissao, payload, idempotencia, versoes, conflitos, cursor e fonte oficial. |
 | Guia de reconstrucao/processo de entrega | Comandos, toolchain, build, assinatura por referencias seguras, canal de update, compatibilidade, ativacao e rollback. |
 | Evidencias do lote/CI | SHA e artefato, aparelho, volume, rede/cache, traces e amostras; resultados antes/depois e o que nao foi executado. |
@@ -92,7 +98,8 @@ App apenas responsivo ou com botao "instalar" nao cumpre esse contrato.
 
 ## Conferencia e estados de entrega
 
-O fiscal confronta diff, comportamento e evidencia, usando a [matriz de aceite](references/medicao-aceite.md#cenarios-de-aceite).
+O fiscal confronta diff, comportamento e evidencia, usando a [conferencia do inventario](references/medicao-aceite.md#conferencia-do-inventario)
+e a [matriz de aceite](references/medicao-aceite.md#cenarios-de-aceite).
 Nao aprovar por numero de arquivos, troca de linguagem, print, score isolado,
 build concluido ou frase "offline first".
 
