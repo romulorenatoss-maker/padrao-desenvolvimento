@@ -37,6 +37,30 @@ class DistributionTests(unittest.TestCase):
     def test_distribution_passes(self):
         self.assertEqual(validate(self.root), [])
 
+    def test_continuous_queue_preserves_independent_work_and_pending_delivery(self):
+        # Distribuicao da regra, nao execucao de um agente ou certificacao de UI.
+        build = (self.root / "skills/construir/SKILL.md").read_text(encoding="utf-8")
+        ui = (self.root / "skills/interface/SKILL.md").read_text(encoding="utf-8")
+        verify = (self.root / "skills/verificar/SKILL.md").read_text(encoding="utf-8")
+        queue = build.split("### Conducao continua da fila de pedidos", 1)[1].split("### Pasta temp", 1)[0]
+        for invariant in (
+            "ID estavel", "origem do pedido", "executor", "dependencias",
+            "mesmo lote pedidos relacionados", "seus IDs", "aceites identificaveis",
+            "todos os pedidos executaveis e autorizados", "somente os dependentes",
+            "uma pergunta de aceite por vez", "Preservar a revisao mostrada",
+            "um escritor por arquivo", "libera reservas/vez de Git",
+            "SHA remoto confirmado", "bloqueado, pausado ou de outro executor",
+            "nao instala um servico de fila em segundo plano",
+        ):
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, queue)
+        link = "../construir/SKILL.md#conducao-continua-da-fila-de-pedidos"
+        self.assertIn(link, ui)
+        self.assertIn(link, verify)
+        self.assertIn("Somente quando nao houver outro item independente executavel", ui)
+        self.assertIn("nenhum item pronto autorizado abandonado por entrega parcial", verify)
+        self.assertNotIn("limpar e excluir a `temp/` inteira", build)
+
     def test_missing_skill_fails(self):
         shutil.rmtree(self.root / "skills/interface")
         self.assertTrue(validate(self.root))
