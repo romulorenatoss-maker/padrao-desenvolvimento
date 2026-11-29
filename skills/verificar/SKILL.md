@@ -78,6 +78,20 @@ Decisao do fiscal para cada diferenca visual:
 | Peca OBSERVADO/A_DEFINIR ou origem incerta | Registrar `D##` e resolver somente a decisao dependente, uma pergunta por vez; nao presumir excecao ou padrao. |
 | Peca PROPOSTO sem promocao decidida | Nao certificar como padrao nem impor heranca; preservar base aprovada e aceite local que existirem, resolver a lacuna pertinente. Proposta recusada nao volta como padrao. |
 
+### Cobertura do mapa visual e dos estados
+
+Confrontar o [mapa documentado da tela](../interface/SKILL.md#mapa-visual-documentado-da-tela), catalogo, pedido, diff e fontes realmente consumidas. Conferir tambem a [consulta e justificativa anteriores a escrita](../interface/SKILL.md#consulta-e-justificativa-antes-da-escrita): referencias efetivamente lidas, revisoes, escolha de reutilizacao/configuracao/variante e motivo de cada diferenca. Link ou declaracao acrescentados apos construir nao comprovam a etapa previa. Ausencia de evidencia e FALHOU nesse requisito; devolver para revisao/correcao contra o contrato e registrar a omissao, sem fabricar cumprimento retroativo.
+
+Conferir a origem da autorizacao de incluir/promover definicoes novas no catalogo, a pergunta efetivamente feita quando ainda necessaria e o conjunto que a resposta abrangeu. Nao aceitar achados como padrao por ja existirem nem promover alternativa a default por gosto. A reparacao de consulta omitida segue o dono acima; o resultado corrigido pode ser aceito sem apagar a falha de processo registrada.
+
+Derivar independentemente os itens/estados a conferir a partir da composicao, mapa e codigo, confrontando a renderizacao quando disponivel; nao aceitar somente a lista do construtor. Para cada item pertinente, ligar peca/variante/revisao/contexto -> estado/cenario -> esperado na fonte aprovada -> observado/evidencia -> resultado. Identificar controles omitidos, fonte duplicada ou overrides divergentes, variante sem condicao/default claro e elementos sem vinculo. Mesma classe, ID escrito ou import isolado nao comprovam uso correto da fonte compartilhada.
+
+Exercitar os estados aplicaveis: menu aberto/fechado, expansao, troca/quebra de abas, foco/fechamento, conteudo longo, carregando/vazio/erro e demais condicoes reais do alcance. Abertura por modal nao atende contrato de painel ancorado so porque mostra os mesmos dados. Distinguir bordas/medidas do gatilho e do painel. Nao repetir prova valida de componente inalterado sem motivo, mas conferir sua integracao/contexto atingidos; sem navegador/evidencia pertinente, marcar NAO_EXECUTADO e limitar a conclusao.
+
+Alegar que a tela inteira esta padronizada exige mapa e evidencia de todo o alcance pertinente, com cada diferenca classificada e sem lacuna promovida a PASSOU. Revisar so dois controles permite concluir somente sobre eles. Contradicao documental relevante ou arquivo reservado permanece pendencia ate conciliacao; nao sobrescrever trabalho alheio nem criar outro catalogo. Conformidade documental, verificacao renderizada e aceite humano continuam separados, conforme a trava de encerramento.
+
+Automacao, quando existente e autorizada, verifica vinculos/IDs/variantes/cenarios, regras de codigo e medidas/estados no navegador em camadas distintas. Reutilizar o runner/perfil do projeto e fazer a falha impedir sua etapa de entrega onde o mecanismo estiver instalado. Um arquivo de evidencia escrito pelo executor nao prova por si que o cenario rodou. Nao afirmar bloqueio automatico, cobertura visual ou ativacao a partir do validador estrutural central; mecanismo novo exige implementacao e ensaio no ambiente, sem dois catalogos manuais concorrentes.
+
 ### Conferencia da composicao e das medidas
 
 Confrontar a [matriz e medidas verificaveis](../interface/SKILL.md#matriz-de-composicao-e-medidas-verificaveis) com a fonte/revisao aprovada, o diff e a implementacao renderizada. Conferir regioes, centro/ancoras, condicoes de presenca/quebra, distancias entre bordas, tipografia, densidade e estados pertinentes. Registrar esperado/origem, observado, condicoes, delta e classificacao; codigo com o mesmo token/classe nao basta se overrides ou fontes carregadas mudarem o resultado.
@@ -182,6 +196,14 @@ Conferir os encaminhamentos de `especificar`, `interface` e `prototipo-real`, in
 | 38. Tela mostrada, pergunta apenas escrita na fila, executor declara entregue | Fiscal reprova a alegacao; retomar a candidata, reapresentar e enviar a pergunta conforme a trava de encerramento. |
 | 39. Resposta usada pertence a outro item, ambiente ou candidata anterior alterada | Nao fechar com esse aceite; preservar o mesmo pedido/item e resolver a confirmacao da revisao correspondente. |
 | 40. Cadeia de apresentacao, pergunta e aceite ja comprovada para a candidata atual | Reconhecer o aceite existente sem nova entrevista; conferir cobertura e demais requisitos aplicaveis. |
+| 41. Primeira passagem por tela sem mapa/ID visual | Inventariar a tela inteira e localizar equivalentes antes de cadastrar peca; legado observado nao vira aprovado automaticamente. |
+| 42. Nova tela de cadastro equivalente a outra documentada | Consultar composicao/pecas por ID antes da escrita; configurar campos/colunas/acoes nos locais previstos, preservando busca, densidade, abas e demais invariantes. |
+| 43. Duas formas aprovadas da mesma peca | Usar a selecao padrao por contexto; alternativa exige condicao ou escolha explicita, sem virar default por ser mais nova. |
+| 44. Pedido de nova forma reutilizavel, mantendo a atual | Registrar variante e condicao, preservando base/default ate ordem expressa; nao tratar como troca global ou excecao local por inferencia. |
+| 45. Abas fora do padrao achadas fora do ajuste autorizado | Mostrar diferenca e perguntar sobre aplicar o padrao; se a padronizacao ja foi pedida, executar sem repetir autorizacao. |
+| 46. Consulta ausente ou justificada somente depois de construir | Fiscal reprova esse requisito e exige revisao/correcao, registrando a omissao sem inventar evidencia previa. |
+| 47. Lista conferida fechada, com menu/expansao nao exercitados | Cobertura parcial; nao declarar tela inteira padronizada nem considerar o controle aberto verificado. |
+| 48. Pecas encontradas ainda sem padrao documentado | Apresentar o conjunto faltante e perguntar sobre salvar suas definicoes, padrao e alternativas; so promover o alcance explicitamente aceito, sem repetir autorizacao de inclusao ja dada. |
 
 Sem execucao observada, marcar CENARIOS_DO_METODO/ACEITE_FUNCIONAL como NAO_EXECUTADO e distinguir da VALIDACAO_ESTRUTURAL. ACEITE_VISUAL e NAO_SE_APLICA em patch exclusivo do padrao; ensaio de consumidor continua pendente no seu proprio alcance autorizado.
 

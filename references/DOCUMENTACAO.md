@@ -116,6 +116,8 @@ O executor documenta ao alterar, sem esperar o fiscal. Quando houver registro te
 
 Cabecalho minimo: identidade documental e dono existentes; nome/finalidade da pagina; rota, menu/submenu; estado PROTOTIPO/REAL e revisao das fontes. Agrupar abas/subabas e configuracoes no mesmo documento quando pertencem a essa pagina. Indicar os arquivos que a renderizam/interagem e as cadeias/contratos donos, sem listar arquivos sem relacao.
 
+Completar nesse mesmo dono o [mapa visual documentado da tela](../skills/interface/SKILL.md#mapa-visual-documentado-da-tela), usando a [ficha prevista](../templates/PADRAO_VISUAL.md#mapa-visual-da-tela): regioes/pecas -> IDs/revisoes e selecao padrao/variante -> implementacao consumida -> configuracao local -> estados/cenarios. Toda a estrutura inventariada fica localizavel, com lacunas explicitas; valores compartilhados permanecem no catalogo/tokens. Esse mapa orienta novas telas equivalentes e a manutencao por referencia, sem copiar markup/CSS ou criar outro DNA funcional. A evidencia da consulta previa e da revisao segue os mecanismos existentes, sem perguntas/tarefas pendentes no documento versionado.
+
 Descrever a decisao vigente por completo: o leitor deve compreender a pagina mesmo que a conversa original seja apagada. Fonte/data de aprovacao podem identificar proveniencia, mas um link ao chat nao substitui o conteudo aprovado. Revisao nova substitui a descricao superada no mesmo item e reconcilia referencias; nao manter duas regras concorrentes nem arquivo de propostas descartadas. Preservar historico tecnico obrigatorio e ideias futuras validas conforme `documentacao`.
 
 ### Marcacao do contexto consolidado
