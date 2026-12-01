@@ -801,6 +801,24 @@ class DistributionTests(unittest.TestCase):
                     path.write_text(original, encoding="utf-8")
         self.assertEqual(validate(self.root), [])
 
+    def test_system_theme_contract_requires_reuse_and_scoped_exception_review(self):
+        for path, signals in {
+            "skills/interface/SKILL.md": (
+                "do campo simples a tela inteira", "Consumir a mesma implementacao",
+                "e na implementacao comum", "papel semantico",
+                "validacao oficial e gravacao continuam no contrato do dado", "herdando o restante",
+            ),
+            "skills/verificar/SKILL.md": (
+                "#tema-sistemico-como-fonte-de-codigo", "Aparencia igual obtida por copia",
+                "instrucao original do responsavel", "desvio legado fora do alcance",
+            ),
+            "templates/PADRAO_VISUAL.md": ("Fonte canonica do tema em codigo",),
+        }.items():
+            content = (self.root / path).read_text(encoding="utf-8")
+            for signal in signals:
+                with self.subTest(path=path, signal=signal):
+                    self.assertIn(signal, content)
+
     def test_local_functional_acceptance_has_separate_route_and_release_gate(self):
         def section(path, heading):
             source = (self.root / path).read_text(encoding="utf-8")

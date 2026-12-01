@@ -1,6 +1,6 @@
 # Padrao de Desenvolvimento
 
-Versao: 1.0.37
+Versao: 1.0.38
 Repositorio oficial: `romulorenatoss-maker/padrao-desenvolvimento`.
 
 Orienta IAs a trabalhar com o mesmo metodo: criar prototipos visuais com dados e regras simulados, revisar o comportamento com o responsavel e converter o aprovado ao real com documentacao por DNA de ponta a ponta. Modularizacao, contratos/RPCs, analise de impacto, preservacao do visual aprovado e limpeza verificada tornam alteracoes e remocoes rastreaveis; instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
@@ -91,7 +91,11 @@ Correcao fiel: DNA -> trecho vigente no dono -> codigo/consumidores -> teste ati
 A tela do prototipo aprovado ja e documentada no dono vigente, com estado PROTOTIPO, DNAs, regras, revisao/fontes e simulacoes/contratos a integrar. Conversao atualiza a mesma fonte e verifica prototipo x real, sem refazer entendimento nem duplicar manual. Falta indispensavel e resolvida antes da implementacao dependente; a entrega visual local continua rapida conforme `prototipo-real`.
 
 
-## Atualizar para 1.0.37
+## Atualizar para 1.0.38
+
+Em qualquer efeito de UI, usar o [tema sistemico em codigo](skills/interface/SKILL.md#tema-sistemico-como-fonte-de-codigo) e conferir o consumo real e a origem de excecoes com o [fiscal](skills/verificar/SKILL.md#conferencia-obrigatoria-do-fiscal). Completar o catalogo existente, sem segundo tema; migrar somente o alcance autorizado. O pacote nao altera telas, CSS ou guardas do consumidor.
+
+### Base de adocao da 1.0.37
 
 O [modelo de AGENTS.md](templates/AGENTS.md) explicita logo na entrada a consulta antes de editar e a conclusao com evidencia ou impedimento concreto. Para AGENTS existentes, aplicar somente o delta autorizado conforme [iniciar-projeto](skills/iniciar-projeto/SKILL.md#agentsmd-minimo); o pacote nao reescreve projetos, nao instala hook e nao confirma ativacao em sessoes ja abertas.
 
