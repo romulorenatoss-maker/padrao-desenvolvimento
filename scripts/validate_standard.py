@@ -617,7 +617,7 @@ def validate(root: Path) -> list[str]:
                 errors.append(f"{owner}: ponte da rota curta ausente: {target}")
     for name, fragments in {
         "iniciar-projeto": ("## Setup verificavel pos-instalacao", "FONTE_CONSULTADA", "INSTALADO", "ATIVO", "DNA_ID"),
-        "interface": ("## Rota visual curta", "EDICAO_PEQUENA", "somente a pergunta final e dispensada", "Silencio passivo nao aprova", "ACEITO_POR_CONTINUIDADE_AUTORIZADA"),
+        "interface": ("## Rota visual curta", "EDICAO_PEQUENA", "somente a pergunta final e dispensada", "Silencio passivo, novo pedido", "**Aprovar esta revisao**", "**Adiar sem aprovar**", "seletor/modal nativo"),
         "prototipo-real": ("## Front-end primeiro na fonte ativa", "Nao criar HTML avulso", "dados ficticios"),
         "construir": ("### Passagem de vez e commit seletivo", "liberar somente a propria reserva", "Separar hunks"),
         "verificar": ("## Checklist de fechamento por edicao", "reprovar copia visual", "outro agente quando permitido"),

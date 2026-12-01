@@ -47,7 +47,7 @@ class DistributionTests(unittest.TestCase):
     def test_small_edit_and_shared_file_guards_cannot_be_removed(self):
         self.assert_mutations_fail([
             ("skills/interface/SKILL.md", "somente a pergunta final e dispensada", "dispensar conferencia"),
-            ("skills/interface/SKILL.md", "Silencio passivo nao aprova", "Silencio transforma em aceite"),
+            ("skills/interface/SKILL.md", "Aprovar esta revisao", "Presumir aceite pela continuidade"),
             ("skills/prototipo-real/SKILL.md", "Nao criar HTML avulso", "Criar HTML avulso"),
             ("skills/construir/SKILL.md", "liberar somente a propria reserva", "liberar toda reserva"),
             ("skills/verificar/SKILL.md", "Reprovar copia visual", "Aceitar copia visual"),
