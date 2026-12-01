@@ -82,6 +82,8 @@ Validar primeiro se a [EDICAO_PEQUENA](../interface/SKILL.md#edicao-pontual-e-pr
 | Base de design, fontes e MCPs | Lista `fonte/servidor -> skill/arquivo ou ferramenta real -> tela/arquivo -> consulta/reutilizacao -> decisao/resultado`, conforme [metodo comum](../interface/references/design-metodo.md) e [plugins de design](../interface/SKILL.md#plugins-de-design-na-construcao-e-revisao). Conferir perfil sistema/site/comercio, acervo aprovado antes da pesquisa, base pertinente, situacao das quatro fontes em pesquisa nova e qualidade renderizada em celular/desktop. Leitura de documento nao prova MCP ativo; indisponibilidade tem causa/fallback explicitos. Omissao, alegacao sem prova ou defeito importante ignorado reprova. |
 | Cobertura e aceite | Alcance da migracao, consumidores realmente conferidos, evidencias de teste/apresentacao/aceite e pendencias preservadas. |
 
+Para fechar qualquer recorte visual, inclusive um unico campo, provar [consumo do tema em codigo](../interface/SKILL.md#tema-sistemico-como-fonte-de-codigo): no candidato, seguir ID/revisao ate o token/componente/composicao realmente carregado; conferir o resultado e o contrato de interacao pertinentes. Aparencia igual obtida por copia, cor/medida local que ignora a fonte aprovada ou override sem pedido sao FALHOU. Comparar cada suposta excecao com a instrucao original do responsavel, nao so com a etiqueta: checar propriedade, modo e local e os tres vinculos. Corrigir e retestar o autorizado; desvio legado fora do alcance vira achado com proposta, nunca excecao presumida ou conformidade geral.
+
 Decisao do fiscal para cada diferenca visual:
 
 | Evidencia encontrada | Resultado naquele ponto |

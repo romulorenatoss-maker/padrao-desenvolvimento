@@ -94,7 +94,7 @@ Repetir no dono somente para a peca realmente necessaria. Reutilizar ID existent
 | Desktop | Composicao, campos/acoes prioritarios e evidencia real da revisao. |
 | Mobile | Composicao, acesso as tarefas e evidencia real da revisao; nao inferir do desktop. |
 | Condicao de troca | Breakpoint/container/regra concretos da implementacao; larguras intermediarias pertinentes. |
-| Implementacao | Arquivo, classe/simbolo/componente, fonte de estilo e controle de comportamento compartilhados. |
+| Implementacao | Fonte canonica do tema em codigo: arquivo e simbolo/token/componente/composicao de fato consumido, estilo e controle compartilhado. Registrar pendente se so a definicao foi aprovada. |
 | Medidas e comportamento | Referenciar fichas abaixo com propriedades, condicoes e evidencia; separar regra aprovada do resultado efetivamente medido. |
 | Configuracao permitida | Dados, colunas, textos e acoes que consumidores podem informar sem criar outro padrao. |
 | Selecao padrao | Base/variante e revisao usadas automaticamente por contexto, condicoes de selecao e origem da escolha; sem dois defaults concorrentes. |
