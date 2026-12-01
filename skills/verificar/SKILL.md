@@ -58,6 +58,7 @@ Antes de aceitar alegacao de entrega/aprovacao visual ou elegibilidade para publ
 
 | Efeito | O fiscal precisa confrontar |
 |---|---|
+| Economia do executor | Ao intervir ou alegar economia, aplicar a [conferencia de economia e continuidade](../economia-de-tokens/SKILL.md#conferencia-de-economia-e-continuidade); nao assumir ganho, reset, modelo ou MCP ativo apenas pelo texto. |
 | Linguagem e arquivo | Stack permitida por escopo; perfil e exemplo de cada tipo; extensao, nome, estrutura interna, imports/exports, finalidade e consumidor real. |
 | Pastas e modulo | Raiz aprovada, responsabilidade, fronteiras/contratos publicos, reutilizacao e ausencia de copias/camadas vazias. |
 | Componentes e hooks | Dono local/comum, contrato, estado/efeitos, convencao e verificacoes da stack adotada; sem dependencias ou tecnologia introduzidas pelo exemplo. |

@@ -37,6 +37,17 @@ class DistributionTests(unittest.TestCase):
     def test_distribution_passes(self):
         self.assertEqual(validate(self.root), [])
 
+    def test_economy_routes_and_client_reference_are_required(self):
+        self.assert_mutations_fail([
+            ("skills/analisar/SKILL.md", "](../economia-de-tokens/SKILL.md)", "](../iniciar-projeto/SKILL.md)"),
+            ("skills/interface/references/design-fontes-mcp.md", "](../../economia-de-tokens/SKILL.md)",
+             "](../../verificar/SKILL.md)"),
+            ("skills/verificar/SKILL.md", "](../economia-de-tokens/SKILL.md#conferencia-de-economia-e-continuidade)",
+             "](../economia-de-tokens/SKILL.md)"),
+        ])
+        (self.root / "skills/economia-de-tokens/references/clientes.md").unlink()
+        self.assertTrue(any("link local invalido" in error for error in validate(self.root)))
+
     def test_design_snapshot_tampering_fails(self):
         lock = json.loads((self.root / "skills/interface/references/fontes.lock.json").read_text())
         item = next(f for s in lock["sources"] if s["id"] == "getdesign" for f in s["files"]

@@ -60,6 +60,7 @@ Primeiro classificar: o que vou fazer, em qual DNA/cadeia e em qual plano (PROPO
 | Construir/integrar no real | `prototipo-real`, `construir`, `seguranca` pelo risco e `verificar` | Revisao aprovada -> contratos/adaptadores -> dados/consumidores -> checks reais aplicaveis. |
 | Documentar/remover codigo ou regra | `documentacao`; remocao tambem usa `construir` e analise de impacto | Para que/por que/para quem, DNA, referencias de entrada e consumidores reais; historico no Git. |
 | Backup, restauracao ou transferencia de instancia | [backup-recuperacao](../backup-recuperacao/SKILL.md) e `seguranca` | Guia/destinos autorizados e evidencia da copia pertinente; leitura nao inicia restauracao. |
+| Diagnosticar consumo ou decidir contexto, modelo/esforco ou MCP | [economia-de-tokens](../economia-de-tokens/SKILL.md) | Cliente, versao, tarefa ativa, registro de continuidade e estado efetivo da capacidade; metricas so quando pertinentes. |
 | Configurar/trocar cliente, modelo ou modo otimizado | [iniciar-projeto](../iniciar-projeto/SKILL.md#perfil-de-execucao-otimizado-por-cliente) | Perfil/escopo aprovado, capacidade nativa e evidencia do modelo efetivo; preservar tarefa aberta e escolha. |
 | Mudar o padrao/skill/bootstrap | `evoluir-padrao`; bootstrap tambem usa `iniciar-projeto` | Fonte central/versao, consumidores e autorizacoes dos arquivos protegidos. |
 

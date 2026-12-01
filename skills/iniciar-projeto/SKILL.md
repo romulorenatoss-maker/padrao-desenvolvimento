@@ -36,6 +36,8 @@ Incluir a [verificacao curta de backup](../backup-recuperacao/SKILL.md#verificac
 
 ## Perfil de execucao otimizado por cliente
 
+A [economia-de-tokens](../economia-de-tokens/SKILL.md) orienta a escolha por risco e a verificacao de uso; este perfil continua dono da configuracao e da ativacao aprovadas.
+
 Quando solicitado, detectar cliente/superficie, versao, mecanismos e modelos disponiveis. Perguntar no setup: "Deseja usar o modo otimizado sempre neste projeto?" Registrar escolha, escopo, modelos/papeis e evidencia no dono de configuracao existente, sem novo catalogo no AGENTS. Recusa ou adiamento registrados nao disparam nova pergunta. Diante de divergencia de um perfil SEMPRE aprovado, ou novo pedido humano, perguntar se deseja usar/restabelecer o modo; respeitar desligamento explicito e nao repetir durante o lote valido. Sem resposta, conservar o modo atual.
 
 | Cliente | Ativacao no escopo autorizado |

@@ -601,6 +601,17 @@ def validate(root: Path) -> list[str]:
         for target in targets:
             if f"]({target})" not in texts.get(consumer, ""):
                 errors.append(f"{consumer}: ponte obrigatoria de design ausente: {target}")
+    economy_routes = {
+        "skills/analisar/SKILL.md": "../economia-de-tokens/SKILL.md",
+        "skills/construir/SKILL.md": "../economia-de-tokens/SKILL.md",
+        "skills/iniciar-projeto/SKILL.md": "../economia-de-tokens/SKILL.md",
+        "skills/interface/references/design-fontes-mcp.md": "../../economia-de-tokens/SKILL.md",
+        "skills/verificar/SKILL.md": "../economia-de-tokens/SKILL.md#conferencia-de-economia-e-continuidade",
+        "skills/economia-de-tokens/SKILL.md": "references/clientes.md",
+    }
+    for consumer, target in economy_routes.items():
+        if f"]({target})" not in texts.get(consumer, ""):
+            errors.append(f"{consumer}: ponte obrigatoria de economia ausente: {target}")
     return errors
 
 
