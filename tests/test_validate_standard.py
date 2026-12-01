@@ -789,6 +789,29 @@ class DistributionTests(unittest.TestCase):
                     path.write_text(original, encoding="utf-8")
         self.assertEqual(validate(self.root), [])
 
+    def test_local_functional_acceptance_has_separate_route_and_release_gate(self):
+        def section(path, heading):
+            source = (self.root / path).read_text(encoding="utf-8")
+            self.assertIn(f"## {heading}\n", source)
+            return source.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
+
+        local = section("skills/prototipo-real/SKILL.md", "Construcao funcional local apos o aceite visual")
+        fiscal = section("skills/verificar/SKILL.md", "Ensaio funcional local e fiscal")
+        release = section("skills/construir/SKILL.md", "Modo manutencao ao mexer no real")
+        data = section("references/DADOS.md", "Prototipo x real nos dados")
+        for part, signals in (
+            (local, ("revisao visual aceita", "ambiente de ensaio isolado",
+                     "PROTOTIPO_APROVADO_TESTADO", "aguardando ordem para o real", "#ensaio-funcional-local-e-fiscal")),
+            (fiscal, ("provoque X e prove Y", "releia depois de reabrir", "dados sinteticos proprios",
+                      "ate tres exemplos", "sem alterar por conta propria", "Teste local nunca certifica producao")),
+            (release, ("ordem explicita para o real", "push com deploy automatico", "APIs recebem 503",
+                       "nunca para reabrir automaticamente", "revisao efetivamente servida", "compatibilidade do banco")),
+            (data, ("PROTOTIPO VISUAL:", "PROTOTIPO FUNCIONAL:", "REAL: ordem separada")),
+        ):
+            for signal in signals:
+                with self.subTest(signal=signal):
+                    self.assertIn(signal, part)
+
     def test_mobile_missing_resource_or_evaluator_fails(self):
         for relative in ("skills/desempenho-mobile/references/offline-atualizacao.md",
                          "skills/desempenho-mobile/scripts/verificar_desempenho.py",

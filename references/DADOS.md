@@ -32,9 +32,11 @@ Check de formato roda antes de aplicar, no executor local e no CI quando houver;
 
 ## Prototipo x real nos dados
 
-PROTOTIPO: nao cria migration, SQL, tabela ou chamada ao banco oficial. Dados vem de simulacao isolada com os mesmos metodos previstos da persistencia (assinatura e formato de retorno), e o documento dono registra o modelo previsto: tabela/entidade, campos com tipo/obrigatoriedade, origem, constraints e metodo que le/grava. Esse registro e o desenho do banco aprovado junto da tela.
+PROTOTIPO VISUAL: usar simulacao isolada com as assinaturas e retornos previstos. Registrar no dono o modelo, campos, origem, constraints e metodos de leitura/escrita. Antes do aceite nao criar schema ou banco para apresentar a tela.
 
-REAL: na ordem de construir, a persistencia real implementa os mesmos metodos e substitui a simulacao sem mudar a tela; a migration nasce do modelo registrado (todos os campos aprovados), e ensaiada com dados controlados, conferida e so entao aplicada no oficial com autorizacao. Divergencia entre modelo previsto e necessidade real volta ao documento dono antes da migration.
+PROTOTIPO FUNCIONAL: apos o aceite, aplicar a [etapa de construcao local](../skills/prototipo-real/SKILL.md#construcao-funcional-local-apos-o-aceite-visual) quando pertinente. Reusar ambiente de ensaio e suas guardas; schema/SQL necessario pode ser construido e ensaiado somente ali, conforme o perfil local. Nenhum dado de ensaio, credencial ou escrita chega ao oficial.
+
+REAL: ordem separada. Preservar metodos e visual, verificar compatibilidade com o modelo do dono, ensaiar a migration pertinente e aplicar no oficial somente sob autorizacao e [manutencao](../skills/construir/SKILL.md#modo-manutencao-ao-mexer-no-real). Divergencia do modelo previsto volta ao dono antes de aplicar.
 
 ## Perfil local de dados
 
