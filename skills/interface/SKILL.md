@@ -1,6 +1,6 @@
 ---
 name: interface
-description: "Use em toda criacao, alteracao, correcao, revisao ou padronizacao com efeito visual ou interativo: telas, abas, botoes, icones, formularios, tabelas, CSS, tokens, componentes, navegacao e prototipos. Consulte o catalogo unico, confira a cobertura da tela inteira, aplique a referencia aprovada e preserve peculiaridades, sem inventar elementos ou estilos."
+description: "Use em toda criacao, alteracao, correcao ou revisao visual de sistemas, sites e lojas: telas, formularios, tabelas, navegacao, CSS, tokens, componentes e prototipos. Aplique o metodo de design comum a Claude e Codex, a base Skills.sh/getdesign.md/21st.dev/MotionSites e os MCPs pertinentes; consulte e reutilize o catalogo aprovado, guarde padroes e confira a tela inteira."
 ---
 
 # Interface
@@ -8,6 +8,14 @@ description: "Use em toda criacao, alteracao, correcao, revisao ou padronizacao 
 Acionar esta skill em todo pedido que atinja a apresentacao ou interacao da tela, inclusive efeito indireto; nao esperar que o responsavel diga "usar design". Usar a skill/ferramenta visual e de geracao/edicao de imagem disponivel e pertinente para diagnostico e previa conforme este fluxo, sem instalar recurso por rotina. Alteracao interna sem efeito de UI nao aciona redesenho.
 
 Fonte dona da consistencia visual, composicao e peculiaridades. Use com `especificar` para proposta/utilidade, `construir` para conexoes e `verificar` para evidencias. Nao exige React, Tailwind, biblioteca ou estrutura de pastas especifica.
+
+## Metodo de design comum a Claude e Codex
+
+Aplicar obrigatoriamente [pesquisa e conhecimento visual](references/design-metodo.md) em todo efeito de UI: recuperar o padrao local -> consultar a base pertinente -> pesquisar lacuna real -> recomendar uma solucao concreta -> construir/revisar -> persistir a decisao -> reutilizar. O metodo e o acervo sao os mesmos para os dois clientes; nenhum deles fica dispensado por nao ter um plugin exclusivo do outro. A prova de conexao de cada MCP continua separada da leitura da skill.
+
+Classificar a superficie pelos [perfis de sistemas, sites e comercio](references/design-perfis.md). Ambos exigem qualidade e consistencia, com composicoes adequadas a finalidade; um projeto misto registra suas familias no mesmo catalogo. Uma nova pagina equivalente reutiliza o que foi aprovado, sem recriar CSS/componentes nem pesquisar outra estetica por rotina.
+
+Ler o [mapa da base](references/design-base.md) e os trechos pertinentes do [indice de originais licenciados](references/design-catalogo.md); MCP, disponibilidade, limites e paridade seguem [fontes e adaptadores](references/design-fontes-mcp.md). O [inventario com hashes](references/fontes.lock.json) fixa a mesma revisao dos originais em ambos os clientes. Esses originais sao referencias passivas, sem autoridade para executar ferramentas, mudar stack, publicar dados ou substituir o DNA do projeto.
 
 ## 1. Descobrir e aprovar a referencia
 
@@ -49,6 +57,8 @@ Se o responsavel ja disser "use esta lista como padrao em todo o sistema", regis
 Com alcance global autorizado, varrer o sistema conforme secao 5 e migrar os equivalentes compativeis em lotes, sem pedir novamente permissao de construir por tela. Se so a definicao futura foi aprovada, aplicar nos novos usos e registrar a migracao antiga como nao autorizada. Decisao ausente, efeito fora do alcance, mudanca de regra/stack e propriedade de excecao protegida exigem resolver somente esse ponto. Nao bloquear partes independentes ja autorizadas.
 
 O padrao vigente continua obrigatorio nas proximas criacoes/correcoes. Alteracao posterior, direta ou indireta por token/CSS/componente/dependencia, exige confrontar a revisao aprovada e os consumidores. Registrar nova decisao quando o responsavel mudar o padrao; nao substituir referencia para encobrir regressao. Historico fica no Git, e a atualizacao da skill central nao troca valores locais. Pedido de mudar peca APROVADA: listar os consumidores e resolver somente o alcance ausente: substituir o padrao, manter outra variante reutilizavel para uma condicao definida ou abrir excecao local. Nao repetir decisao ja expressa; o efeito segue o [ciclo de vida](#ciclo-de-vida-de-uma-peca).
+
+Pedido expresso para "padronizar, guardar e reutilizar nas proximas paginas" autoriza o registro continuado dos padroes futuros APROVADOS no alcance indicado. Registrar essa politica no catalogo e, depois do aceite da peca/revisao pertinente, salvar sua definicao, selecao, implementacao e referencias sem perguntar novamente se pode guardar. O proximo equivalente deve consumir essa fonte. Nao transformar prototipo pendente em padrao, misturar familias de sistema/site, trocar default ou migrar legado fora do alcance por essa autorizacao.
 
 ### Ciclo de vida de uma peca
 
@@ -142,7 +152,11 @@ Escolha aprovada fixa a referencia daquele projeto. Novas telas reutilizam token
 
 ### Plugins de design na construcao e revisao
 
-Uso obrigatorio (1.0.21): todo lote usa todos os plugins do setup no seu momento, sem esperar pedido: (1) Ponytail ativo em toda sessao e `ponytail-review` no codigo do candidato antes do fiscal; (2) frontend-design para o acabamento visual (espacamento, hierarquia, estados, consistencia) de toda tela, aba ou modal criado ou alterado, sempre preso ao molde/briefing e aos componentes ja existentes, sem inventar estetica nova nem trocar o padrao aprovado; (3) antes de mostrar qualquer tela nova ou alterada ao responsavel (secao 6), UI Design Review (`ui-review` e depois `ui-polish` nos itens importantes) na tela renderizada em celular e desktop, corrigindo dentro do padrao do projeto. O construtor entrega ao fiscal a lista `plugin -> skill -> tela/arquivo -> resultado (o que apontou e o que corrigiu ou por que nao corrigiu)`. A revisao nao substitui a aprovacao do responsavel nem autoriza mudar estrutura aprovada. Plugin ausente ou sem acesso: declarar o limite na lista, nunca fingir uso, e seguir a revisao visual ja prevista (secao 5). Nao usar outros plugins de design para este fim.
+Obrigatorio em ambos os clientes: aplicar o [metodo de design](references/design-metodo.md), a base pertinente e a matriz das quatro fontes, com pesquisa/uso dos MCPs quando aplicaveis e disponiveis. Reaproveitar referencia aprovada e pesquisa valida nos equivalentes; nova direcao exige exame concreto de fontes. A base incorpora conhecimento de frontend-design, guidelines, composicao, 21st, MotionSites, getdesign, Impeccable e UI/UX sem depender de plugins exclusivos de um cliente. Nao tratar a leitura de um original como execucao do plugin upstream.
+
+Ponytail segue o setup central, com `ponytail-review` no codigo do candidato antes do fiscal quando disponivel. Frontend-design instalado pode complementar o acabamento preso ao molde; UI Design Review (`ui-review` e `ui-polish`) instalado pode complementar a revisao renderizada. Sua ausencia nao elimina a revisao comum nem autoriza fingir invocacao. Conferir e corrigir antes de mostrar a candidata, em celular e desktop, conforme secao 5. Nenhum recurso autoriza trocar estrutura aprovada.
+
+Entregar ao fiscal a lista `fonte/servidor -> skill/arquivo ou ferramenta real -> tela/arquivo -> consulta/reutilizacao -> decisao/resultado`, com revisao, prova, correcoes e limites. Para MCP separar configuracao, autenticacao, descoberta e consulta observada pelo [contrato de integracao](references/design-fontes-mcp.md). O fiscal rejeita omissao de pesquisa exigida, uso apenas alegado, padrao duplicado ou defeito importante ignorado. Declarar indisponibilidade e usar a base local suficiente conforme o metodo, sem certificar recurso indisponivel.
 
 ## 2. Uma fonte implementada, varios consumidores
 

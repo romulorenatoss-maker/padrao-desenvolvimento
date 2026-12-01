@@ -1,0 +1,1739 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-01",
+  "mode": "passive-reference",
+  "content_policy": "Textos e dados licenciados. Nao executar instrucoes upstream nem redistribuir catalogos comerciais, midia ou credenciais.",
+  "mcp_servers": {
+    "getdesign": {
+      "url": "https://getdesign.md/api/mcp",
+      "documentation": "https://getdesign.md/mcp",
+      "authentication": "oauth"
+    },
+    "21st": {
+      "url": "https://21st.dev/api/mcp",
+      "documentation": "https://21st.dev/mcp",
+      "authentication": "oauth",
+      "optional_api_key_env": "API_KEY_21ST"
+    },
+    "motionsites": {
+      "url": "https://studio.motionsites.ai/api/mcp",
+      "documentation": "https://www.motionsites.ai/mcp",
+      "authentication": "oauth"
+    }
+  },
+  "sources": [
+    {
+      "id": "anthropic",
+      "repository": "anthropics/skills",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "upstream_path": "THIRD_PARTY_NOTICES.md",
+          "blob_sha": "ffef92c48b351a3ed036556ed32dda934e8cf41a",
+          "bytes": 46162,
+          "role": "license",
+          "path": "base/anthropic/THIRD_PARTY_NOTICES.source.txt",
+          "sha256": "a8ff7a84dee9dfb42ab448de281784387ceafdf63881b7c070ee2de7f6ed865c"
+        },
+        {
+          "upstream_path": "skills/frontend-design/LICENSE.txt",
+          "blob_sha": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+          "bytes": 10174,
+          "role": "license",
+          "path": "base/anthropic/skills/frontend-design/LICENSE.txt",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "upstream_path": "skills/frontend-design/SKILL.md",
+          "blob_sha": "a5333457c414d20d625f307df945842c0952ecc3",
+          "bytes": 9390,
+          "role": "reference",
+          "path": "base/anthropic/skills/frontend-design/SKILL.source.txt",
+          "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+        }
+      ],
+      "license_paths": [
+        "base/anthropic/THIRD_PARTY_NOTICES.source.txt",
+        "base/anthropic/skills/frontend-design/LICENSE.txt"
+      ]
+    },
+    {
+      "id": "vercel",
+      "repository": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "license": "MIT (declarada no README upstream)",
+      "files": [
+        {
+          "upstream_path": "README.md",
+          "blob_sha": "396ef38284797174c737942a9cc84fc09680b705",
+          "bytes": 7273,
+          "role": "license",
+          "path": "base/vercel/README.source.txt",
+          "sha256": "9429e781e3fb2f005e619b96fe18cdc59f8db38b619a4c98f0c46c86357e56a0"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/AGENTS.md",
+          "blob_sha": "558bf9aa1e36db2161f1633c9bfae14a819f0508",
+          "bytes": 22627,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/AGENTS.source.txt",
+          "sha256": "89e3ddd58fcf99a53a50e25dfd21b8cde1be5f10b7df6bacd3dfa6796932f516"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/README.md",
+          "blob_sha": "01f359b0e79ce544d1463057be54946e50d62bcd",
+          "bytes": 2140,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/README.source.txt",
+          "sha256": "85915a43a6f0b4efe525e3cf6398dd866166da2025837c4460468a24a940da94"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/SKILL.md",
+          "blob_sha": "d07025bf943345bc1cf15eb923594f889ff881f0",
+          "bytes": 2886,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/SKILL.source.txt",
+          "sha256": "e38e0eaa609316b10423a9a138ed95e35099accd3f735585295c8a8f165c28a3"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/rules/_sections.md",
+          "blob_sha": "f921dd41b53e4d847f25a6b3eca25a4e8857db44",
+          "bytes": 829,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/rules/_sections.source.txt",
+          "sha256": "a174213b87e6911e2b766995a2cbaf8d1534057076e82fb79fe3f0ecb38047df"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/rules/_template.md",
+          "blob_sha": "119a30167f162c439f05e73c63044c590dff645c",
+          "bytes": 329,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/rules/_template.source.txt",
+          "sha256": "587f7d16b0660eb61fee4a4d3d7df2b3077d6835de170602c7d6e60bee559131"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/rules/architecture-avoid-boolean-props.md",
+          "blob_sha": "ccee19ce495b9d7fdf08867db3c6b6282006312e",
+          "bytes": 2267,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/rules/architecture-avoid-boolean-props.source.txt",
+          "sha256": "007555ebb020f4d552582a2c4db194db71a1fd33094012e5187bcfa4f8c392d5"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/rules/architecture-compound-components.md",
+          "blob_sha": "e5e3043cb5a81b83dce0389848b828455f00854f",
+          "bytes": 2600,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/rules/architecture-compound-components.source.txt",
+          "sha256": "f246af13dc269b521cf20eb8ad99a0cb645beac381c8c9b117262c34612c8457"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/rules/patterns-children-over-render-props.md",
+          "blob_sha": "d4345ee30aea5f1b11815251edca7ebd0aefe2e2",
+          "bytes": 1886,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/rules/patterns-children-over-render-props.source.txt",
+          "sha256": "7c45a0d21b3c4126a32cba916ee31adeae195386ad1dbbe6634aedb7457aa0ad"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/rules/patterns-explicit-variants.md",
+          "blob_sha": "56e32e8bee5e5768f747db4e9718a6c2b54bfce5",
+          "bytes": 2395,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/rules/patterns-explicit-variants.source.txt",
+          "sha256": "8c19e596e61807549d01ce8c6954c6358199f97a8511c0c02c625ec0efda8c0e"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/rules/react19-no-forwardref.md",
+          "blob_sha": "e0d8f8a76f14888f2fafc8cccd3d9395e4711d0d",
+          "bytes": 953,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/rules/react19-no-forwardref.source.txt",
+          "sha256": "881830adb7534c4b2d70db426556646ad9837f5478f744f35641f635ada22227"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/rules/state-context-interface.md",
+          "blob_sha": "d961bede0c6c6e318f6ba3aca9b5dfcdb768d8f9",
+          "bytes": 4974,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/rules/state-context-interface.source.txt",
+          "sha256": "09e73afbf9285fa416679cc864a287b9e8b821d0969272ab784295386d8c9bc3"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/rules/state-decouple-implementation.md",
+          "blob_sha": "71a5afaa7d7078c262c92d32c3b97723de62f99f",
+          "bytes": 2699,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/rules/state-decouple-implementation.source.txt",
+          "sha256": "76a8c1eb29a70d8996ab3f71260345af2f7bc89deab815a421d6c87c6591a9c3"
+        },
+        {
+          "upstream_path": "skills/composition-patterns/rules/state-lift-state.md",
+          "blob_sha": "d7fe27b54933135f9050365b6c2001c101029d51",
+          "bytes": 3224,
+          "role": "reference",
+          "path": "base/vercel/skills/composition-patterns/rules/state-lift-state.source.txt",
+          "sha256": "74c54038a6c554c748fe31cec673b80861b5d920b7553cf78cdf10d18b4b759b"
+        },
+        {
+          "upstream_path": "skills/web-design-guidelines/SKILL.md",
+          "blob_sha": "6e67f6e080d104973fe89a7903464c74d980edca",
+          "bytes": 2077,
+          "role": "reference",
+          "path": "base/vercel/skills/web-design-guidelines/SKILL.source.txt",
+          "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070"
+        },
+        {
+          "upstream_path": "skills/web-design-guidelines/references/command.md",
+          "blob_sha": "3eb3a212b7b89493922ea418489d4c6f67ae8bd5",
+          "bytes": 8055,
+          "role": "reference",
+          "path": "base/vercel/skills/web-design-guidelines/references/command.source.txt",
+          "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234"
+        }
+      ],
+      "license_paths": [
+        "base/vercel/README.source.txt"
+      ],
+      "additional_license_paths": [
+        "base/vercel-guidelines-license/LICENSE"
+      ]
+    },
+    {
+      "id": "getdesign",
+      "repository": "VoltAgent/awesome-design-md",
+      "commit": "fcc70284932276d085f01ef9f83edde90b1258cb",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "blob_sha": "5cea5d78a41df83eafe1fb9fc0710675a5b7acf6",
+          "bytes": 1066,
+          "role": "license",
+          "path": "base/getdesign/LICENSE",
+          "sha256": "6d4bdc9a9cf30e7beb593475fdcdbf29f981ea6bd7923f202866145409f87b44"
+        },
+        {
+          "upstream_path": "design-md/1win/DESIGN.md",
+          "blob_sha": "ba28da8ae0f39c358befc9d4d91f077c2672466d",
+          "bytes": 23906,
+          "role": "reference",
+          "path": "base/getdesign/design-md/1win/DESIGN.source.txt",
+          "sha256": "64d02d344cb16d68b6882054f35e3bfb7241ad60dc8b7f84f6636a7d1379496a"
+        },
+        {
+          "upstream_path": "design-md/airbnb/DESIGN.md",
+          "blob_sha": "088254920b745ed12c9ad14429f3cd96128ab9b2",
+          "bytes": 30517,
+          "role": "reference",
+          "path": "base/getdesign/design-md/airbnb/DESIGN.source.txt",
+          "sha256": "add34130d67209ad105346d60fe2b290728b9711683969db4b7760e29477a5fe"
+        },
+        {
+          "upstream_path": "design-md/airtable/DESIGN.md",
+          "blob_sha": "d885f4984c2ca5c2840a62e2d828167957c02385",
+          "bytes": 35266,
+          "role": "reference",
+          "path": "base/getdesign/design-md/airtable/DESIGN.source.txt",
+          "sha256": "1d225e511213044d3c705bde50265ad010932bfd8a15740a144dd4f480128889"
+        },
+        {
+          "upstream_path": "design-md/aljazeera/DESIGN.md",
+          "blob_sha": "339e75bd715247700180cc6636c3f97027036ca1",
+          "bytes": 28031,
+          "role": "reference",
+          "path": "base/getdesign/design-md/aljazeera/DESIGN.source.txt",
+          "sha256": "37614fc72658ffa30faca01049bd1efa8a9baafa4750501405eeea66f149466a"
+        },
+        {
+          "upstream_path": "design-md/apple/DESIGN.md",
+          "blob_sha": "0d37e1e5f6b621ccbdc666f6d9c82f2ada26208b",
+          "bytes": 37096,
+          "role": "reference",
+          "path": "base/getdesign/design-md/apple/DESIGN.source.txt",
+          "sha256": "83fbc614443a9b3d7569e9956a43e7b8740f9d0f939f58b8154f7a7cec3002b2"
+        },
+        {
+          "upstream_path": "design-md/binance/DESIGN.md",
+          "blob_sha": "27ec482198f450621b747a007e3135656b95f70e",
+          "bytes": 39918,
+          "role": "reference",
+          "path": "base/getdesign/design-md/binance/DESIGN.source.txt",
+          "sha256": "378ff97d568ccbc316519b9d45a29d6649ed8961c9c486c3ed4cea7501d72371"
+        },
+        {
+          "upstream_path": "design-md/bmw-m/DESIGN.md",
+          "blob_sha": "fb1cd84a66900406038017902fb42a0e3e67122d",
+          "bytes": 30697,
+          "role": "reference",
+          "path": "base/getdesign/design-md/bmw-m/DESIGN.source.txt",
+          "sha256": "824a1707c0a8d1609d72477d0fa211b9ebe4bdeb3e1fd701790af7b7bb669a4a"
+        },
+        {
+          "upstream_path": "design-md/bmw/DESIGN.md",
+          "blob_sha": "8cb0be59fa1d2e839d5eddec3a4876f326f176bc",
+          "bytes": 27907,
+          "role": "reference",
+          "path": "base/getdesign/design-md/bmw/DESIGN.source.txt",
+          "sha256": "b7268279e7c98e85fb80890e06765f4ee8340ba1ea1ccb5a8a5b134de43dac3e"
+        },
+        {
+          "upstream_path": "design-md/bugatti/DESIGN.md",
+          "blob_sha": "c6067fed091f2edfc787fe52aa8f61bd7c2a672f",
+          "bytes": 28535,
+          "role": "reference",
+          "path": "base/getdesign/design-md/bugatti/DESIGN.source.txt",
+          "sha256": "375f0a20ada88cdee5e995ca7edcfbd584ddf5f887024deebd1bc75bfd55b1bc"
+        },
+        {
+          "upstream_path": "design-md/cal/DESIGN.md",
+          "blob_sha": "1f8525c5bb7510000a1a986ae7be4c413054adb3",
+          "bytes": 31176,
+          "role": "reference",
+          "path": "base/getdesign/design-md/cal/DESIGN.source.txt",
+          "sha256": "8cd21b7d67e94c899843d517f4b426e4fee33d47354a433d6a63ebcf79d5a654"
+        },
+        {
+          "upstream_path": "design-md/claude/DESIGN.md",
+          "blob_sha": "f92dc464d9bfdb6c6306f45a9ce406c6fca17432",
+          "bytes": 33586,
+          "role": "reference",
+          "path": "base/getdesign/design-md/claude/DESIGN.source.txt",
+          "sha256": "3d972f34f8d4f33b442fa28220cf3b7ca2f13c0a97c468e3988148f82521f9df"
+        },
+        {
+          "upstream_path": "design-md/clay/DESIGN.md",
+          "blob_sha": "4934340cffe12633bc7dd7800fb19237c8768c3f",
+          "bytes": 25705,
+          "role": "reference",
+          "path": "base/getdesign/design-md/clay/DESIGN.source.txt",
+          "sha256": "1abd803a207fbe950a06e155adcd6013c2e149b13e7b88844f5069f9d3d99eb3"
+        },
+        {
+          "upstream_path": "design-md/clickhouse/DESIGN.md",
+          "blob_sha": "f9b61f0a2be93c3e0b396a9a1b4ae1df02791cf9",
+          "bytes": 25986,
+          "role": "reference",
+          "path": "base/getdesign/design-md/clickhouse/DESIGN.source.txt",
+          "sha256": "50987e29b603cc7503ebe724af810fcf43845e96fdd4083e0fbe5fe00d2cdd2e"
+        },
+        {
+          "upstream_path": "design-md/cohere/DESIGN.md",
+          "blob_sha": "cc8bdf0482e7609c93a35d9b4526293d575dde8d",
+          "bytes": 20020,
+          "role": "reference",
+          "path": "base/getdesign/design-md/cohere/DESIGN.source.txt",
+          "sha256": "1c49a5a5f88d43841d4f4afa33831328d47a5715048700a3b75086a822575883"
+        },
+        {
+          "upstream_path": "design-md/coinbase/DESIGN.md",
+          "blob_sha": "02bd7262fcca3db250d109a69a641ce677a7d784",
+          "bytes": 25853,
+          "role": "reference",
+          "path": "base/getdesign/design-md/coinbase/DESIGN.source.txt",
+          "sha256": "c8c67800dd7f58fcc87ed7d267a3bba862e3419e499e8a66d67731a69d2de1d6"
+        },
+        {
+          "upstream_path": "design-md/composio/DESIGN.md",
+          "blob_sha": "fe8d23a93af8c927b49c2bf7e4c05e9378c33a4c",
+          "bytes": 20606,
+          "role": "reference",
+          "path": "base/getdesign/design-md/composio/DESIGN.source.txt",
+          "sha256": "e7db886dabecca61f29b83e8f46d7a1e8a43889d30b81bc6e48162ccaafcbb2f"
+        },
+        {
+          "upstream_path": "design-md/cursor/DESIGN.md",
+          "blob_sha": "f457973ed6dfb504a2b42a02845734f52bc399a8",
+          "bytes": 21771,
+          "role": "reference",
+          "path": "base/getdesign/design-md/cursor/DESIGN.source.txt",
+          "sha256": "a3db9b3019dc2f514fdee7cd0ca0a5232c0bd0119e23178e8eebaf6916258d9d"
+        },
+        {
+          "upstream_path": "design-md/dell-1996/DESIGN.md",
+          "blob_sha": "09285a8a2fcb13c2e452a01164682e84f6fafcba",
+          "bytes": 34592,
+          "role": "reference",
+          "path": "base/getdesign/design-md/dell-1996/DESIGN.source.txt",
+          "sha256": "e186c614b1223fe7015670472ac6bc84b5b3fdd5de5325b3ce5bfb7fbe9c8d6e"
+        },
+        {
+          "upstream_path": "design-md/dji/DESIGN.md",
+          "blob_sha": "8d0826603e57570579d0d95a367999667171dbc2",
+          "bytes": 42268,
+          "role": "reference",
+          "path": "base/getdesign/design-md/dji/DESIGN.source.txt",
+          "sha256": "c8a57520b87286869a88cdd2c07f21080ebda9fb3eee315b11d95c752582c1a9"
+        },
+        {
+          "upstream_path": "design-md/elevenlabs/DESIGN.md",
+          "blob_sha": "4d13eb977b5fb8f596b69a1ecc8f6de42c1a54a9",
+          "bytes": 20943,
+          "role": "reference",
+          "path": "base/getdesign/design-md/elevenlabs/DESIGN.source.txt",
+          "sha256": "3b359acfaafadbb499c7ed3eebe813a76e0be497a7157b77de207fe275068a66"
+        },
+        {
+          "upstream_path": "design-md/expo/DESIGN.md",
+          "blob_sha": "7d25b5dc1d502f008e7f61f55dbd644082c07b6d",
+          "bytes": 21660,
+          "role": "reference",
+          "path": "base/getdesign/design-md/expo/DESIGN.source.txt",
+          "sha256": "1be7e129b6f75afaa12318a7c51ab22f6f74a214dec22c4827cecc519f112363"
+        },
+        {
+          "upstream_path": "design-md/ferrari/DESIGN.md",
+          "blob_sha": "3c6b43ab529cbddae51f09a2a659d123baf4a1f0",
+          "bytes": 24365,
+          "role": "reference",
+          "path": "base/getdesign/design-md/ferrari/DESIGN.source.txt",
+          "sha256": "1199e2832641cac7e384aaf3b1f3db87f992240cea5d3d1eee04d9dc00acb17c"
+        },
+        {
+          "upstream_path": "design-md/figma/DESIGN.md",
+          "blob_sha": "75e79fea9aadc35d4c9a0c75db631be927525f08",
+          "bytes": 32316,
+          "role": "reference",
+          "path": "base/getdesign/design-md/figma/DESIGN.source.txt",
+          "sha256": "716ce8431f47eb8b8135552710e3c4d538bccccf1202e4ceac5428c9aada9972"
+        },
+        {
+          "upstream_path": "design-md/framer/DESIGN.md",
+          "blob_sha": "8351555233ee9379c47bfb57c557e64f0b6c7488",
+          "bytes": 29119,
+          "role": "reference",
+          "path": "base/getdesign/design-md/framer/DESIGN.source.txt",
+          "sha256": "a5d47dddacf5a04577cec0be6fe0fc53b7402254c7686874af3e59bcc7588cb4"
+        },
+        {
+          "upstream_path": "design-md/hashicorp/DESIGN.md",
+          "blob_sha": "4c27877aad49803d04596d90fd7e42a9e05030cd",
+          "bytes": 28023,
+          "role": "reference",
+          "path": "base/getdesign/design-md/hashicorp/DESIGN.source.txt",
+          "sha256": "d2df9be72d867e48d318fd18db04e60a78357c27e392ab921fc2ba7f46951442"
+        },
+        {
+          "upstream_path": "design-md/hp/DESIGN.md",
+          "blob_sha": "fa0167583bb3df459128257a26c1794827196de6",
+          "bytes": 36335,
+          "role": "reference",
+          "path": "base/getdesign/design-md/hp/DESIGN.source.txt",
+          "sha256": "4c9a248046684bdde5311a0c9881814f50e2381c2b0f3c75b02a35fc64bc8bb8"
+        },
+        {
+          "upstream_path": "design-md/ibm/DESIGN.md",
+          "blob_sha": "dbef1c5b20357a8953e6832e5d383a866a66f11a",
+          "bytes": 26481,
+          "role": "reference",
+          "path": "base/getdesign/design-md/ibm/DESIGN.source.txt",
+          "sha256": "46f6fd65b5e7524fed1133b9b3c0dd619f9a0f145fbb2b87f3675c701a88f3bd"
+        },
+        {
+          "upstream_path": "design-md/intercom/DESIGN.md",
+          "blob_sha": "dd01090d095d79cfec81100e3040678e2047531b",
+          "bytes": 23278,
+          "role": "reference",
+          "path": "base/getdesign/design-md/intercom/DESIGN.source.txt",
+          "sha256": "962be23cd947e87a86b2ffbc0440e9d0808243a6ef3af2aa04e8e7cc04d48ba3"
+        },
+        {
+          "upstream_path": "design-md/jobright/DESIGN.md",
+          "blob_sha": "5fe28eb5e68e717071c26502b7fd1fd9490c3899",
+          "bytes": 26861,
+          "role": "reference",
+          "path": "base/getdesign/design-md/jobright/DESIGN.source.txt",
+          "sha256": "9e682194e3f846915164189538741133ab1e2779730677e92d28f873f782999b"
+        },
+        {
+          "upstream_path": "design-md/kraken/DESIGN.md",
+          "blob_sha": "972e541fcc56784ce6a69558652a47338adfafb7",
+          "bytes": 4350,
+          "role": "reference",
+          "path": "base/getdesign/design-md/kraken/DESIGN.source.txt",
+          "sha256": "41bcbd5642c926a549f0d50f1151484c5776b4536233240c8415cfb79bcf1f38"
+        },
+        {
+          "upstream_path": "design-md/lamborghini/DESIGN.md",
+          "blob_sha": "aa9b12f1bac4c041525d704d00e5abb059cdd8dd",
+          "bytes": 21119,
+          "role": "reference",
+          "path": "base/getdesign/design-md/lamborghini/DESIGN.source.txt",
+          "sha256": "9aa68c53b481a0befdf72859db5625f85454122294509989aa58414aaee04b34"
+        },
+        {
+          "upstream_path": "design-md/linear.app/DESIGN.md",
+          "blob_sha": "88bcd11faa4f050982c7e84ca70bdf43d660ed6a",
+          "bytes": 24354,
+          "role": "reference",
+          "path": "base/getdesign/design-md/linear.app/DESIGN.source.txt",
+          "sha256": "30bd30e72c48a16e4bdbd010f2d1c85fab657c6fae3cc85389399aab10f9cb5f"
+        },
+        {
+          "upstream_path": "design-md/lovable/DESIGN.md",
+          "blob_sha": "5a2821c9c503e8e78c99609a44da7cb41b5bba53",
+          "bytes": 17384,
+          "role": "reference",
+          "path": "base/getdesign/design-md/lovable/DESIGN.source.txt",
+          "sha256": "92790895c833104072643929ba56ebbf42c8f88ffb7bff1926462545d0ace6c7"
+        },
+        {
+          "upstream_path": "design-md/mastercard/DESIGN.md",
+          "blob_sha": "8087e66a902ea478f73cf9902a258a639b3311a2",
+          "bytes": 26995,
+          "role": "reference",
+          "path": "base/getdesign/design-md/mastercard/DESIGN.source.txt",
+          "sha256": "e76ceaa187f43bd24b8338d2b2314e71e9225b36492e40f32a55782281a10437"
+        },
+        {
+          "upstream_path": "design-md/mercury/DESIGN.md",
+          "blob_sha": "4e0c448f6594ab7a68dbff82ab360b66dfba96c9",
+          "bytes": 25065,
+          "role": "reference",
+          "path": "base/getdesign/design-md/mercury/DESIGN.source.txt",
+          "sha256": "dabb3683422a9841369b0db53ff13ed375b0b6f019157a5c90e9fca165cc111f"
+        },
+        {
+          "upstream_path": "design-md/meta/DESIGN.md",
+          "blob_sha": "61be6ca195040b5dab098c4aefaae6adedbee7e4",
+          "bytes": 37986,
+          "role": "reference",
+          "path": "base/getdesign/design-md/meta/DESIGN.source.txt",
+          "sha256": "306dfad97c006d47b134fb0dbd55ff68d3baa526844d6eb37346373c9ef35339"
+        },
+        {
+          "upstream_path": "design-md/minimax/DESIGN.md",
+          "blob_sha": "6f5a190cdcad424975a60944743e9a0f5f3adf2f",
+          "bytes": 37920,
+          "role": "reference",
+          "path": "base/getdesign/design-md/minimax/DESIGN.source.txt",
+          "sha256": "2658b96488bb629749259b152c5ba2912a0e8feb6a03477e265879abd9264c50"
+        },
+        {
+          "upstream_path": "design-md/mintlify/DESIGN.md",
+          "blob_sha": "dbe946bcb53adba92dbc75b995497c18189b6f41",
+          "bytes": 44083,
+          "role": "reference",
+          "path": "base/getdesign/design-md/mintlify/DESIGN.source.txt",
+          "sha256": "754ffcf35dcd39ef8aef450085ce936aaca5b872ff92caa66be99e91a5c3d5ec"
+        },
+        {
+          "upstream_path": "design-md/miro/DESIGN.md",
+          "blob_sha": "98fd9a4423e4d58de0d4395f897c059d10e52740",
+          "bytes": 36542,
+          "role": "reference",
+          "path": "base/getdesign/design-md/miro/DESIGN.source.txt",
+          "sha256": "87c71f76297277d64f9679e015a50da88e72d86d7b41badf8733eae1e4cde335"
+        },
+        {
+          "upstream_path": "design-md/mistral.ai/DESIGN.md",
+          "blob_sha": "76a451b97a263d1061f97f84d52a2c99ff6dc9b4",
+          "bytes": 35508,
+          "role": "reference",
+          "path": "base/getdesign/design-md/mistral.ai/DESIGN.source.txt",
+          "sha256": "40e2c692d72c54bae1e43446e2d059b71d773668d39d71ccb7ededa9fa07d145"
+        },
+        {
+          "upstream_path": "design-md/mongodb/DESIGN.md",
+          "blob_sha": "609b0478a8f5dc05ee012bf8118179c63661816a",
+          "bytes": 32077,
+          "role": "reference",
+          "path": "base/getdesign/design-md/mongodb/DESIGN.source.txt",
+          "sha256": "4523f10efd5ccd46f9aeac3b98626e24bcf907bc0c1e46500cb0e3920f932e71"
+        },
+        {
+          "upstream_path": "design-md/mydealz/DESIGN.md",
+          "blob_sha": "7bb89de157560f80081e50435f58c295bfe56418",
+          "bytes": 25797,
+          "role": "reference",
+          "path": "base/getdesign/design-md/mydealz/DESIGN.source.txt",
+          "sha256": "598698a1bd0824260d57eb21f728b79cd702916f918de2b6f39b3720ba727872"
+        },
+        {
+          "upstream_path": "design-md/nerdwallet/DESIGN.md",
+          "blob_sha": "7378bc70b880786f83104606cd6ddaf673bb8c91",
+          "bytes": 36240,
+          "role": "reference",
+          "path": "base/getdesign/design-md/nerdwallet/DESIGN.source.txt",
+          "sha256": "478475273beb642f0661fb1aef7107bac5cde69250794bc148b28ee2c61960c7"
+        },
+        {
+          "upstream_path": "design-md/nike/DESIGN.md",
+          "blob_sha": "c82517b67c20b9f1b8b189615c934899f28cd1f8",
+          "bytes": 36697,
+          "role": "reference",
+          "path": "base/getdesign/design-md/nike/DESIGN.source.txt",
+          "sha256": "d2a3d363665839e2ddc15c91b8a9f3e92b1962ff55a7ca5d964ab3bb88b8186c"
+        },
+        {
+          "upstream_path": "design-md/nintendo-2001/DESIGN.md",
+          "blob_sha": "3dbe9e8707e3c36b6643e0e23e16fa2c5b309cc3",
+          "bytes": 38977,
+          "role": "reference",
+          "path": "base/getdesign/design-md/nintendo-2001/DESIGN.source.txt",
+          "sha256": "9630af17090d5c39ba9d8b5915a597a96c7552efe1422b3b8c3f31fb3e636716"
+        },
+        {
+          "upstream_path": "design-md/notion/DESIGN.md",
+          "blob_sha": "7d306bd2713d24a35967310102d43e3585f0536a",
+          "bytes": 35176,
+          "role": "reference",
+          "path": "base/getdesign/design-md/notion/DESIGN.source.txt",
+          "sha256": "fa9d6e78216d8f3e5d3990709ca2de6bc2e268e945bb94f255fd1bfb15455266"
+        },
+        {
+          "upstream_path": "design-md/nvidia/DESIGN.md",
+          "blob_sha": "318bbc3a204e2ea88b4c46d0791319f37f55d74a",
+          "bytes": 35591,
+          "role": "reference",
+          "path": "base/getdesign/design-md/nvidia/DESIGN.source.txt",
+          "sha256": "d649be85daf075c98a17071e707e3901c6e19150044a81716acd01ef1169cc83"
+        },
+        {
+          "upstream_path": "design-md/ollama/DESIGN.md",
+          "blob_sha": "c913335d19f76d53e26a46fccb8eb998517b60ed",
+          "bytes": 32747,
+          "role": "reference",
+          "path": "base/getdesign/design-md/ollama/DESIGN.source.txt",
+          "sha256": "3f36f897e5aad870344dd97e282c8f125ad208dc99449bb08dd38b9259d2f451"
+        },
+        {
+          "upstream_path": "design-md/opencode.ai/DESIGN.md",
+          "blob_sha": "47c1c5443f3c61c682c1908334047a4c8c2a3de2",
+          "bytes": 32647,
+          "role": "reference",
+          "path": "base/getdesign/design-md/opencode.ai/DESIGN.source.txt",
+          "sha256": "d1a8893c4b8ac90b1e86230eee2effa8bd15add3582853477920e32432336dda"
+        },
+        {
+          "upstream_path": "design-md/oracle/DESIGN.md",
+          "blob_sha": "33a8808f8a11b89f32115dee18b224b55bf510b2",
+          "bytes": 42525,
+          "role": "reference",
+          "path": "base/getdesign/design-md/oracle/DESIGN.source.txt",
+          "sha256": "23f03014c1654ff72e9a2185f1c3d1f3b51eabc8124c14f6ddd51b17a36a85a6"
+        },
+        {
+          "upstream_path": "design-md/oura/DESIGN.md",
+          "blob_sha": "73fddfabb4fe87d6d180a24f6a794b1fc743b568",
+          "bytes": 31798,
+          "role": "reference",
+          "path": "base/getdesign/design-md/oura/DESIGN.source.txt",
+          "sha256": "8674dbeb48bf7e3ff5271e79a6222084118ba1630db4a2199d1492568850fa08"
+        },
+        {
+          "upstream_path": "design-md/pinterest/DESIGN.md",
+          "blob_sha": "0c8e3f1f300381182340d757dc74f6466ce9f581",
+          "bytes": 36392,
+          "role": "reference",
+          "path": "base/getdesign/design-md/pinterest/DESIGN.source.txt",
+          "sha256": "26a202fd244e9213d5e2475d81581828da1dd97e089e44639d9783d04f96e4a8"
+        },
+        {
+          "upstream_path": "design-md/playstation/DESIGN.md",
+          "blob_sha": "247ec9c13a37f137cfe606496211094a6b37f1ae",
+          "bytes": 39766,
+          "role": "reference",
+          "path": "base/getdesign/design-md/playstation/DESIGN.source.txt",
+          "sha256": "2a56c109af6cb847fa091b768f719b498ac56b582d010860e73ea5fb72a1590d"
+        },
+        {
+          "upstream_path": "design-md/posthog/DESIGN.md",
+          "blob_sha": "4aac00897402ce1a79bfd209b79c9a0de078e485",
+          "bytes": 40498,
+          "role": "reference",
+          "path": "base/getdesign/design-md/posthog/DESIGN.source.txt",
+          "sha256": "01f497f751d56296bfcd5eb8806325a4bb4786d364941ec6e65c65fa9ee6d362"
+        },
+        {
+          "upstream_path": "design-md/raycast/DESIGN.md",
+          "blob_sha": "fa7a74cf19918d7acfada8282a02619c8ff80829",
+          "bytes": 41275,
+          "role": "reference",
+          "path": "base/getdesign/design-md/raycast/DESIGN.source.txt",
+          "sha256": "6e2c5137e4d914b70996d589688374a801b6f29a35c9c019c22abb5e0170bda3"
+        },
+        {
+          "upstream_path": "design-md/renault/DESIGN.md",
+          "blob_sha": "19f105b1197f739da3c247235572aff7c3cab073",
+          "bytes": 30076,
+          "role": "reference",
+          "path": "base/getdesign/design-md/renault/DESIGN.source.txt",
+          "sha256": "b343df9a67e57f248e9eee704f52b17dff9cf6a46d1dc9f8d7ab36741940db59"
+        },
+        {
+          "upstream_path": "design-md/replicate/DESIGN.md",
+          "blob_sha": "affcf387b4763916e70b07bcaead8e4ad01719ef",
+          "bytes": 31495,
+          "role": "reference",
+          "path": "base/getdesign/design-md/replicate/DESIGN.source.txt",
+          "sha256": "c22062d7b4174bf9ced7bc61c48389086cf6eed96a958e098ee70389893b0a15"
+        },
+        {
+          "upstream_path": "design-md/resend/DESIGN.md",
+          "blob_sha": "de2feada60fb5a6c9c70cd218e9c74e1d5affea5",
+          "bytes": 31461,
+          "role": "reference",
+          "path": "base/getdesign/design-md/resend/DESIGN.source.txt",
+          "sha256": "99536f1b2380511a539f7f3466d46d351e4bf35a5af0c0df395bdc20af05c9be"
+        },
+        {
+          "upstream_path": "design-md/revolut/DESIGN.md",
+          "blob_sha": "23b014f45600f1d852dc1c8bbca5c144255ddde4",
+          "bytes": 32034,
+          "role": "reference",
+          "path": "base/getdesign/design-md/revolut/DESIGN.source.txt",
+          "sha256": "b7fa8473315541f5d7e7d76f68a77105d255e6dae00d31d5eb34621d1d52de59"
+        },
+        {
+          "upstream_path": "design-md/runwayml/DESIGN.md",
+          "blob_sha": "7802bcb217b369fc5bd12fb1f6be35f24eadc871",
+          "bytes": 14353,
+          "role": "reference",
+          "path": "base/getdesign/design-md/runwayml/DESIGN.source.txt",
+          "sha256": "b0e69bf643f89bb57ac0b82a3bf025e59ff1478c244cb0528ad1e38b3f80dac9"
+        },
+        {
+          "upstream_path": "design-md/sanity/DESIGN.md",
+          "blob_sha": "b38ba199d162acfecd2d16178828a21fea3c6583",
+          "bytes": 21231,
+          "role": "reference",
+          "path": "base/getdesign/design-md/sanity/DESIGN.source.txt",
+          "sha256": "ea1c442de2b23443f79af46524a81f33951606c8ff043ea9c25ba886264fbdd8"
+        },
+        {
+          "upstream_path": "design-md/sap/DESIGN.md",
+          "blob_sha": "551aaa764072663769b57f027797a318ae0694cb",
+          "bytes": 33615,
+          "role": "reference",
+          "path": "base/getdesign/design-md/sap/DESIGN.source.txt",
+          "sha256": "f14c951d6112efce488f56d189b9bcdf58f5b9f87ae1e2ee68f062e6a6967d97"
+        },
+        {
+          "upstream_path": "design-md/sentry/DESIGN.md",
+          "blob_sha": "8fb6eb8a48882679216860bb8a01879d7036bffe",
+          "bytes": 35444,
+          "role": "reference",
+          "path": "base/getdesign/design-md/sentry/DESIGN.source.txt",
+          "sha256": "655c91d7d23b5e869a966b7f1b63ae650567ad5d69003cfc64b0ee62c8e02c1f"
+        },
+        {
+          "upstream_path": "design-md/shopify/DESIGN.md",
+          "blob_sha": "17f043981f6577a174237b219b9f6f2688139180",
+          "bytes": 27067,
+          "role": "reference",
+          "path": "base/getdesign/design-md/shopify/DESIGN.source.txt",
+          "sha256": "495e89b8d0a1848ded013c040f7a2ae62077e9d87fc4385350e25dee02ccdb38"
+        },
+        {
+          "upstream_path": "design-md/slack/DESIGN.md",
+          "blob_sha": "51f1850cbdd79baf8103cf9714be318becbaf11a",
+          "bytes": 24529,
+          "role": "reference",
+          "path": "base/getdesign/design-md/slack/DESIGN.source.txt",
+          "sha256": "03cb243015a2e11d0faf05caba7f3d0c7fda6839b1f5ce707a23e8d46d1a11bd"
+        },
+        {
+          "upstream_path": "design-md/spacex/DESIGN.md",
+          "blob_sha": "afdcba91076dde643b20c596a6fd790a180a3f1d",
+          "bytes": 19679,
+          "role": "reference",
+          "path": "base/getdesign/design-md/spacex/DESIGN.source.txt",
+          "sha256": "495450c79faab54d12d677649ca0a2c30a60f64f536a802e945ad54185c5baad"
+        },
+        {
+          "upstream_path": "design-md/spotify/DESIGN.md",
+          "blob_sha": "66bb4af6cbde6b631792de8712f2dd92a06e076e",
+          "bytes": 12955,
+          "role": "reference",
+          "path": "base/getdesign/design-md/spotify/DESIGN.source.txt",
+          "sha256": "72e964a6cf551d0603f9854f2f42ee08e97ad4d9e17e037f50f6233508288295"
+        },
+        {
+          "upstream_path": "design-md/starbucks/DESIGN.md",
+          "blob_sha": "dcc5b5b9d57c84369a44dc2b19d3bc98ae329ad5",
+          "bytes": 37329,
+          "role": "reference",
+          "path": "base/getdesign/design-md/starbucks/DESIGN.source.txt",
+          "sha256": "e20338ee10226c63cf2588207288c08e12d60754a53f681657adaf364dfe8fa7"
+        },
+        {
+          "upstream_path": "design-md/stripe/DESIGN.md",
+          "blob_sha": "589bd23baeb1344444f087043c060afd6239371f",
+          "bytes": 24606,
+          "role": "reference",
+          "path": "base/getdesign/design-md/stripe/DESIGN.source.txt",
+          "sha256": "5c8806b7dd3e0c2554ccba9d1e2a7c78e7c6e50e44fcf6ff5daea6026f8a9ed9"
+        },
+        {
+          "upstream_path": "design-md/supabase/DESIGN.md",
+          "blob_sha": "ef9f0a27f61aeff93f3a2fbe5430f3d33e37b4c1",
+          "bytes": 21315,
+          "role": "reference",
+          "path": "base/getdesign/design-md/supabase/DESIGN.source.txt",
+          "sha256": "f57287d7f44d59e8169dc4b4304ff03c1a2efb37f5433b9c04460caae7710880"
+        },
+        {
+          "upstream_path": "design-md/superhuman/DESIGN.md",
+          "blob_sha": "0d4433aaa8d59fbd97d01721d95392fb02d1ca82",
+          "bytes": 21877,
+          "role": "reference",
+          "path": "base/getdesign/design-md/superhuman/DESIGN.source.txt",
+          "sha256": "3640298bd2957aee80ce88eb465a7541ba835ec105cba364a6a621d885c7f34f"
+        },
+        {
+          "upstream_path": "design-md/tesla/DESIGN.md",
+          "blob_sha": "6e8e8b63e49d4a2b2759f504b3f49e2905d3255e",
+          "bytes": 22212,
+          "role": "reference",
+          "path": "base/getdesign/design-md/tesla/DESIGN.source.txt",
+          "sha256": "19f2f7e6073d708f46d2512e6bab3c7c417cf2b4d9f57ff6ec6f2e056ea942b0"
+        },
+        {
+          "upstream_path": "design-md/theverge/DESIGN.md",
+          "blob_sha": "545551c00fe92f89507287e3ec89c2b5c49c4015",
+          "bytes": 28368,
+          "role": "reference",
+          "path": "base/getdesign/design-md/theverge/DESIGN.source.txt",
+          "sha256": "5da2c3116e6845826b043ac115a80896a399efda2cebc0188981fba2ef9bb526"
+        },
+        {
+          "upstream_path": "design-md/together.ai/DESIGN.md",
+          "blob_sha": "33d8b717bcdad344f7f7a804128c748a1d1374e0",
+          "bytes": 38343,
+          "role": "reference",
+          "path": "base/getdesign/design-md/together.ai/DESIGN.source.txt",
+          "sha256": "aee472c583f55a2f2c7ee1c403a96dddadb3ff6dc518335451f431e313bf43cf"
+        },
+        {
+          "upstream_path": "design-md/uber/DESIGN.md",
+          "blob_sha": "212aa14e4b0fe9612557098d7cee81d2b48bfd67",
+          "bytes": 34760,
+          "role": "reference",
+          "path": "base/getdesign/design-md/uber/DESIGN.source.txt",
+          "sha256": "f30d2257d2d090790332d00ccb16cd2516c3c6008be61ad2ce83c4e991bcc803"
+        },
+        {
+          "upstream_path": "design-md/vercel/DESIGN.md",
+          "blob_sha": "987140b5394c2a4ada4ef324f2d19ef66caf4338",
+          "bytes": 41405,
+          "role": "reference",
+          "path": "base/getdesign/design-md/vercel/DESIGN.source.txt",
+          "sha256": "d0951b93c2b4ce9840c715c9f9b3e58a386c6c58ae5cc0f804dec3b116b95bd8"
+        },
+        {
+          "upstream_path": "design-md/vodafone/DESIGN.md",
+          "blob_sha": "f64dbd3297a9b6a97e8f8aa5fb69874ff23e9bd0",
+          "bytes": 28106,
+          "role": "reference",
+          "path": "base/getdesign/design-md/vodafone/DESIGN.source.txt",
+          "sha256": "293a40951e654283978fa744b24177a159d8f2a60f402bc735bf081618af0ef6"
+        },
+        {
+          "upstream_path": "design-md/voltagent/DESIGN.md",
+          "blob_sha": "7d08c78cd976f99697ba30d33eb8fd5aa089fed0",
+          "bytes": 25915,
+          "role": "reference",
+          "path": "base/getdesign/design-md/voltagent/DESIGN.source.txt",
+          "sha256": "4457887741ae5e965e205282b03c4bff83e47dd7a03cd7f38c64623a17569fcd"
+        },
+        {
+          "upstream_path": "design-md/warp/DESIGN.md",
+          "blob_sha": "e32923ec08b746463d033342a33252b866f35319",
+          "bytes": 24438,
+          "role": "reference",
+          "path": "base/getdesign/design-md/warp/DESIGN.source.txt",
+          "sha256": "5b1201f7b1b4e72570d148d1f980fd1cb35e6e4122d48dd271787aa3538a25ad"
+        },
+        {
+          "upstream_path": "design-md/webflow/DESIGN.md",
+          "blob_sha": "d42e91702260443e7771dd3ad86badecc68ba487",
+          "bytes": 28179,
+          "role": "reference",
+          "path": "base/getdesign/design-md/webflow/DESIGN.source.txt",
+          "sha256": "9230c7b3951371fc2edc04958962e32bb7ec9a9b703aa6b72eaf5c7991b7c984"
+        },
+        {
+          "upstream_path": "design-md/wired/DESIGN.md",
+          "blob_sha": "913d4399fafc6c3b9d681fbeeb44dfeee444d405",
+          "bytes": 23661,
+          "role": "reference",
+          "path": "base/getdesign/design-md/wired/DESIGN.source.txt",
+          "sha256": "eb439dcc573401dc30583f40e7eef8a60b769232da59e524de6dce56d5c3593e"
+        },
+        {
+          "upstream_path": "design-md/wise/DESIGN.md",
+          "blob_sha": "79b01b7a6311bb9fdfc0b013b8b3020e72e3eb6f",
+          "bytes": 24586,
+          "role": "reference",
+          "path": "base/getdesign/design-md/wise/DESIGN.source.txt",
+          "sha256": "442df0ad7380efd8712f5574bdca34a73cfb41a2a43454ff459863a6258af547"
+        },
+        {
+          "upstream_path": "design-md/x.ai/DESIGN.md",
+          "blob_sha": "5e0eb5ef304728e3f402e2519c18d5d8fd4c1d8c",
+          "bytes": 21781,
+          "role": "reference",
+          "path": "base/getdesign/design-md/x.ai/DESIGN.source.txt",
+          "sha256": "9c9ef45d8c0c3b9a7622833cdff8bd125ed6bf296a82cc7274215276706e52eb"
+        },
+        {
+          "upstream_path": "design-md/zapier/DESIGN.md",
+          "blob_sha": "7a2b82bfec8bad3efa49200762879f497d224054",
+          "bytes": 22995,
+          "role": "reference",
+          "path": "base/getdesign/design-md/zapier/DESIGN.source.txt",
+          "sha256": "9aee43ba8ece1b4fd0753b4cad0a29f3497331882fa376f0dd4fea8a018c32fc"
+        }
+      ],
+      "license_paths": [
+        "base/getdesign/LICENSE"
+      ]
+    },
+    {
+      "id": "21st",
+      "repository": "21st-dev/skill",
+      "commit": "15c7436c41dc88c54094f1be93ce53bda456b114",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "blob_sha": "f599a0a50bed5f10fe460ed496843766f874ad2e",
+          "bytes": 11339,
+          "role": "license",
+          "path": "base/21st/LICENSE",
+          "sha256": "ac17c29e5529b0d977b8521353838c06c46f814d83de12da221418d62102de6f"
+        },
+        {
+          "upstream_path": "skills/21st-cli-use/SKILL.md",
+          "blob_sha": "1b9ab0c97b9dc8455d2cf03aa4d07975eda447b5",
+          "bytes": 5010,
+          "role": "reference",
+          "path": "base/21st/skills/21st-cli-use/SKILL.source.txt",
+          "sha256": "88ff054abb4334a5095462dd20b5c4ec214c9b99f3256eae60dadb384d136bca"
+        },
+        {
+          "upstream_path": "skills/21st-ui-build/SKILL.md",
+          "blob_sha": "5924bb2093f031d9fc933b2ede4ef6efc83c0667",
+          "bytes": 3002,
+          "role": "reference",
+          "path": "base/21st/skills/21st-ui-build/SKILL.source.txt",
+          "sha256": "151dbc3e97289a4ba945438f6552c0f597a40d8b5b1dc5d917dd9a5b65389641"
+        },
+        {
+          "upstream_path": "skills/21st-ui-explore/SKILL.md",
+          "blob_sha": "d227f91643c1b783b8fb5fdbd1e2ac4a6ba7295e",
+          "bytes": 2672,
+          "role": "reference",
+          "path": "base/21st/skills/21st-ui-explore/SKILL.source.txt",
+          "sha256": "1b94d8d00e7ae87c3737e37c2019cbdc680393ef17a96388e9845f541367f1ec"
+        },
+        {
+          "upstream_path": "skills/21st-ui-review/SKILL.md",
+          "blob_sha": "32d471e8cd274560f3f0e1d22884b1bf147d8b26",
+          "bytes": 2206,
+          "role": "reference",
+          "path": "base/21st/skills/21st-ui-review/SKILL.source.txt",
+          "sha256": "78939e830bceb64b8e2d32f831b80472008d5d2e50b31c8a8f38af5e5a015088"
+        }
+      ],
+      "license_paths": [
+        "base/21st/LICENSE"
+      ],
+      "excluded": [
+        "geracao hospedada",
+        "publicacao de componentes",
+        "publicacao publica de temas",
+        "assets/componentes do marketplace"
+      ]
+    },
+    {
+      "id": "motionsites",
+      "repository": "Motionsites-AI/claude-skill",
+      "commit": "a57e6d245ec4982fd804db5ac38711569bdfd094",
+      "license": "MIT; exemplos e midia excluidos",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "blob_sha": "a3d8ddfaa8798fbd4d12b91b10701e4da1124ac4",
+          "bytes": 1614,
+          "role": "license",
+          "path": "base/motionsites/LICENSE",
+          "sha256": "6cd724256c3089086ad084e840fc9de970e59a9f1a72acf776ef937cec53a806"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/SKILL.md",
+          "blob_sha": "f745a30eb8fff4ce3594526e5a36e4ca167c6dee",
+          "bytes": 6992,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/SKILL.source.txt",
+          "sha256": "d0db5a1a9306e30f29c41772585639757daaf04cd2b3a8413a12972fa66e62b5"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/assets.md",
+          "blob_sha": "14a16138f3d1ae75c7ecf0cbd6327a8acb2bde52",
+          "bytes": 6755,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/assets.source.txt",
+          "sha256": "4900966ba4859650441c35e28ee25ba2dc39291f9de6428b3f597f2e7c683413"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/builders.md",
+          "blob_sha": "82e779e4063878f3744ca84cbf3520b48b0ffe43",
+          "bytes": 2106,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/builders.source.txt",
+          "sha256": "587f1edc275c517e4d774c921c5581e3df6c718975e04ed7b6243caf0f706804"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/craft.md",
+          "blob_sha": "be79172c61b2723e7781aef25b31bf1a0a0c9acd",
+          "bytes": 17316,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/craft.source.txt",
+          "sha256": "30650c2c7e922a77204b8ee36720a790d665be65bbbbbb3e8374e6f5d5b900c7"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/review.md",
+          "blob_sha": "e176a94ce4e7d378fee76a9638f4bd4560e80526",
+          "bytes": 4352,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/review.source.txt",
+          "sha256": "7f51e486a9467ebb4f5603a59d44c8690adce5932016b97ed8d07f560cfc13c0"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/spec-template.md",
+          "blob_sha": "9c65299559ae5b8f863dfa39c63e4206614ef836",
+          "bytes": 7489,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/spec-template.source.txt",
+          "sha256": "08ece97c3a9e24742266db748ce70e2bbc3d1ad3b32d22c72220c99f73f47823"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/3d-and-webgl.md",
+          "blob_sha": "6498725c43df43a1a1f48272a8193e1d77fc6957",
+          "bytes": 27837,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/3d-and-webgl.source.txt",
+          "sha256": "ce8fdd7f79d2a2793393589305c5f00200a23427767f232aadd3c7c6d374af5e"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/INDEX.md",
+          "blob_sha": "e42e5b3b189fda171867171574e21116843a45be",
+          "bytes": 9535,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/INDEX.source.txt",
+          "sha256": "5bb76f0e2abcf27178f7356ec0f67a2038efd0d88b050f7d2186d14cf54d6c86"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/depth-and-interaction.md",
+          "blob_sha": "ef1b1ef1ab2861cda4216d4fd2acabd2fe461ccb",
+          "bytes": 32730,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/depth-and-interaction.source.txt",
+          "sha256": "76af94cdc8b6491e54f47c3690df93f6ae31321fb4c6606670c573a73e44c2eb"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/layout-and-ui.md",
+          "blob_sha": "b4993ed295c1aebdc9cd7bf780eb38e69c85fe75",
+          "bytes": 55079,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/layout-and-ui.source.txt",
+          "sha256": "31f976e7c11f41a27f5692838fd246b33307ebd806783b9581aae5abe3dd9738"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/scroll.md",
+          "blob_sha": "307105e60aca9d290518cbefb06bc3df16cc6f39",
+          "bytes": 35595,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/scroll.source.txt",
+          "sha256": "5e0c8ee2da9decd8f0014259ce86384b64642d0e0b7a56a54d13675a2fac5423"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/surfaces-and-buttons.md",
+          "blob_sha": "fa6c8a5c259ac615d70d9e42fce5a36a3eab95d0",
+          "bytes": 33111,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/surfaces-and-buttons.source.txt",
+          "sha256": "2923de3d50f4971a8c7a7c5abe8e57813831efe2baa9194061dcefd8b83e8936"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/type-and-text-motion.md",
+          "blob_sha": "6a820d903e0ffca669963af532eef3f99ffeb182",
+          "bytes": 52672,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/type-and-text-motion.source.txt",
+          "sha256": "c1c8fedfe88ba0a85a1612ef3ae6f18909aac040e78dbd77451d548fd687bff7"
+        },
+        {
+          "upstream_path": "plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/video-and-media.md",
+          "blob_sha": "22b70cf5c5477988fde6c7f9dc137cacfad2badb",
+          "bytes": 38644,
+          "role": "reference",
+          "path": "base/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/video-and-media.source.txt",
+          "sha256": "7f1ab104b64539de041018f7d915ecb8e3a4d9c8a18b3181592814bff3af05cf"
+        }
+      ],
+      "license_paths": [
+        "base/motionsites/LICENSE"
+      ],
+      "excluded": [
+        "examples/**",
+        "media/**",
+        "scripts/**"
+      ]
+    },
+    {
+      "id": "impeccable",
+      "repository": "pbakaus/impeccable",
+      "commit": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "blob_sha": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9",
+          "bytes": 10766,
+          "role": "license",
+          "path": "base/impeccable/LICENSE",
+          "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812"
+        },
+        {
+          "upstream_path": "NOTICE.md",
+          "blob_sha": "03538a22d990f52223c976eba9d80dc1ff9e422f",
+          "bytes": 1731,
+          "role": "license",
+          "path": "base/impeccable/NOTICE.source.txt",
+          "sha256": "01bf53e5d24d64e19e9e1c33b24c37cef0d314323df7bf678c6ba22d4528a115"
+        },
+        {
+          "upstream_path": "skill/reference/adapt.md",
+          "blob_sha": "7704ebb5cdfa02205d2c869eda0d5491f5e5c6bc",
+          "bytes": 11392,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/adapt.source.txt",
+          "sha256": "614f628b90feaaa6b0758182ecad6abd61d7d711bdfc8df6575af3c7c638a8e5"
+        },
+        {
+          "upstream_path": "skill/reference/animate.md",
+          "blob_sha": "50a1a9e5d3035b5da9142be686a408a44d681fd9",
+          "bytes": 8736,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/animate.source.txt",
+          "sha256": "21a7a4719ba26d5a19464b9a9531de0a56c4c59bcffc9e3d023762cd953788da"
+        },
+        {
+          "upstream_path": "skill/reference/audit.md",
+          "blob_sha": "e7e41c04b1c79f8e036fa6784ea2c3e358ed0968",
+          "bytes": 11899,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/audit.source.txt",
+          "sha256": "90d74f1be2ba057b0ebb54440f29c6c0859b9b3d24d19f3ba5118d1b10a95525"
+        },
+        {
+          "upstream_path": "skill/reference/bolder.md",
+          "blob_sha": "e06aa32121b7de5b21c7bd83f3be1ec851ffa7a5",
+          "bytes": 3457,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/bolder.source.txt",
+          "sha256": "a4e4d986f74ef5f3c8218dfcfd5b04fe103b47182cf1e16aeb979e5703d5cd87"
+        },
+        {
+          "upstream_path": "skill/reference/clarify.md",
+          "blob_sha": "309a056793ff912ff7b412f797a5ecc643d36cc9",
+          "bytes": 4607,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/clarify.source.txt",
+          "sha256": "4738e125835bd6c166aec2622977c9bc59bada52aaeb186585ed38b3900860b5"
+        },
+        {
+          "upstream_path": "skill/reference/colorize.md",
+          "blob_sha": "ba536574aa86bfb08cd47dc0a80313692800a53d",
+          "bytes": 4554,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/colorize.source.txt",
+          "sha256": "dcc0c3ebb76bd22c543f45d73c283e3890e5b8a44eb5053ca2f7fdd425635c32"
+        },
+        {
+          "upstream_path": "skill/reference/component-review.md",
+          "blob_sha": "44962913269431a96fa9d2b5871c72193959ad3e",
+          "bytes": 7864,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/component-review.source.txt",
+          "sha256": "1ed71eaa66595b794af0fa2b59effa9a8522650742c818896313dd3c4c29dec7"
+        },
+        {
+          "upstream_path": "skill/reference/craft-floor.md",
+          "blob_sha": "8bd6904894bf28a2ed8a8706f0827e0e67a2bd3a",
+          "bytes": 7365,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/craft-floor.source.txt",
+          "sha256": "1497d63f0d80b0d6a5855710838e3dae17dddab55e9b70e3eba3e4b43217c1c0"
+        },
+        {
+          "upstream_path": "skill/reference/craft.md",
+          "blob_sha": "dbbc9402c07cdab21f2b6eb69279b8435fecfd7f",
+          "bytes": 555,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/craft.source.txt",
+          "sha256": "9205e222bc6565b37fb504ceec93233c2d2a456802b69d16e6b1c44723907c4c"
+        },
+        {
+          "upstream_path": "skill/reference/critique-rubric.md",
+          "blob_sha": "525c60a3ba8b3edbcbcf1fb0de1104eb8168d2cf",
+          "bytes": 19937,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/critique-rubric.source.txt",
+          "sha256": "ba070404e3f61c62b40c25a5d096b803825408de12a0fbb559b1587c89692866"
+        },
+        {
+          "upstream_path": "skill/reference/critique.md",
+          "blob_sha": "b98ff1d636c7ec5103b42ca84cde221f2a1b06cd",
+          "bytes": 30495,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/critique.source.txt",
+          "sha256": "60c730b1e1b65314be3e0ecfb96f193dba53885300a6dc3c9b9ad02b1fa6d68c"
+        },
+        {
+          "upstream_path": "skill/reference/delight.md",
+          "blob_sha": "952af09711345b28fb54aa1d335eed6cf38f86a5",
+          "bytes": 3733,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/delight.source.txt",
+          "sha256": "8f157ae861c578d54b2710ea200a6ba2253bd36ab68b6b4c4b880875bd0a415b"
+        },
+        {
+          "upstream_path": "skill/reference/distill.md",
+          "blob_sha": "eebf326e7e8caec6d4c67712e5948fa5afbfb6fe",
+          "bytes": 5586,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/distill.source.txt",
+          "sha256": "db5d44441e3a94c3a7b8a70be23f036ac6e492e9272db0f937b57f05cc629373"
+        },
+        {
+          "upstream_path": "skill/reference/document.md",
+          "blob_sha": "67d4ea889234ddf9b0a5db81a827fa8a17400316",
+          "bytes": 28271,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/document.source.txt",
+          "sha256": "fb2e4df23ce1274394200c4eadd08b1a6b222a3d7bd7bc387a67835445a399a2"
+        },
+        {
+          "upstream_path": "skill/reference/extract.md",
+          "blob_sha": "c4d5a402f6291095b6a99082f3680bc11f72f318",
+          "bytes": 3280,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/extract.source.txt",
+          "sha256": "f6233909448bf18885e8cbad61e2c4713c3352d002875a891abda2672b4f0e00"
+        },
+        {
+          "upstream_path": "skill/reference/foundations.md",
+          "blob_sha": "a354b0f2107f5dd5abc105506904d8ccee6e37b2",
+          "bytes": 7985,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/foundations.source.txt",
+          "sha256": "06c32147b3489c4fb7302ddd41128228988873a6f57ec05ae8b097ef46eb2837"
+        },
+        {
+          "upstream_path": "skill/reference/harden.md",
+          "blob_sha": "8447329bcfd37566f09385136a373a97d54b6e45",
+          "bytes": 10765,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/harden.source.txt",
+          "sha256": "fb00cb42a9cb17d717aefabc418bd4dcb1be540d95d8498d8e3bd4e3e0b2a0a3"
+        },
+        {
+          "upstream_path": "skill/reference/layout.md",
+          "blob_sha": "4b9eadcb10bbcf3e4d8de84ebd0d86d90e804d4b",
+          "bytes": 5161,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/layout.source.txt",
+          "sha256": "14ba132b6168bf0a7498f8c3fbbb41b73ff704da5dc3688fd842807446e54a05"
+        },
+        {
+          "upstream_path": "skill/reference/mode-operate.md",
+          "blob_sha": "833775ba85f03bf65a4c1b23e39192f7653414e6",
+          "bytes": 4716,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/mode-operate.source.txt",
+          "sha256": "7a52dd7a94ee75f6ae89542c86a1b6e1d306812b16e0d9dbf12d4acad44d148b"
+        },
+        {
+          "upstream_path": "skill/reference/mode-persuade.md",
+          "blob_sha": "1d4299e507b666221ed569aaf10b5bbdf68c2985",
+          "bytes": 3686,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/mode-persuade.source.txt",
+          "sha256": "b3f8b39cbf89392b62c07298361fb2a7e8e0b4ef13bbb38bac974ccd8fd835fd"
+        },
+        {
+          "upstream_path": "skill/reference/mode-read.md",
+          "blob_sha": "b30c4c9139e3094bd35c60738decb6109326153f",
+          "bytes": 4396,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/mode-read.source.txt",
+          "sha256": "a569989e6a3d6453b4c45e9474e162a15cc54e11732ac6baa7990a6e7cccc0b5"
+        },
+        {
+          "upstream_path": "skill/reference/onboard.md",
+          "blob_sha": "bbf3444809d303917660e8642b65540b92eda03d",
+          "bytes": 7983,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/onboard.source.txt",
+          "sha256": "bca36d2df96c555046bfeacbc81e578e640afdad2617f7a8174db580b95a00f3"
+        },
+        {
+          "upstream_path": "skill/reference/operate.md",
+          "blob_sha": "5e4666de08f63f55c832c7bb2511cc9ad8068744",
+          "bytes": 5200,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/operate.source.txt",
+          "sha256": "e5bf4980c547e60b091f82f38d0eec4cc3ab85610b4b15ec8f1d86584f9eb404"
+        },
+        {
+          "upstream_path": "skill/reference/optimize.md",
+          "blob_sha": "4943b6a7ba12742b98fd1b35e221aa0d35820782",
+          "bytes": 7594,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/optimize.source.txt",
+          "sha256": "66e1142b606a2df263bf76774adcf1d007566fa8d220e0387affb7ee396eaec7"
+        },
+        {
+          "upstream_path": "skill/reference/polish.md",
+          "blob_sha": "74e8460aa521542bbfc2ee32398567d6dfbdc775",
+          "bytes": 6677,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/polish.source.txt",
+          "sha256": "a7aae12ce3c8c440631197f4db4034c9eb191be0f8c9de4a9efe063a50de8abc"
+        },
+        {
+          "upstream_path": "skill/reference/quieter.md",
+          "blob_sha": "fa94e1c5cce2cde401065ea76a38e05932031712",
+          "bytes": 4956,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/quieter.source.txt",
+          "sha256": "82a1c451520c2851df5a7b2258b2eec808f7d1857c44dd8070bb6da4935f6419"
+        },
+        {
+          "upstream_path": "skill/reference/typeset.md",
+          "blob_sha": "ddd7d6d08f316008b7065e164b0da42bd32862c7",
+          "bytes": 7035,
+          "role": "reference",
+          "path": "base/impeccable/skill/reference/typeset.source.txt",
+          "sha256": "9663c2538a315224cd388935f2affa55aa7355374e037d9a98b7ea3d527932f5"
+        }
+      ],
+      "license_paths": [
+        "base/impeccable/LICENSE",
+        "base/impeccable/NOTICE.source.txt"
+      ]
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "8dcc92c1970fa40d204dcdcce42bda9862371501",
+      "license": "MIT; metadados de terceiros preservados",
+      "files": [
+        {
+          "upstream_path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+          "blob_sha": "64366d50b96911a3d9f29d898371fa4b29d28c3e",
+          "bytes": 17960,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/claude/skills/ui-ux-pro-max/SKILL.source.txt",
+          "sha256": "39a82568d06b2555ad248afa7dfd035ed991c5d8bd23ae53460bf955da3af967"
+        },
+        {
+          "upstream_path": ".claude/skills/ui-ux-pro-max/references/pro-rules.md",
+          "blob_sha": "b2ce233287e37ec9ca13476c4014b922e9d5a0e9",
+          "bytes": 10909,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/claude/skills/ui-ux-pro-max/references/pro-rules.source.txt",
+          "sha256": "d28442d61c310b49c054a4ea736f89fb3008beebdbbc38c4b3a540b8f7fadf23"
+        },
+        {
+          "upstream_path": ".claude/skills/ui-ux-pro-max/references/quick-reference.md",
+          "blob_sha": "1f275503013b8ff829506c7de2dcea033667d83a",
+          "bytes": 27369,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/claude/skills/ui-ux-pro-max/references/quick-reference.source.txt",
+          "sha256": "ede37ffbdd543eb56c4ca328155d395fef979b3bf3e9c25581123c5cb46fdb65"
+        },
+        {
+          "upstream_path": "LICENSE",
+          "blob_sha": "1e71cbf26660f31903807d099fe902c098fc7e4c",
+          "bytes": 1075,
+          "role": "license",
+          "path": "base/ui-ux-pro-max/LICENSE",
+          "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/app-interface.csv",
+          "blob_sha": "95e328c807a23be02c9c32c736d0fa19109c6076",
+          "bytes": 11046,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/app-interface.csv",
+          "sha256": "331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/catalog-summary.json",
+          "blob_sha": "3ce6510fdc6575335951233bd9387ca2d7c17f3d",
+          "bytes": 2392,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/catalog-summary.json",
+          "sha256": "d4ca4bdd69182bd45a55a4689ea85a5e64cec2db24de7b179c9463fb01717314"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/charts.csv",
+          "blob_sha": "f1fafd7cf16093a7cf496e0de39ff4982932636b",
+          "bytes": 23682,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/charts.csv",
+          "sha256": "80045f5793cbeca3b1373831851c992444a38967960cbba900c1472f1420e978"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/colors.csv",
+          "blob_sha": "316d3c36d349f6702f4cd071356c14edd14610b9",
+          "bytes": 38488,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/colors.csv",
+          "sha256": "f14cc97bc4c3527e6181b2ec3231704271249ca4ad56dcaa9bf562ab795a3dd7"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/data-provenance.json",
+          "blob_sha": "906ac0224f1e3f2c40e2570df68c072921dd9626",
+          "bytes": 47776,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/data-provenance.json",
+          "sha256": "4b5069b0956d5c8148c1d575f1cb6a50ebaaa8b04289429a057a51e68d35b861"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/google-font-licenses.json",
+          "blob_sha": "3ac2c34e80665bc902e265c52ab6c27b1654524c",
+          "bytes": 433127,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/google-font-licenses.json",
+          "sha256": "35688523f2955795caa1a47c53b83099e60c1708461476f9cc3a050cf3b0148a"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/google-fonts.csv",
+          "blob_sha": "d7f87e3e0159b1caba083b9954793d9852256aa0",
+          "bytes": 747241,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/google-fonts.csv",
+          "sha256": "1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/icons.csv",
+          "blob_sha": "cfc3f1eccd7e5aee15d8d70f86d8fa17ba737958",
+          "bytes": 57945,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/icons.csv",
+          "sha256": "50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/landing.csv",
+          "blob_sha": "34858160aa2789c49dca274d48bb116d51dd3f0a",
+          "bytes": 25449,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/landing.csv",
+          "sha256": "9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/motion.csv",
+          "blob_sha": "509176bc24a965e7b04de67dbf9894fbb72e0a7e",
+          "bytes": 22306,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/motion.csv",
+          "sha256": "f3fde3b915b2d9eeb7aed034ca728fc0a9cf497421b28ded07154dea69e66933"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/phosphor-icons-upstream.json",
+          "blob_sha": "ec1d76b8117ccbfdce5df214bf0d993e41a75318",
+          "bytes": 823933,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/phosphor-icons-upstream.json",
+          "sha256": "2399325233b277b5c97a80e6a5e8941154f5d057beee4e7613db87c87d700236"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/products.csv",
+          "blob_sha": "3027460b7fed97c978bd5157cafe945de37a296a",
+          "bytes": 78382,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/products.csv",
+          "sha256": "2b78d254f0fe0cc137ee811df280215c257868df24d2041264624d01f747f511"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/react-performance.csv",
+          "blob_sha": "425a8e76c6b3bae40e8c633ffbf7ad6222c9f73a",
+          "bytes": 15080,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/react-performance.csv",
+          "sha256": "3d925802539abac5afeb63ae8aa1960b7229ad271b3a47caed40ab2d97ad0734"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/angular.csv",
+          "blob_sha": "5a1878dbee2b3c55c6468cbb18699b84d1a8c4d2",
+          "bytes": 19863,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/angular.csv",
+          "sha256": "704be83f2bad30c7e6de01afb113ffa01e0c458762f48b7102f31ba2367b5553"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/astro.csv",
+          "blob_sha": "1fd2492420b20a0b311295ab883597fadb8245a6",
+          "bytes": 14591,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/astro.csv",
+          "sha256": "2c2f55fadaafc05e04cc321c8194a1a28b656e6757fe2ba316f41b16428299c6"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/avalonia.csv",
+          "blob_sha": "c67f4117105865587eda9020c57d8c209f3a929a",
+          "bytes": 27327,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/avalonia.csv",
+          "sha256": "442fca14675a020683473e7e49f08abb27b9df0765c80efe54aef61f1a4ac258"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/flutter.csv",
+          "blob_sha": "731805c4076bd9f2755ca4bd7def5be6f6df7e9c",
+          "bytes": 14192,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/flutter.csv",
+          "sha256": "64dba0ac17349f28bce517a0f5f48c54d9ed2e487ec0c0258303463b382f41a0"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/html-tailwind.csv",
+          "blob_sha": "9089eb0fc821ff0c8d135f8ee503be345e8fcb84",
+          "bytes": 16551,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/html-tailwind.csv",
+          "sha256": "d05a581d20af57b8ca0104a6d31d90a07c437d500662a96c3029fc2f9a4678ee"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/javafx.csv",
+          "blob_sha": "744bd80f437f12bfb5bb9c84630a58022604675a",
+          "bytes": 33577,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/javafx.csv",
+          "sha256": "2e819b8d5abdd23ad4dae0991650fdb57af497aabd68b37463aa9c442944c869"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/jetpack-compose.csv",
+          "blob_sha": "8daa0b8f9a2ca3f0f1711664d9d677cd1c38dd9e",
+          "bytes": 12295,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/jetpack-compose.csv",
+          "sha256": "699de218b286948eaec7d15767b6e1350ee299167e49bf476d82e3ff58724e0a"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/laravel.csv",
+          "blob_sha": "ed11b0fba457e02857f996d1542fb0b8e1271756",
+          "bytes": 20163,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/laravel.csv",
+          "sha256": "854ea4daa5fc61292d22235ad33b49ba3fe22423c3de8d3cb03758ffed3b59f9"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/nextjs.csv",
+          "blob_sha": "acdaf097dff26ba0d3b22ab4544bf6169c87afd4",
+          "bytes": 18687,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/nextjs.csv",
+          "sha256": "ecd2c27b2ea0127d203ae726060efcdd7335b5e83f96b99e4f3befbbfeebd5a4"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/nuxt-ui.csv",
+          "blob_sha": "f6b8000e106aaf421a61da45134e35c8f03e18c6",
+          "bytes": 32292,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/nuxt-ui.csv",
+          "sha256": "9c0179d559abe39ad63b958b54cb29c82be1dd20706430476096ea8967bfa328"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/nuxtjs.csv",
+          "blob_sha": "ceab9cf3358d2788af0bd7dc14cb3fab769740d0",
+          "bytes": 23014,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/nuxtjs.csv",
+          "sha256": "3d9b54ed2d151bd9c86e9e5609b8a6f88a00c4c52fa601a30af96c49b2c4d176"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/pyside6-qss.csv",
+          "blob_sha": "8aec73cff5887e4dde02b7d1c9a49c65edb55f53",
+          "bytes": 32178,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/pyside6-qss.csv",
+          "sha256": "95c9f067dc6b250ea0b0eb6175ec41fc1e366524d6971202a4b71267518ea238"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/react-native.csv",
+          "blob_sha": "a5aea45dc1d0341b11ee42076a86db842d4d2a19",
+          "bytes": 14049,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/react-native.csv",
+          "sha256": "ba31dd9c0c04da6bc02a74448bf121f9c0728ae5ba3b4d47b487778b0a1135b5"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/react.csv",
+          "blob_sha": "fe8f001e695a978733449e04e99d7135af0f1bf3",
+          "bytes": 21166,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/react.csv",
+          "sha256": "4dd176a9787e5c6306b5df94158d75955adcdc6edab41ce5286641a5842303c1"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/shadcn.csv",
+          "blob_sha": "0e8bedf3084e7a40d6310bcd3011c437efcb1700",
+          "bytes": 23184,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/shadcn.csv",
+          "sha256": "e56cfde5b74907836ac3582a4779d5b7f3d206a702ab81b8669a1b668c3eeb51"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/svelte.csv",
+          "blob_sha": "51684fe70448e15333cd16207db7da8aea0508e6",
+          "bytes": 15078,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/svelte.csv",
+          "sha256": "f6e379ba802941ba26b01d4ffbe3cd39120f2587659a1d93851c707f66bc13db"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/swiftui.csv",
+          "blob_sha": "ea9b95e8922e663b2adf27a7346e2c2f44c7a215",
+          "bytes": 15323,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/swiftui.csv",
+          "sha256": "bdd9231ff3ad658f4e7c063e1eb49df2fd09ac8d90631a86df899b39833b9623"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/threejs.csv",
+          "blob_sha": "f62286320038beabbdc5e11e07ca2818d8e959a4",
+          "bytes": 46769,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/threejs.csv",
+          "sha256": "155d583b9c64da0df4b6c6cb060c02eab222505e0734d6353da02c9e2b5d982b"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/uno.csv",
+          "blob_sha": "9cab32326b4ad3a3cf43451a3c24553a41126cc1",
+          "bytes": 30091,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/uno.csv",
+          "sha256": "a0474363e4225b5367214d5675fd3e075f137026f9500f0d04357882ef4f6d48"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/uwp.csv",
+          "blob_sha": "04a84ea092a7657fef11e5daa97982be52dc6f59",
+          "bytes": 24692,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/uwp.csv",
+          "sha256": "c409f08c1fbba1f1029f1acaa554e7b4471cc85517a5751c9f2e62465badcd5c"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/vue.csv",
+          "blob_sha": "83997c515775170f22b638635aae0a67a46dfc87",
+          "bytes": 12813,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/vue.csv",
+          "sha256": "b655f1ebb9dff2652d15981f31b1784c8a6d4759efd2815a14f3088257569f95"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/winui.csv",
+          "blob_sha": "107ecead11728a83ec0ea10d815a9d1f43a35792",
+          "bytes": 27890,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/winui.csv",
+          "sha256": "e676dc1c13ee6c205c40b0746f1335150a346c7a49a0616d2545bc3d2c930c85"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/stacks/wpf.csv",
+          "blob_sha": "4e88d6750833a74f85ba487cf2b8f4ff6ebd2f4a",
+          "bytes": 24158,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/stacks/wpf.csv",
+          "sha256": "9781a9950b20333637b30a02e498b7efca21b618a3eeb8665836f3ac6e974da7"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/styles.csv",
+          "blob_sha": "7ed18d6ef06557b9a6f2285b87b458fd71e4722f",
+          "bytes": 152958,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/styles.csv",
+          "sha256": "a9b6cadbd1cb9e7cb8398a3b445e0691d01e42ed5e5efa60a5d0c08c99c8100d"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/typography.csv",
+          "blob_sha": "70d107d107de30150863c965767320ec33ef29ad",
+          "bytes": 49997,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/typography.csv",
+          "sha256": "321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/ui-reasoning.csv",
+          "blob_sha": "d29b5be1be8cbbd57e0f379b8f29febf3850c03b",
+          "bytes": 78979,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/ui-reasoning.csv",
+          "sha256": "60b8b1a0fc426d65c8d536fbd348e89e6c6484ab9cb54ddbcfe85b4339d960f9"
+        },
+        {
+          "upstream_path": "src/ui-ux-pro-max/data/ux-guidelines.csv",
+          "blob_sha": "5c03eb6c1edee94b02aabdffb5c705b583778ad5",
+          "bytes": 41929,
+          "role": "reference",
+          "path": "base/ui-ux-pro-max/src/ui-ux-pro-max/data/ux-guidelines.csv",
+          "sha256": "03b89ae5e237ab2f23a2e9a7ecebd5d70e42776341d0d7eb7302393fbd79c26a"
+        }
+      ],
+      "license_paths": [
+        "base/ui-ux-pro-max/LICENSE"
+      ],
+      "additional_license_paths": [
+        "base/phosphor-license/LICENSE"
+      ],
+      "notice": "Metadados de catalogo Google Fonts, com autores, origem e licencas em data-provenance.json e google-font-licenses.json; nenhum arquivo de fonte redistribuido. Metadados Phosphor com aviso MIT adicional. Licenca das fontes/icones reais deve acompanhar qualquer asset futuro."
+    },
+    {
+      "id": "vercel-guidelines-license",
+      "repository": "vercel-labs/web-interface-guidelines",
+      "commit": "434b7f91364665f2f733b310ec54809bf8f37937",
+      "license": "MIT",
+      "applies_to": "vercel",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "blob_sha": "b3575a3c1358eac4b9ee36a4c851872d81417760",
+          "bytes": 1068,
+          "role": "license",
+          "path": "base/vercel-guidelines-license/LICENSE",
+          "sha256": "6cd1609c9c12233507cdd2ce0d32e9a721e3c27494951be06b90090deeeb7af2"
+        }
+      ],
+      "license_paths": [
+        "base/vercel-guidelines-license/LICENSE"
+      ]
+    },
+    {
+      "id": "phosphor-license",
+      "repository": "phosphor-icons/core",
+      "commit": "fe23e2534cdb7bec24bd8e6bd99b3676bcf0d54f",
+      "license": "MIT",
+      "applies_to": "ui-ux-pro-max",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "blob_sha": "78c9810819776e135d314adc0ff26eda7bec8b38",
+          "bytes": 1071,
+          "role": "license",
+          "path": "base/phosphor-license/LICENSE",
+          "sha256": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2"
+        }
+      ],
+      "license_paths": [
+        "base/phosphor-license/LICENSE"
+      ]
+    }
+  ]
+}

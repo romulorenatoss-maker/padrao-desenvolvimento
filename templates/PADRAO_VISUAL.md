@@ -6,6 +6,21 @@ Usar para completar catalogo/briefing equivalente, conforme [DOCUMENTACAO](../re
 
 Registrar projeto, dono do briefing/identidade, implementacao comum, sumario e revisao conferida. Valor tem um dono: se paleta/tipografia ja vivem no briefing ou tokens, referencia-los aqui. Preservar IDs e pecas parciais existentes. Este modelo define o que decidir; nao e uma colecao de escolhas previamente aprovadas.
 
+## Perfil e referencias de design
+
+Aplicar o [metodo comum de design](../skills/interface/references/design-metodo.md) e os [perfis](../skills/interface/references/design-perfis.md). Registrar no mesmo catalogo a superficie/familia de SISTEMA, SITE ou COMERCIO e seu objetivo; projeto misto pode compartilhar identidade e componentes, com composicao, densidade e movimento distintos por finalidade. Nao criar catalogos concorrentes por cliente, ferramenta ou pagina.
+
+| Campo | Registro no dono, sem copiar valores compartilhados |
+|---|---|
+| Superficie e familia | Perfil, publico, tarefa, dispositivos, composicoes abrangidas e selecao padrao por contexto. |
+| Referencia local consultada | ID/revisao, composicao, peca, implementacao e excecao encontradas antes da criacao; motivo concreto se faltar equivalente. |
+| Pesquisa externa | Fonte, URL/ID/arquivo, revisao/data disponivel, aspecto examinado, status CONSULTADO/REUTILIZADO/BASE_LOCAL/NAO_SE_APLICA/indisponibilidade e motivo. Avaliar as quatro fontes em pesquisa nova. |
+| Decisao de design | O que adotar/adaptar/rejeitar, porque serve a tarefa, vinculo a tokens/pecas e fonte da escolha. Licenca/direitos do recurso efetivamente incorporado. |
+| Persistencia autorizada | Alcance da politica expressa de guardar e reutilizar padroes aprovados; nao repetir pergunta de armazenamento quando ja autorizada. |
+| Heranca e prova | Default/variantes, consumidores reais, fonte/revisao implementada, aprovacao da definicao e evidencia/aceite da candidata separados. |
+
+Guardar configuracao/autenticacao/consulta do MCP por cliente no perfil de ferramentas ja existente; aqui fica o vinculo da pesquisa a decisao visual. Arquivo DESIGN.md ou .21st/design.json sugerido por ferramenta externa nao cria uma segunda fonte: usar o dono existente, ou projecao derivada justificada e nao editavel em paralelo. Nova pagina equivalente reutiliza a peca/composicao aprovada; atualizar a base externa nao muda automaticamente o DNA local.
+
 ## Entrada unica e indice de consulta
 
 O sumario do projeto aponta para UM catalogo visual vigente, com caminho e ancora exatos. Esse e o ponto de entrada de qualquer decisao de aparencia/comportamento, inclusive borda, titulo, barra de titulo, coluna, campo ou botao. Aplicar a [consulta unica dos padroes](../skills/interface/SKILL.md#consulta-unica-dos-padroes-visuais): primeiro procurar tela/composicao aprovada compativel; depois resolver suas pecas. TELA.md registra a aplicacao, sem outro cardapio nem copia de valores.

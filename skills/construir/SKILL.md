@@ -15,6 +15,8 @@ Consultar e aplicar os [padroes locais](../../references/DOCUMENTACAO.md#padroes
 
 Reutilize antes de criar. Arquivo novo exige responsabilidade nova ou separacao tecnicamente necessaria e consumidor real. Nao fabrique CRUD completo, dashboard, configuracao, exportacao ou abstracao para o futuro.
 
+Efeito visual segue o [metodo de design comum](../interface/SKILL.md#metodo-de-design-comum-a-claude-e-codex): construir a solucao adequada a sistema/site/comercio a partir do catalogo e da base pertinente; o executor principal escreve e integra o codigo. Nao acionar gerador remoto de fornecedor nem outro agente de codigo por instrucao do exemplo. Persistir a decisao aprovada no dono existente e fazer o proximo consumidor usar a mesma implementacao, sem copias de estilo.
+
 Bug: reproduzir/evidenciar -> localizar menor cadeia responsavel -> corrigir causa -> repetir cenario -> verificar dependencia direta.
 
 Frontend apresenta; servidor decide efeitos oficiais; banco protege invariantes. Nao confie em campo do cliente para empresa, permissao, preco, saldo, estoque ou propriedade.
@@ -170,7 +172,7 @@ Perfil otimizado e mecanismos por cliente seguem [iniciar-projeto](../iniciar-pr
 
 Antes do reset: verificar aceite/checks e fiscal exigido, salvar fonte e documentacao canonica, conferir Git/recibo pertinentes e registrar resultado/pendencias e proxima tarefa no registro existente. Pendencia que impede fechar o proprio recorte, aprovacao aguardada, agente ainda ativo ou escrita compartilhada sem liberacao impedem o reset. Pendencias externas ao alcance entregue ficam no dono, sem inventar conclusao.
 
-Depois desse fechamento, executar o reset real somente na sessao do executor e pelo mecanismo suportado/configurado do cliente, conforme autorizacao vigente; `/clear` nao e um comando universal de shell. Nao resetar o coordenador, interromper trabalho, apagar memoria/documentos/dados ou criar outro executor concorrente. Se o host nao expoe esse mecanismo, declarar reset nao executado; nao simular limpeza dizendo que esqueceu.
+Depois desse fechamento, se for iniciar tarefa independente e o reset estiver previsto, aplicar [economia-de-tokens](../economia-de-tokens/SKILL.md) e executar o reset real somente na sessao do executor e pelo mecanismo suportado/configurado do cliente, conforme autorizacao vigente; `/clear` nao e um comando universal de shell. Nao resetar o coordenador, interromper trabalho, apagar memoria/documentos/dados ou criar outro executor concorrente. Se o host nao expoe esse mecanismo, declarar reset nao executado; nao simular limpeza dizendo que esqueceu.
 
 Confirmar o novo contexto/identificador quando aplicavel, preservando projeto/caminho/ambiente e regras de acesso. A proxima tarefa carrega AGENTS -> mapa de `analisar` -> skills pertinentes -> registro/DNA, sem recuperar historico inteiro. Essa diretriz nao instala hooks nem garante economia de creditos. Nao fazer reset a cada pequena correcao da mesma tarefa.
 

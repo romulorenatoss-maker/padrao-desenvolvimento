@@ -34,14 +34,9 @@ claude plugin install ponytail@ponytail
 ```
 Confirmar modo full e hooks pelo mecanismo suportado. Nao ativar ultra nem confiar indiscriminadamente em hooks.
 
-Plugins de tela (padrao do setup desde 1.0.20), apenas se ausentes e autorizados; usados conforme os [plugins de design](skills/interface/SKILL.md#plugins-de-design-na-construcao-e-revisao):
-- frontend-design (Anthropic): acabamento visual preso ao molde.
-```sh
-claude plugin install frontend-design@claude-plugins-official
-```
-- UI Design Review (UXKIN, skills ui-review, ui-polish e ui-compare): revisao em celular e desktop antes de mostrar ao responsavel. Esta no Anthropic Directory, sem repositorio publico: habilitar pelo catalogo de plugins do aplicativo/claude.ai na mesma conta; o servidor UXKIN e opcional e pede autorizacao propria.
+Design usa a [base comum de interface](skills/interface/references/design-base.md) e os [MCPs/adaptadores](skills/interface/references/design-fontes-mcp.md) distribuidos no mesmo pacote para Claude e Codex. O metodo de consulta, pesquisa, qualidade e reutilizacao e obrigatorio; autenticar e comprovar as ferramentas em cada superficie antes de alegar uso. O pacote inclui definicoes de conexao para getdesign.md, 21st.dev e MotionSites, sem chaves e sem permissao automatica de escrita externa.
 
-Figma, code-map e outros plugins de design nao entram no setup padrao. Confirmar cada um na lista de skills da sessao; sem eles, declarar o limite e seguir a revisao visual prevista. No Codex, instalar so os que o gerenciador da superficie comprovar disponiveis.
+Frontend-design e UI Design Review/UXKIN ja instalados podem complementar o processo conforme [interface](skills/interface/SKILL.md#plugins-de-design-na-construcao-e-revisao). Nao instalar upstreams duplicados para obter conhecimento ja incluido; falta de plugin exclusivo nao elimina a base ou a revisao obrigatoria. Figma, code-map e outros recursos permanecem condicionados a pertinencia/disponibilidade e ao alcance autorizado.
 
 ## Codex — marketplace e instalacao na superficie correta
 Comandos do catalogo documentados; executar somente os disponiveis no cliente:
@@ -74,6 +69,10 @@ Quando requerido no projeto com Claude Code, criar CLAUDE.md ausente a partir de
 ## Recursos importados na distribuicao
 
 A distribuicao inclui o pacote completo de movimento registrado no catalogo central, com revisao de origem e licenca dentro da pasta da skill. Atualizar o plugin completo instala tambem seus workflows/referencias; nao copiar SKILL.md avulso, nao instalar o pacote upstream separadamente nem executar instaladores de dependencias por exemplos. Na nova sessao, conferir a descoberta nominal e versao; sessao aberta termina o lote antes da migracao.
+
+A skill `interface` inclui o [acervo de design](skills/interface/references/design-base.md), seu indice e inventario de arquivos com origem/licenca/revisao/hash. As copias `.source.txt` e bases CSV/JSON sao referencias passivas, nao outras skills ativas nem executaveis. Consultar o recorte necessario; nao copiar o acervo inteiro para os projetos consumidores. Guardar padroes escolhidos no catalogo visual local, compartilhado pelos dois clientes.
+
+`mcp.json` distribui os servidores no formato portatil; `.mcp.json` atende Claude e compatibilidade Codex. O validador confere paridade com o inventario. Registrar conexao existente para evitar duplicidade, concluir OAuth no cliente real e comprovar uma consulta somente leitura. Atualizar o pacote nao autentica contas, compra acesso, transfere sessoes nem comprova recarga. Os instaladores legados continuam somente leitura; esta evolucao nao os transforma em instaladores de MCP.
 
 ## Leitura direta nao e ativacao
 Arquivos acessiveis podem orientar analise/bootstrap, registrando fonte e revisao. Isso nao ativa plugin nem hooks. Nao instalar copia avulsa de SKILL.md: quebra referencias relativas e cria fontes concorrentes. A construcao de produto permanece sujeita a disponibilidade exigida no projeto. Fontes indisponiveis nao podem ser inventadas.

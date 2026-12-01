@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "getdesign": {
+      "type": "http",
+      "url": "https://getdesign.md/api/mcp"
+    },
+    "21st": {
+      "type": "http",
+      "url": "https://21st.dev/api/mcp"
+    },
+    "motionsites": {
+      "type": "http",
+      "url": "https://studio.motionsites.ai/api/mcp"
+    }
+  }
+}

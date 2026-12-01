@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urlsplit
 
 NAME = "padrao-desenvolvimento"
 MANIFESTS = ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json")
@@ -52,6 +54,119 @@ def scalar(value: str) -> str:
     if not value or ": " in value or " #" in value or value in ("|", ">", "null", "true", "false"):
         raise ValueError("escalar ambiguo")
     return value
+
+
+def validate_design_bundle(root: Path) -> list[str]:
+    """Confere acervo passivo, atribuicao e adaptadores; nao usa rede nem escreve."""
+    root = root.resolve()
+    prefix = "skills/interface/references"
+    errors: list[str] = []
+
+    def safe(relative: str) -> Path:
+        if not isinstance(relative, str) or not relative or "\\" in relative:
+            raise ValueError("caminho invalido")
+        parts = relative.split("/")
+        if any(part in ("", ".", "..") for part in parts) or Path(relative).is_absolute():
+            raise ValueError("caminho nao portatil")
+        path = root
+        for part in parts:
+            path = path / part
+            if path.is_symlink():
+                raise ValueError("symlink no acervo")
+        if not path.resolve().is_relative_to(root):
+            raise ValueError("caminho fora do pacote")
+        return path
+
+    def load(relative: str) -> dict:
+        value = json.loads(safe(relative).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        if not isinstance(value, dict):
+            raise ValueError("objeto esperado")
+        return value
+
+    try:
+        lock = load(f"{prefix}/fontes.lock.json")
+        if lock.get("schema_version") != 1 or lock.get("mode") != "passive-reference":
+            raise ValueError("versao/modo do inventario invalido")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lock.get("verified_on", "")):
+            raise ValueError("data de verificacao ausente")
+        sources = lock["sources"]
+        expected_ids = {"anthropic", "vercel", "getdesign", "21st", "motionsites", "impeccable",
+                        "ui-ux-pro-max", "vercel-guidelines-license", "phosphor-license"}
+        if (not isinstance(sources, list) or len(sources) != len(expected_ids)
+                or {source["id"] for source in sources} != expected_ids):
+            raise ValueError("fontes/licencas obrigatorias ausentes ou duplicadas")
+        declared: set[str] = set()
+        licenses: set[str] = set()
+        required_licenses: set[str] = set()
+        for source in sources:
+            if (not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", source["repository"])
+                    or not re.fullmatch(r"[0-9a-f]{40}", source["commit"])
+                    or not isinstance(source.get("license"), str) or not source["license"].strip()
+                    or not source.get("files") or not source.get("license_paths")):
+                raise ValueError("origem/revisao/licenca incompleta")
+            own_licenses: set[str] = set()
+            for item in source["files"]:
+                relative = item["path"]
+                if (not relative.startswith(f"base/{source['id']}/") or relative in declared
+                        or item.get("role") not in ("license", "reference")):
+                    raise ValueError("caminho duplicado ou propriedade invalida")
+                upstream_parts = item["upstream_path"].split("/")
+                if (any(part in ("", ".", "..") for part in upstream_parts)
+                        or "\\" in item["upstream_path"]):
+                    raise ValueError("caminho upstream invalido")
+                if source["id"] == "motionsites" and {"examples", "media"}.intersection(upstream_parts):
+                    raise ValueError("material MotionSites excluido pela licenca")
+                path = safe(f"{prefix}/{relative}")
+                if not (path.name.endswith(".source.txt") or path.suffix in (".txt", ".csv", ".json")
+                        or path.name == "LICENSE"):
+                    raise ValueError("acervo deve conter somente referencias passivas")
+                data = path.read_bytes()
+                data.decode("utf-8")
+                if (not isinstance(item["bytes"], int) or isinstance(item["bytes"], bool)
+                        or len(data) != item["bytes"]
+                        or hashlib.sha256(data).hexdigest() != item["sha256"]
+                        or hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() != item["blob_sha"]):
+                    raise ValueError(f"integridade divergente: {relative}")
+                declared.add(relative)
+                if item["role"] == "license":
+                    own_licenses.add(relative)
+            if set(source["license_paths"]) != own_licenses:
+                raise ValueError("avisos de licenca nao correspondem aos arquivos")
+            licenses.update(own_licenses)
+            required_licenses.update(source.get("additional_license_paths", []))
+        if not {"base/vercel-guidelines-license/LICENSE", "base/phosphor-license/LICENSE"}.issubset(required_licenses):
+            raise ValueError("vinculo de atribuicao de terceiros ausente")
+        if not required_licenses.issubset(licenses):
+            raise ValueError("licenca adicional ausente")
+        actual: set[str] = set()
+        for path in safe(f"{prefix}/base").rglob("*"):
+            if path.is_symlink():
+                raise ValueError("symlink no acervo")
+            if path.is_file():
+                actual.add(path.relative_to(root / prefix).as_posix())
+        if actual != declared:
+            raise ValueError("arquivo ausente ou nao inventariado no acervo")
+        servers = lock["mcp_servers"]
+        if set(servers) != {"getdesign", "21st", "motionsites"}:
+            raise ValueError("conjunto de MCPs divergente")
+        for spec in servers.values():
+            url = urlsplit(spec["url"])
+            if (url.scheme != "https" or not url.hostname or url.username or url.password
+                    or url.query or url.fragment or spec.get("authentication") != "oauth"):
+                raise ValueError("endpoint/autenticacao MCP invalido")
+        for filename, transport in (("mcp.json", "streamable-http"), (".mcp.json", "http")):
+            config = load(filename)
+            expected = {"mcpServers": {name: {"type": transport, "url": spec["url"]}
+                                        for name, spec in servers.items()}}
+            if filename == "mcp.json":
+                expected["$schema"] = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+            if config != expected:
+                raise ValueError(f"{filename}: paridade, transporte ou campos nao autorizados")
+        if load(".codex-plugin/plugin.json").get("mcpServers") != "./.mcp.json":
+            raise ValueError("entrada MCP de compatibilidade Codex ausente")
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError, AttributeError) as error:
+        errors.append(f"design: acervo/MCP invalido ({error})")
+    return errors
 
 
 def validate(root: Path) -> list[str]:
@@ -473,6 +588,30 @@ def validate(root: Path) -> list[str]:
             raise ValueError("exemplo nao pode simular perfil aprovado")
     except (OSError, UnicodeError, ValueError):
         errors.append("desempenho-mobile: avaliador/perfil de exemplo ausente ou invalido")
+    errors.extend(validate_design_bundle(root))
+    design_routes = {
+        "skills/interface/SKILL.md": ("references/design-metodo.md", "references/design-perfis.md",
+                                      "references/design-base.md", "references/design-catalogo.md",
+                                      "references/design-fontes-mcp.md", "references/fontes.lock.json"),
+        "skills/verificar/SKILL.md": ("../interface/references/design-metodo.md",),
+        "templates/PADRAO_VISUAL.md": ("../skills/interface/references/design-metodo.md",),
+        "INSTALL.md": ("skills/interface/references/design-fontes-mcp.md",),
+    }
+    for consumer, targets in design_routes.items():
+        for target in targets:
+            if f"]({target})" not in texts.get(consumer, ""):
+                errors.append(f"{consumer}: ponte obrigatoria de design ausente: {target}")
+    economy_routes = {
+        "skills/analisar/SKILL.md": "../economia-de-tokens/SKILL.md",
+        "skills/construir/SKILL.md": "../economia-de-tokens/SKILL.md",
+        "skills/iniciar-projeto/SKILL.md": "../economia-de-tokens/SKILL.md",
+        "skills/interface/references/design-fontes-mcp.md": "../../economia-de-tokens/SKILL.md",
+        "skills/verificar/SKILL.md": "../economia-de-tokens/SKILL.md#conferencia-de-economia-e-continuidade",
+        "skills/economia-de-tokens/SKILL.md": "references/clientes.md",
+    }
+    for consumer, target in economy_routes.items():
+        if f"]({target})" not in texts.get(consumer, ""):
+            errors.append(f"{consumer}: ponte obrigatoria de economia ausente: {target}")
     return errors
 
 
@@ -486,7 +625,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}")
         return 1
-    print("PASSOU — manifests, catalogo central, skills, templates, links e roteamento textual.")
+    print("PASSOU — manifests, catalogo central, skills, templates, links, roteamento, acervo e paridade MCP.")
     print("Nao certifica ativacao no host, comportamento do agente, telas ou bloqueio universal de escrita.")
     return 0
 

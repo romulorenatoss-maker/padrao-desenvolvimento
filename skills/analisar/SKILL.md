@@ -18,6 +18,8 @@ Antes de toda criacao ou modificacao, seguir o sumario ate os [padroes locais pr
 
 Em criacao/edicao/revisao/padronizacao de tela, resolver a [consulta unica dos padroes visuais](../interface/SKILL.md#consulta-unica-dos-padroes-visuais) e a [conferencia integral em cada passagem](../interface/SKILL.md#conferencia-integral-em-cada-passagem). Procurar primeiro tela/composicao aprovada compativel, inclusive referencia indicada; estrutura ausente segue a [proposta com pergunta](../interface/SKILL.md#proposta-estrutural-quando-falta-referencia). Cobertura integral da tela trabalhada nao amplia autorizacao de escrita nem exige auditoria de todo o sistema.
 
+Aplicar tambem o [metodo de design comum a Claude e Codex](../interface/SKILL.md#metodo-de-design-comum-a-claude-e-codex): classificar sistema/site/comercio, consultar base e referencias pertinentes e resolver reutilizacao antes de criar. Fonte externa nao substitui composicao aprovada; ferramenta ausente exige estado factual, nao pesquisa inventada.
+
 Classificar fatos COMPROVADO, PARCIAL, NAO_DESCOBERTO ou NAO_SE_APLICA. Falta de acesso ou busca vazia nao prova inexistencia. Identificar quem e dono da regra e distinguir comportamento atual de decisao aprovada; nao documentar bug como nova regra.
 
 Em passagem de trabalho por pagina/capacidade web ou mobile e dependencias, inclusive criacao, edicao ou revisao sem queixa de lentidao, consultar [desempenho-mobile](../desempenho-mobile/SKILL.md) e o [inventario por tela e recurso](../desempenho-mobile/references/construcao.md#inventario-de-desempenho-por-tela-e-recurso) antes da escrita. Triar os 31 criterios inicialmente e reconciliar sua cobertura em toda passagem; reexecutar somente verificacoes afetadas ou necessarias para lacunas/riscos concretos. Distinguir aplicabilidade, implementacao e verificacao; nao converter um ajuste local em auditoria global nem introduzir infraestrutura por rotina.
@@ -58,6 +60,7 @@ Primeiro classificar: o que vou fazer, em qual DNA/cadeia e em qual plano (PROPO
 | Construir/integrar no real | `prototipo-real`, `construir`, `seguranca` pelo risco e `verificar` | Revisao aprovada -> contratos/adaptadores -> dados/consumidores -> checks reais aplicaveis. |
 | Documentar/remover codigo ou regra | `documentacao`; remocao tambem usa `construir` e analise de impacto | Para que/por que/para quem, DNA, referencias de entrada e consumidores reais; historico no Git. |
 | Backup, restauracao ou transferencia de instancia | [backup-recuperacao](../backup-recuperacao/SKILL.md) e `seguranca` | Guia/destinos autorizados e evidencia da copia pertinente; leitura nao inicia restauracao. |
+| Diagnosticar consumo ou decidir contexto, modelo/esforco ou MCP | [economia-de-tokens](../economia-de-tokens/SKILL.md) | Cliente, versao, tarefa ativa, registro de continuidade e estado efetivo da capacidade; metricas so quando pertinentes. |
 | Configurar/trocar cliente, modelo ou modo otimizado | [iniciar-projeto](../iniciar-projeto/SKILL.md#perfil-de-execucao-otimizado-por-cliente) | Perfil/escopo aprovado, capacidade nativa e evidencia do modelo efetivo; preservar tarefa aberta e escolha. |
 | Mudar o padrao/skill/bootstrap | `evoluir-padrao`; bootstrap tambem usa `iniciar-projeto` | Fonte central/versao, consumidores e autorizacoes dos arquivos protegidos. |
 
