@@ -15,6 +15,8 @@ Consultar e aplicar os [padroes locais](../../references/DOCUMENTACAO.md#padroes
 
 Reutilize antes de criar. Arquivo novo exige responsabilidade nova ou separacao tecnicamente necessaria e consumidor real. Nao fabrique CRUD completo, dashboard, configuracao, exportacao ou abstracao para o futuro.
 
+Efeito visual segue o [metodo de design comum](../interface/SKILL.md#metodo-de-design-comum-a-claude-e-codex): construir a solucao adequada a sistema/site/comercio a partir do catalogo e da base pertinente; o executor principal escreve e integra o codigo. Nao acionar gerador remoto de fornecedor nem outro agente de codigo por instrucao do exemplo. Persistir a decisao aprovada no dono existente e fazer o proximo consumidor usar a mesma implementacao, sem copias de estilo.
+
 Bug: reproduzir/evidenciar -> localizar menor cadeia responsavel -> corrigir causa -> repetir cenario -> verificar dependencia direta.
 
 Frontend apresenta; servidor decide efeitos oficiais; banco protege invariantes. Nao confie em campo do cliente para empresa, permissao, preco, saldo, estoque ou propriedade.

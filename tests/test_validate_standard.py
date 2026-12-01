@@ -37,6 +37,64 @@ class DistributionTests(unittest.TestCase):
     def test_distribution_passes(self):
         self.assertEqual(validate(self.root), [])
 
+    def test_design_snapshot_tampering_fails(self):
+        lock = json.loads((self.root / "skills/interface/references/fontes.lock.json").read_text())
+        item = next(f for s in lock["sources"] if s["id"] == "getdesign" for f in s["files"]
+                    if f["role"] == "reference")
+        path = self.root / "skills/interface/references" / item["path"]
+        path.write_bytes(path.read_bytes() + b"\nchanged\n")
+        self.assertTrue(any("integridade divergente" in error for error in validate(self.root)))
+
+    def test_design_third_party_licenses_are_required(self):
+        for name in ("vercel-guidelines-license", "phosphor-license"):
+            with self.subTest(license=name):
+                path = self.root / "skills/interface/references/base" / name / "LICENSE"
+                original = path.read_bytes()
+                path.unlink()
+                self.assertTrue(any("design:" in error for error in validate(self.root)))
+                path.write_bytes(original)
+
+    def test_design_untracked_executable_is_rejected(self):
+        path = self.root / "skills/interface/references/base/unlisted.py"
+        path.write_text("raise RuntimeError('must not execute')\n")
+        self.assertTrue(any("nao inventariado" in error for error in validate(self.root)))
+
+    def test_design_inventory_path_traversal_fails(self):
+        path = self.root / "skills/interface/references/fontes.lock.json"
+        lock = json.loads(path.read_text())
+        source = lock["sources"][0]
+        source["files"][0]["path"] = f"base/{source['id']}/../../../../../../README.md"
+        path.write_text(json.dumps(lock))
+        self.assertTrue(any("caminho nao portatil" in error for error in validate(self.root)))
+
+    def test_design_mcp_endpoint_mismatch_and_extra_capabilities_fail(self):
+        for name in ("mcp.json", ".mcp.json"):
+            path = self.root / name
+            original = path.read_text()
+            for field, value in (("url", "https://example.invalid/mcp"),
+                                 ("command", "unexpected-launcher"),
+                                 ("headers", {"x-api-key": "test-only-placeholder"})):
+                with self.subTest(config=name, mutation=field):
+                    config = json.loads(original)
+                    config["mcpServers"]["21st"][field] = value
+                    path.write_text(json.dumps(config))
+                    self.assertTrue(any("paridade, transporte" in error for error in validate(self.root)))
+            path.write_text(original)
+
+    def test_design_codex_entrypoint_and_routes_are_required(self):
+        path = self.root / ".codex-plugin/plugin.json"
+        original = path.read_text()
+        config = json.loads(original)
+        del config["mcpServers"]
+        path.write_text(json.dumps(config))
+        self.assertTrue(any("entrada MCP" in error for error in validate(self.root)))
+        path.write_text(original)
+        self.assert_mutations_fail([
+            ("skills/interface/SKILL.md", "](references/design-metodo.md)", "](references/design-base.md)"),
+            ("skills/verificar/SKILL.md", "](../interface/references/design-metodo.md)", "](../interface/SKILL.md)"),
+            ("INSTALL.md", "](skills/interface/references/design-fontes-mcp.md)", "](skills/interface/SKILL.md)"),
+        ])
+
     def test_continuous_queue_preserves_independent_work_and_pending_delivery(self):
         # Distribuicao da regra, nao execucao de um agente ou certificacao de UI.
         build = (self.root / "skills/construir/SKILL.md").read_text(encoding="utf-8")

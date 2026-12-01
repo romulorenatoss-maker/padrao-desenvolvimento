@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "getdesign": {
+      "type": "streamable-http",
+      "url": "https://getdesign.md/api/mcp"
+    },
+    "21st": {
+      "type": "streamable-http",
+      "url": "https://21st.dev/api/mcp"
+    },
+    "motionsites": {
+      "type": "streamable-http",
+      "url": "https://studio.motionsites.ai/api/mcp"
+    }
+  }
+}

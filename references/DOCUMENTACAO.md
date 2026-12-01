@@ -191,6 +191,8 @@ Consulta rapida: mapa/DNA -> decisao vigente no dono -> issue/PR/commit quando a
 
 Metodo comum fica no padrao central; AGENTS local guarda ponte e protecoes, nao copia lista de ferramentas/regras. No processo/PROJETO.md ou equivalente existente, registrar somente o perfil concreto: ferramenta e finalidade, versao/revisao, comando/check, ambiente, alcance e estado CONFIGURADO/VERIFICADO/PREVISTO/NAO_SE_APLICA. Marcar opcional e motivo quando pertinente; nunca registrar segredo ou alegar instalacao por citar o nome. Nao criar arquivo vazio so para repetir o perfil.
 
+Para design, registrar perfil sistema/site/comercio, referencias examinadas, decisoes e politica expressa de guardar/reutilizar padroes no catalogo visual existente conforme [campos do modelo](../templates/PADRAO_VISUAL.md#perfil-e-referencias-de-design); mapa da tela aponta aos IDs/revisoes e implementacoes. Estado operacional de MCP por cliente fica no perfil concreto acima, seguindo [fontes e adaptadores](../skills/interface/references/design-fontes-mcp.md). Nao criar outro DESIGN.md, .21st/design.json ou memoria por IA para duplicar o dono; projecao necessaria e derivada, com origem e sem edicao paralela. Registrar aprovacao da definicao, implementacao e aceite separadamente; publicar tema em comunidade externa nao e guardar padrao no projeto.
+
 ## Enxugar AGENTS/CLAUDE existentes sem perder regras
 Classificar cada trecho: identidade/ponte/protecao curta -> AGENTS; metodo global -> referencia central vigente; regra de negocio/guarda/peculiaridade local -> dono documental existente. Destino local faltante usa a tabela acima se a migracao estiver autorizada. Registrar DE/PARA no registro canonico do lote, criar/validar destino e link antes de retirar texto da origem.
 
