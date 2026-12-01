@@ -60,6 +60,8 @@ Plano e instrucao por tarefa; passar somente DNA/fontes e consumidores pertinent
 ## AGENTS.md minimo
 Usar [templates/AGENTS.md](../../templates/AGENTS.md), nunca o AGENTS.md da raiz central. Se ausente e bootstrap autorizado, preencher identidade, repositorio, branch, ambiente, referencia publica do banco quando houver, deploy, sumario local, protecoes e ponte repositorio/ref/README. Nao gravar placeholders nem exemplos como fatos; omitir metadado opcional nao aplicavel. Dados obrigatorios nao descobertos impedem a escrita do contrato; perguntar so o que a investigacao nao resolve.
 
+Preservar as duas regras de entrada do modelo: consulta obrigatoria da skill vigente e do documento dono antes de escrever; pedido claro e autorizado termina com execucao verificada ou impedimento concreto, nao uma sugestao de executar. Ao adotar em projeto existente, atualizar apenas a entrada autorizada, sem substituir protecoes locais nem copiar a skill. Texto em AGENTS nao instala guardas mecanicas.
+
 A ponte do AGENTS leva ao README e, por ele, ao mapa rapido de `analisar` na mesma revisao resolvida; nao escrever o mapa dentro do AGENTS. Nao colocar lista, contagem, comandos de instalacao ou regras globais no AGENTS local. O sumario central determina as skills necessarias a cada execucao. Protecao local curta fica explicita; detalhes de negocio/guardas/peculiaridades ficam em donos locais obrigatoriamente referenciados, nunca no padrao global.
 
 ## Papeis de delegacao
