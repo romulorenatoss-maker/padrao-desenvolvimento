@@ -31,7 +31,15 @@ Escolher a profundidade pelo pedido: edicao visual direta faz so o delta da tela
 
 1. Um construtor por trecho (um agente dedicado quando a delegacao for permitida/disponivel) altera primeiro somente o front-end e o adaptador/simulacao isolado com dados ficticios. Recorte e estados demonstraveis, mesma peca compartilhada, DNA/decisao minima correspondente e campos dispensados fora da candidata. Nao expandir para schema, API, regras finais de negocio, integracao, deploy ou documentacao exhaustiva para poder mostrar a tela.
 2. Conferir renderizacao, teste funcional simulado proporcional e [checklist do fiscal](../verificar/SKILL.md#checklist-de-fechamento-por-edicao) no estagio PROTOTIPO; salvar fonte/revisao e apresentar a tela atual. Perguntar se ficou bom no item/revisao exatos, salvo a unica EDICAO_PEQUENA comprovada. Se pedirem ajuste, reapresentar a candidata; nao gastar trabalho consolidando requisito nao aprovado.
-3. Durante a iteracao registrar fatos, DNA/ID, escolhas expressas, simulacao e pendencias no dono/fila; depois do aceite, documentador autorizado consolida **o que ficou aprovado e a proposta para o real** no dono existente (finalidade, como/quem usa, estados, dados, contratos, arquivos/simbolos, limites e consumidores). Fazer o mesmo no rito pequeno quando fiscal conclui, sem fingir aceite humano. Sem outro agente, o mesmo executor separa etapas. Aprovacao visual e proposta documentada nao autorizam integrar/publicar no real.
+3. Durante a iteracao registrar fatos, DNA/ID, escolhas expressas, simulacao e pendencias no dono/fila; depois do aceite, documentador autorizado consolida **o que ficou aprovado e a proposta para o real** no dono existente (finalidade, como/quem usa, estados, dados, contratos, arquivos/simbolos, limites e consumidores). Encaminhar efeito funcional a etapa local abaixo. No rito pequeno, documentar quando fiscal conclui, sem fingir aceite humano. Sem outro agente, o mesmo executor separa etapas. Aprovacao visual e proposta documentada nao autorizam integrar/publicar no real.
+
+## Construcao funcional local apos o aceite visual
+
+Aceite explicito da revisao, inclusive "aprovado, vamos para a proxima", libera apenas a construcao funcional LOCAL do escopo combinado; silencio ou novo assunto nao liberam. Se o ajuste for realmente so visual, ou seguir o rito pequeno comprovado, nao inventar banco, contrato ou nova bateria funcional. Regra faltante bloqueia apenas o trecho dependente. Para efeito funcional, usar a mesma fonte e rota ativa autorizada (8080 quando configurada), com contratos e persistencia no ambiente de ensaio isolado, sem dados/credenciais oficiais nem efeitos externos reais.
+
+No andamento existente, ligar pedido/DNA, revisao visual aceita, candidato funcional e evidencia. Estados: `EM_CONSTRUCAO_LOCAL` -> `EM_ENSAIO_LOCAL` -> `PROTOTIPO_APROVADO_TESTADO`, aguardando ordem para o real. O coordenador continua a proxima revisao visual; construtor local e testadores autorizados trabalham em paralelo no que for independente. Usar as reservas existentes; nao disputar arquivo, mudar schema compartilhado, recarregar aba com edicao ou reiniciar servico em uso sem coordenar. Fila registra passagem; sem executor/runner ativo, nao afirmar continuidade em segundo plano.
+
+Aplicar o [ensaio funcional local e fiscal](../verificar/SKILL.md#ensaio-funcional-local-e-fiscal). Atualizar o mesmo documento dono com regras, fontes, resultados e lacunas para o real. So guardar como aprovado e testado com evidencia suficiente no candidato exato e aceite visual ainda valido. Mudou o resultado visual/funcional aprovado? Reabrir a decisao afetada. Nem aceite, nem ensaio local, nem commit de prototipo autorizam "construir no real", deploy ou gravacao em producao.
 
 ## Revisao rapida do prototipo e documentacao paralela
 
@@ -102,7 +110,7 @@ Mantenha como PENDENTE/NAO_VERIFICADO tudo que nao foi construido, testado ou pu
 
 Antes de marcar REAL, retire fontes ficticias da cadeia publicada, teste o backend pertinente e confirme a separacao de dados.
 
-Dados no prototipo e na conversao seguem [prototipo x real nos dados](../../references/DADOS.md#prototipo-x-real-nos-dados): simulacao com os metodos previstos da persistencia e modelo registrado no dono; migration e persistencia real somente na ordem de construir.
+Dados seguem [prototipo x real nos dados](../../references/DADOS.md#prototipo-x-real-nos-dados): simulacao antes do aceite, persistencia de ensaio quando pertinente apos aceite; migration e persistencia no ambiente oficial somente na ordem de construir no real.
 
 Prototipo demonstra tambem as conexoes de dados pertinentes: alterar contato via chat deve refletir no cadastro local pelo contrato correspondente; limpar conversa local deve preservar contato/vinculo. Simulacao segue as mesmas identidades e formatos previstos, sem gravar no oficial. Na conversao ao real, substituir adaptadores autorizados e comprovar integridade/retirada, sem refazer o modelo por conveniencia. Fonte: [perfil de comunicacao e chat](../../references/DADOS.md#perfil-de-comunicacao-e-chat).
 
