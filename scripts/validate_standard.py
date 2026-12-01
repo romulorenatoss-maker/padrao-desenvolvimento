@@ -601,6 +601,29 @@ def validate(root: Path) -> list[str]:
         for target in targets:
             if f"]({target})" not in texts.get(consumer, ""):
                 errors.append(f"{consumer}: ponte obrigatoria de design ausente: {target}")
+    entry_routes = {
+        "README.md": ("docs/historico-distribuicao.md", "skills/iniciar-projeto/SKILL.md#setup-verificavel-pos-instalacao",
+                      "skills/interface/SKILL.md#rota-visual-curta", "skills/prototipo-real/SKILL.md#front-end-primeiro-na-fonte-ativa"),
+        "INSTALL.md": ("skills/iniciar-projeto/SKILL.md#setup-verificavel-pos-instalacao",),
+        "skills/analisar/SKILL.md": ("../interface/SKILL.md#rota-visual-curta",
+                                     "../../references/ARQUITETURA.md#catalogo-condicional-de-criacao"),
+        "skills/prototipo-real/SKILL.md": ("../verificar/SKILL.md#checklist-de-fechamento-por-edicao",
+                                           "../interface/SKILL.md#edicao-pontual-e-previa-quando-necessaria"),
+        "skills/verificar/SKILL.md": ("references/cenarios.md", "../interface/SKILL.md#edicao-pontual-e-previa-quando-necessaria"),
+    }
+    for owner, targets in entry_routes.items():
+        for target in targets:
+            if f"]({target})" not in texts.get(owner, ""):
+                errors.append(f"{owner}: ponte da rota curta ausente: {target}")
+    for name, fragments in {
+        "iniciar-projeto": ("## Setup verificavel pos-instalacao", "FONTE_CONSULTADA", "INSTALADO", "ATIVO", "DNA_ID"),
+        "interface": ("## Rota visual curta", "EDICAO_PEQUENA", "somente a pergunta final e dispensada", "Silencio passivo nao aprova", "ACEITO_POR_CONTINUIDADE_AUTORIZADA"),
+        "prototipo-real": ("## Front-end primeiro na fonte ativa", "Nao criar HTML avulso", "dados ficticios"),
+        "construir": ("### Passagem de vez e commit seletivo", "liberar somente a propria reserva", "Separar hunks"),
+        "verificar": ("## Checklist de fechamento por edicao", "reprovar copia visual", "outro agente quando permitido"),
+    }.items():
+        if any(fragment.casefold() not in skills.get(name, "").casefold() for fragment in fragments):
+            errors.append(f"{name}: regra operacional da rota curta ausente")
     economy_routes = {
         "skills/analisar/SKILL.md": "../economia-de-tokens/SKILL.md",
         "skills/construir/SKILL.md": "../economia-de-tokens/SKILL.md",

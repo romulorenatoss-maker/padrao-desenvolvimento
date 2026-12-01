@@ -59,6 +59,10 @@ Terminar lotes abertos na revisao fixada. Confirmar que a nova origem oficial re
 
 AGENTS local aponta ao novo repositorio/ref/README; nao lista skills, nao muda identidade/guardas/stack. Se remoto, instalacao ou recarga estiverem pendentes, declarar o impedimento e preservar a fonte anterior fixada, sem fingir a nova versao ativa nem deixar ponte apontando para repositorio inexistente. Conferir nomes na sessao nova ou recarga suportada, e registrar evidencia nos donos existentes.
 
+## Primeiro uso pelo AGENTS
+
+Ao receber pedido de instalar/adotar via AGENTS, confirme versao e sessao ativa acima; depois siga o [setup verificavel pos-instalacao](skills/iniciar-projeto/SKILL.md#setup-verificavel-pos-instalacao). Instalacao nao migra estrutura, DNA, documentos nem telas automaticamente.
+
 ## AGENTS local e CLAUDE ponte
 A skill dona e iniciar-projeto, indicada no catalogo central. Buscar [templates/AGENTS.md](templates/AGENTS.md), nunca copiar o AGENTS da raiz deste repositorio. Ler TODO o contrato atual, identificar protecoes e apresentar o diff de migracao. Preencher dados comprovados e remover campos opcionais nao aplicaveis; nao salvar placeholders.
 

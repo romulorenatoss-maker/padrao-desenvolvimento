@@ -37,6 +37,22 @@ class DistributionTests(unittest.TestCase):
     def test_distribution_passes(self):
         self.assertEqual(validate(self.root), [])
 
+    def test_setup_and_visual_routes_must_point_to_exact_sections(self):
+        self.assert_mutations_fail([
+            ("INSTALL.md", "#setup-verificavel-pos-instalacao", "#antes-de-qualquer-criacao"),
+            ("skills/analisar/SKILL.md", "#rota-visual-curta", "#consulta-unica-dos-padroes-visuais"),
+            ("skills/prototipo-real/SKILL.md", "#checklist-de-fechamento-por-edicao", "#aceite-por-efeito"),
+        ])
+
+    def test_small_edit_and_shared_file_guards_cannot_be_removed(self):
+        self.assert_mutations_fail([
+            ("skills/interface/SKILL.md", "somente a pergunta final e dispensada", "dispensar conferencia"),
+            ("skills/interface/SKILL.md", "Silencio passivo nao aprova", "Silencio transforma em aceite"),
+            ("skills/prototipo-real/SKILL.md", "Nao criar HTML avulso", "Criar HTML avulso"),
+            ("skills/construir/SKILL.md", "liberar somente a propria reserva", "liberar toda reserva"),
+            ("skills/verificar/SKILL.md", "Reprovar copia visual", "Aceitar copia visual"),
+        ])
+
     def test_economy_routes_and_client_reference_are_required(self):
         self.assert_mutations_fail([
             ("skills/analisar/SKILL.md", "](../economia-de-tokens/SKILL.md)", "](../iniciar-projeto/SKILL.md)"),
@@ -146,13 +162,14 @@ class DistributionTests(unittest.TestCase):
         ):
             with self.subTest(handoff_invariant=invariant):
                 self.assertIn(invariant, queue)
+        scenarios = (self.root / "skills/verificar/references/cenarios.md").read_text(encoding="utf-8")
         for rejected_case in (
             "Erro corrigivel autorizado diagnosticado, resposta final so explica a causa",
             'Executor interrompe, mas o pedido continua "FAZENDO por X"',
             "Alteracao incompleta passada a outro executor",
         ):
             with self.subTest(rejected_case=rejected_case):
-                self.assertIn(rejected_case, verify)
+                self.assertIn(rejected_case, scenarios)
         self.assertIn("Antes de uma resposta final de encerramento ou passagem", verify)
         self.assertIn("devolver a construcao para corrigir e verificar", verify)
 
