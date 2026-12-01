@@ -53,6 +53,13 @@ class DistributionTests(unittest.TestCase):
             ("skills/verificar/SKILL.md", "Reprovar copia visual", "Aceitar copia visual"),
         ])
 
+    def test_model_routing_requires_a_single_ordered_matrix(self):
+        self.assert_mutations_fail([
+            ("skills/economia-de-tokens/SKILL.md", "#roteamento-de-capacidade-por-situacao", "#codex"),
+            ("skills/economia-de-tokens/references/clientes.md", "| R3 CRITICO", "| R1 CRITICO"),
+            ("skills/economia-de-tokens/references/clientes.md", "| R2 INVESTIGACAO", "| INVESTIGACAO"),
+        ])
+
     def test_economy_routes_and_client_reference_are_required(self):
         self.assert_mutations_fail([
             ("skills/analisar/SKILL.md", "](../economia-de-tokens/SKILL.md)", "](../iniciar-projeto/SKILL.md)"),

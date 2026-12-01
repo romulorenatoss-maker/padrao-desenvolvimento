@@ -635,6 +635,11 @@ def validate(root: Path) -> list[str]:
     for consumer, target in economy_routes.items():
         if f"]({target})" not in texts.get(consumer, ""):
             errors.append(f"{consumer}: ponte obrigatoria de economia ausente: {target}")
+    economy_client = texts.get("skills/economia-de-tokens/references/clientes.md", "")
+    if re.findall(r"^\| (R[0-3]) ", economy_client, re.M) != ["R3", "R2", "R0", "R1"]:
+        errors.append("economia-de-tokens: niveis ou precedencia da matriz divergentes")
+    if "](references/clientes.md#roteamento-de-capacidade-por-situacao)" not in skills.get("economia-de-tokens", ""):
+        errors.append("economia-de-tokens: rota da matriz por situacao ausente")
     return errors
 
 
