@@ -46,12 +46,12 @@ Omissao de capacidade/dominio na reconciliacao e falha da etapa, mesmo quando o 
 
 ## Mapa rapido por pedido
 
-Primeiro classificar: o que vou fazer, em qual DNA/cadeia e em qual plano (PROPOSTA, PROTOTIPO ou REAL)? Este e o mapa de entrada; AGENTS aponta para esta skill, sem copiar a tabela. Carregar integralmente somente as SKILL.md pertinentes; nas referencias, ler as secoes ligadas ao efeito e suas dependencias obrigatorias. Somar linhas do mapa quando houver varios efeitos; nao omitir seguranca porque o pedido foi chamado de visual.
+Primeiro classificar: o que vou fazer, em qual DNA/cadeia e em qual plano (PROPOSTA, PROTOTIPO ou REAL)? Este e o mapa de entrada; AGENTS aponta para esta skill, sem copiar a tabela. Comecar pelas ancoras do efeito; nas referencias, ler so as secoes e dependencias pertinentes. Nao abrir exemplos/historico por rotina. Somar linhas do mapa quando houver varios efeitos; nao omitir seguranca porque o pedido foi chamado de visual.
 
 | Efeito comprovado | Consultar antes da escrita | Fonte local minima |
 |---|---|---|
 | Prototipo visual/comportamental com simulacao isolada | `prototipo-real`, `interface` e `documentacao`; dominios identificados pela cobertura integral | DNA -> regra/conexoes do dono -> briefing/componente; referencia vigente, interacao e estados pertinentes; pedido direto nao espera previa artificial. Triar a tela inteira; aprofundar contratos conforme efeito/risco/lacuna, distinguindo seguranca local e obrigacoes do real. |
-| Criar/melhorar/mover/remover algo visual, lista ou tabela da tela | `interface`; `especificar` no alcance da proposta; ferramentas de design pertinentes; execucao direta conforme `especificar`; previa somente se solicitada ou decisao visual indispensavel | Briefing, referencia atual e regras/excecoes do DNA da tela. |
+| Criar/melhorar/mover/remover algo visual, lista ou tabela da tela | [rota visual curta](../interface/SKILL.md#rota-visual-curta); `especificar` no alcance da proposta; ferramentas de design pertinentes; execucao direta conforme `especificar`; previa somente se solicitada ou decisao visual indispensavel | Briefing, referencia atual e regras/excecoes do DNA da tela. |
 | Corrigir comportamento fiel ja decidido | `construir` e contrato vigente; perguntas de `especificar` somente se faltar decisao | DNA -> dono -> codigo/callers e teste que reproduz o defeito. |
 | Arquivo, modulo, separacao ou contrato novo | [arquitetura](../../references/ARQUITETURA.md), gate abaixo e `construir`; `auditar-projeto` somente para organizacao ampla | Dono, equivalente, responsabilidade, consumidor, destino/nome e limites pertinentes. |
 | Criar app web/mobile, abertura/resposta lenta, offline, APK ou atualizacao automatica | [desempenho-mobile](../desempenho-mobile/SKILL.md), `construir` e `verificar`; `seguranca` para dados/sessao/bridge/update | Perfil tecnico, primeira acao utilizavel, caminho critico, volume/aparelho, budgets, persistencia/sync e canal de atualizacao; separar medicao de hipotese. |
@@ -77,7 +77,7 @@ Com papeis, modelos e delegacao previamente autorizados/configurados, usar plane
 O executor recebe o plano, IDs/links e revisao aprovada, sem transcript inteiro nem copia de todos os manuais. Consultar o dono por DNA quando faltar detalhe, nunca tratar o ID como conteudo suficiente ou memoria infalivel. Encerramento/reset segue `construir`; coordenador preserva continuidade.
 
 ## Gate de criacao — nenhum arquivo fora da previsao sem 0393
-Antes de criar arquivo/pasta, inclusive via ferramenta, gerador, importacao, copia, rename para novo caminho ou comando de shell, confrontar o [catalogo condicional de artefatos](../../references/ARQUITETURA.md) e a skill dona vigente.
+Antes de criar arquivo/pasta, inclusive via ferramenta, gerador, importacao, copia, rename para novo caminho ou comando de shell, confrontar o [catalogo condicional de artefatos](../../references/ARQUITETURA.md#catalogo-condicional-de-criacao) e a skill dona vigente.
 
 Conferir para cada caminho: tarefa autorizada; responsabilidade e finalidade; dono; consumidor real; equivalente buscado; destino/nome na convencao existente ou fallback central; trecho da skill/reference que determina essa criacao; restricoes locais e registro/evidencia aplicaveis. Essa relacao fica no registro canonico do lote ou na proposta em conversa, nunca num novo plano paralelo.
 

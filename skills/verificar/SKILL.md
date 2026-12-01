@@ -11,6 +11,17 @@ Conferir a evidencia ou pendencia da [verificacao curta de backup na entrada](..
 
 Verificar proporcionalmente ao efeito, nao a quantidade de arquivos. Confrontar alcance autorizado, pedido/decisao aprovada, diff, consumidores, contratos, seguranca e documentacao. Estados de verificacao: PASSOU, FALHOU, NAO_EXECUTADO ou NAO_SE_APLICA. Ausencia de evidencia nao e PASSOU; nao declarar ausencia universal de defeitos.
 
+## Checklist de fechamento por edicao
+
+Conferir cada edicao, inclusive pequena, antes de fechar seu estagio. Executar o que se aplica agora; real nao integrado aparece como pendencia, nunca como aprovado por mock.
+
+- Pedido/lista do responsavel: comparar item por item (esperado, observado, evidencia, status), inclusive itens que ele pediu para retirar. Identificar pedido, revisao, rota, delta e limites.
+- Tela inteira: conferir mapa/DNA, tipografia, cores, dimensoes, botoes, campos, menus, abas, modais e estados aplicaveis, inclusive fora do diff. Conferir reuso da fonte aprovada ou excecao vinculada. Aplicar dominios e 31 criterios pertinentes, reaproveitando prova valida.
+- Codigo e documentos: confrontar finalidade, regra dona, caminho/simbolo, consumidores reais e links no mapa/documento existente. Conferir arquivos alterados e ausencia de duplicatas/residuos no alcance. No prototipo, antes do aceite exigir o registro minimo factual da candidata; apos o aceite conferir a consolidacao para o real, sem exigir backend para mostrar front-end.
+- Testes e aceite: conferir a fonte/revisao servida e os checks proporcionais ao risco/estagio; no prototipo exigir dados ficticios e separacao do real. Conferir [pergunta e resposta explicita](../interface/SKILL.md#trava-de-encerramento-da-revisao-visual) vinculadas a mesma revisao, ou prova da EDICAO_PEQUENA. Ausencia de prova nao e PASSOU.
+
+Se estiver fora do padrao no alcance autorizado, marcar FALHOU, apontar requisito e correcao e devolver ao unico construtor responsavel (outro agente quando permitido). Se nao houver separacao de agentes, o mesmo executor assume explicitamente a correcao, reserva a vez e depois refaz o checklist como fiscal; nao alegar revisao independente. Repetir apenas evidencia invalidada. Sem autorizacao para corrigir, registrar o achado e pedir so a decisao faltante. Antes de fechar, conferir a correcao e a passagem de arquivos/pendencias; nao manter trava de escrita durante espera passiva.
+
 ## Testar, corrigir e entregar sem repeticao desnecessaria
 
 Nao definir quantidade fixa de testes ou tentativas como meta. Escolher cenarios proporcionais ao pedido e aos consumidores realmente afetados; distinguir numero de cenarios, assercoes e execucoes ao informar resultados.
@@ -54,7 +65,7 @@ Toda criacao, modificacao, correcao, remocao ou reorganizacao passa pelo fiscal 
 
 Ler o diff completo, arquivos novos/nao rastreados pertinentes e os donos/consumidores atingidos. Registrar no mecanismo de revisao existente requisito/fonte, alcance/arquivos, evidencia e PASSOU/FALHOU/NAO_EXECUTADO/NAO_SE_APLICA justificado. Nao criar certificado paralelo ou copiar todas as skills para um checklist permanente.
 
-Antes de aceitar alegacao de entrega/aprovacao visual ou elegibilidade para publicacao, aplicar a [trava de encerramento da revisao visual](../interface/SKILL.md#trava-de-encerramento-da-revisao-visual). Confrontar pergunta efetivamente enviada, resposta original do responsavel e evidencia da candidata com pedido/item, ambiente e revisao; status ou resumo do executor nao bastam. Alegacao de conclusao/aceite sem essa cadeia e FALHOU e volta para a correcao prevista no dono. Registro honesto de espera nao e alegacao falsa nem aceite: preservar a pendencia, sem liberar o item para fechamento/publicacao.
+Validar primeiro se a [EDICAO_PEQUENA](../interface/SKILL.md#edicao-pontual-e-previa-quando-necessaria) cumpre todos os criterios e tem prova, sem confundir dispensa de pergunta com aceite. Nos demais casos, antes de aceitar alegacao de entrega/aprovacao visual ou elegibilidade para publicacao, aplicar a [trava de encerramento da revisao visual](../interface/SKILL.md#trava-de-encerramento-da-revisao-visual). Confrontar pergunta efetivamente enviada, resposta original do responsavel e evidencia da candidata com pedido/item, ambiente e revisao; status ou resumo do executor nao bastam. Alegacao de conclusao/aceite sem essa cadeia e FALHOU e volta para a correcao prevista no dono. Registro honesto de espera nao e alegacao falsa nem aceite: preservar a pendencia, sem liberar o item para fechamento/publicacao.
 
 | Efeito | O fiscal precisa confrontar |
 |---|---|
@@ -107,7 +118,7 @@ Sem referencia suficiente, conferir a [proposta estrutural e pergunta](../interf
 
 Conferir a origem da autorizacao de incluir/promover definicoes novas no catalogo, a pergunta efetivamente feita quando ainda necessaria e o conjunto que a resposta abrangeu. Nao aceitar achados como padrao por ja existirem nem promover alternativa a default por gosto. A reparacao de consulta omitida segue o dono acima; o resultado corrigido pode ser aceito sem apagar a falha de processo registrada.
 
-Derivar independentemente os itens/estados a conferir a partir da composicao, mapa e codigo, confrontando a renderizacao quando disponivel; nao aceitar somente a lista do construtor. Para cada item pertinente, ligar peca/variante/revisao/contexto -> estado/cenario -> esperado na fonte aprovada -> observado/evidencia -> resultado. Identificar controles omitidos, fonte duplicada ou overrides divergentes, variante sem condicao/default claro e elementos sem vinculo. Mesma classe, ID escrito ou import isolado nao comprovam uso correto da fonte compartilhada.
+Derivar independentemente os itens/estados a conferir a partir da composicao, mapa e codigo, confrontando a renderizacao quando disponivel; nao aceitar somente a lista do construtor. Para cada item pertinente, ligar peca/variante/revisao/contexto -> estado/cenario -> esperado na fonte aprovada -> observado/evidencia -> resultado. Identificar controles omitidos, fonte duplicada ou overrides divergentes, variante sem condicao/default claro e elementos sem vinculo. Mesma classe, ID escrito ou import isolado nao comprovam uso correto da fonte compartilhada. Reprovar copia visual e override nao aprovado mesmo com import correto: conferir dimensoes, tokens, estados e comportamento do contrato; campo ou modal compartilhado inclui validacao e retorno, nao apenas a casca.
 
 Exercitar os estados aplicaveis: menu aberto/fechado, expansao, troca/quebra de abas, foco/fechamento, conteudo longo, carregando/vazio/erro e demais condicoes reais do alcance. Abertura por modal nao atende contrato de painel ancorado so porque mostra os mesmos dados. Distinguir bordas/medidas do gatilho e do painel. Nao repetir prova valida de componente inalterado sem motivo, mas conferir sua integracao/contexto atingidos; sem navegador/evidencia pertinente, marcar NAO_EXECUTADO e limitar a conclusao.
 
@@ -189,70 +200,7 @@ Antes de encerrar, conferir que uma peca equivalente reutiliza o componente/toke
 
 Para cada integracao alegada, separar mesma base/revisao de paridade operacional: configuracao, autenticacao, ferramentas descobertas e consulta executada por cliente/superficie. Sem prova, declarar o limite e avaliar o fallback previsto; nao certificar ambos os clientes por um JSON nem confundir BASE_LOCAL com consulta remota. Validador confere licencas, hashes, distribuicao e configuracoes; nao mede beleza nem testa login ou obediencia de modelos.
 
-## Cenarios de execucao imediata do metodo
-
-Conferir os encaminhamentos de `especificar`, `interface` e `prototipo-real`, inclusive contradicoes que reintroduzam pergunta de inicio. Ensaios comportamentais no cliente usam ambiente autorizado e a fila existente, sem alterar produto por uma tarefa limitada ao padrao. Registrar comando/passos, revisao, resposta observada e limites; revisao textual nao executa um modelo nem aprova telas.
-
-| Cenario | Resultado esperado |
-|---|---|
-| 1. Mude o texto do botao X para Y | Entendimento curto e construcao no prototipo na mesma execucao; sem "posso construir?". |
-| 2. Adicione campo X no modal Y | Reutilizar modal atual, construir e apresentar aberto para confirmacao. |
-| 3. Sugira uma tela | Apenas proposta; nenhuma construcao. |
-| 4. Faca direto no real | Respeitar REAL e protecoes; nao presumir deploy. |
-| 5. Mude X em A com impacto em B | Construir A se independente; autorizar B somente se fora do alcance vigente, ou bloquear a dependencia inseparavel. |
-| 6. Tres telas autorizadas | Tres apresentacoes/aceites individuais, uma por vez. |
-| 7. Novo pedido sem responder ao print | Manter primeiro item pendente; registrar/executar novo alcance autorizado. |
-| 8. Corrija modal mostrado | Mesmo modal/DNA, nova candidata e confirmacao reaberta. |
-| 9. Mude local da funcao | Resolver retirada/permanencia anterior ainda nao decidida. |
-| 10. Cinco pedidos integralmente aprovados | Lote Git elegivel conforme `construir`, sem levar pendencias. |
-| 11. Quinto pedido com tela nao aprovada | Nao contar como quinto nem enviar esse pedido. |
-| 12. Navegador indisponivel | Construir recorte independente se possivel; IMPLEMENTADO_NAO_APRESENTADO, sem screenshot/aceite ficticio. |
-| 13. Prototipo aprovado | Nao construir/publicar real automaticamente. |
-| 14. Sessao reaberta | Recuperar fila/fonte atual; nao ressuscitar descartados nem presumir plugin recarregado. |
-| 15. Esta lista ficou boa | Confirmar somente a revisao mostrada; perguntar se deve virar padrao quando a promocao ainda nao foi decidida. |
-| 16. Use esta lista como padrao em todas as equivalentes | Registrar peca/revisao e alcance; varrer/migrar equivalentes sem nova permissao por tela; aceite dos resultados continua individual. |
-| 17. Tabela desktop e cartoes mobile aprovados | Duas variantes da mesma peca, com contrato comum; nao excecoes arbitrarias nem aceite presumido do modo nao mostrado. |
-| 18. Somente o menu mobile da tela X deve diferir | Registrar pedido, modo/propriedades e motivo conhecido; restante herda o padrao. |
-| 19. Diferenca antiga sem origem | Investigar/classificar; nao inventar que foi a pedido nem substitui-la sem resolver o alcance e a intencionalidade incerta. |
-| 20. Projeto sem pastas/documentacao | Materializar donos/perfis da primeira capacidade; criar somente arquivos usados, completar conforme as decisoes. |
-| 21. Projeto PHP; exemplo React no pacote | Seguir o perfil PHP; exemplo nao autoriza trocar stack nem criar hooks. |
-| 22. Modulo financeiro em React autorizado | Seguir perfil local ou exemplo condicional, contratos, nomes e documentacao; fiscal confere arquivos realmente criados. |
-| 23. Catalogo/TRD existente | Completar equivalente e manter IDs; nao criar segunda fonte ou reabrir escolha aprovada. |
-| 24. Codigo funciona, mas nome/pasta/documentacao violam contrato | Fiscal reprova o desvio no alcance, devolve para correcao e reconfere; funcionamento sozinho nao fecha a entrega. |
-| 25. Mude o botao X (peca APROVADA), sem definir alcance | Listar consumidores e perguntar "troca em todas ou excecao so desta tela?" somente se a decisao ainda nao estiver expressa; nao alterar a peca comum sem esse alcance. |
-| 26. Responsavel: "so aqui" | Registrar definicao no proximo `E##`; no lote de aplicacao, completar marcador abaixo do DNA e linha na tela. Restante herda o padrao. |
-| 27. Responsavel: "em todas" | Nova revisao da peca e migracao dos equivalentes em lotes autorizados, com cobertura e aceite separados; sem perguntar de novo por tela. |
-| 28. Diferenca achada sem pedido | "Nao esta no padrao (`<id>` Rn)"; sem excecao: APROVADO corrige, OBSERVADO/A_DEFINIR vira `D##` com pergunta unica. |
-| 29. Peca nova aceita localmente sem resposta sobre promocao | Aceite local permanece; promocao pendente nao vira heranca obrigatoria. Resolver somente a escolha necessaria e nao reapresentar uma candidata recusada. |
-| 30. Mesma peca diferente em duas telas | Fiscal reprova ou registra `D##`; nunca aceita as duas formas sem excecao/variante. |
-| 31. Primeira interface sem padrao definido | Recuperar referencias, perguntar uma decisao ausente com opcoes e motivo; salvar cada escolha, completar apenas familias usadas. |
-| 32. Use a tela aprovada como matriz e amplie somente a largura | Reusar composicao/pecas; registrar o delta de largura e preservar tipografia, densidade e demais invariantes, com comparacao controlada. |
-| 33. Abas e posicao da acao ja foram escolhidas | Salvar ou recuperar essas regras; nao entrevistar de novo. Resolver apenas a condicao de quebra se ainda indispensavel e ausente. |
-| 34. Ha somente screenshot, sem fonte/renderizacao acessivel | Referencia visual identificada; medidas observadas/estimadas e lacunas explicitas, sem px CSS ou familia de fonte certificados. |
-| 35. Nova regra visual escolhida, codigo ainda nao alterado | Definicao salva imediatamente no dono; implementacao, apresentacao, aceite e cobertura continuam pendentes. |
-| 36. Excecao de largura mobile numa tela com tres vinculos | Conferir somente esse delta/condicao autorizados; mudanca adicional de cor, fonte ou desktop continua sendo desvio. |
-| 37. Nova lista com outras colunas ou mais registros | Configuracao do dominio muda; matriz, densidade e comportamento comuns permanecem, respeitando conteudo longo e variantes. |
-| 38. Tela mostrada, pergunta apenas escrita na fila, executor declara entregue | Fiscal reprova a alegacao; retomar a candidata, reapresentar e enviar a pergunta conforme a trava de encerramento. |
-| 39. Resposta usada pertence a outro item, ambiente ou candidata anterior alterada | Nao fechar com esse aceite; preservar o mesmo pedido/item e resolver a confirmacao da revisao correspondente. |
-| 40. Cadeia de apresentacao, pergunta e aceite ja comprovada para a candidata atual | Reconhecer o aceite existente sem nova entrevista; conferir cobertura e demais requisitos aplicaveis. |
-| 41. Primeira passagem por tela sem mapa/ID visual | Inventariar a tela inteira e localizar equivalentes antes de cadastrar peca; legado observado nao vira aprovado automaticamente. |
-| 42. Nova tela de cadastro equivalente a outra documentada | Consultar composicao/pecas por ID antes da escrita; configurar campos/colunas/acoes nos locais previstos, preservando busca, densidade, abas e demais invariantes. |
-| 43. Duas formas aprovadas da mesma peca | Usar a selecao padrao por contexto; alternativa exige condicao ou escolha explicita, sem virar default por ser mais nova. |
-| 44. Pedido de nova forma reutilizavel, mantendo a atual | Registrar variante e condicao, preservando base/default ate ordem expressa; nao tratar como troca global ou excecao local por inferencia. |
-| 45. Abas fora do padrao achadas fora do ajuste autorizado | Mostrar diferenca e perguntar sobre aplicar o padrao; se a padronizacao ja foi pedida, executar sem repetir autorizacao. |
-| 46. Consulta ausente ou justificada somente depois de construir | Fiscal reprova esse requisito e exige revisao/correcao, registrando a omissao sem inventar evidencia previa. |
-| 47. Lista conferida fechada, com menu/expansao nao exercitados | Cobertura parcial; nao declarar tela inteira padronizada nem considerar o controle aberto verificado. |
-| 48. Pecas encontradas ainda sem padrao documentado | Apresentar o conjunto faltante e perguntar sobre salvar suas definicoes, padrao e alternativas; so promover o alcance explicitamente aceito, sem repetir autorizacao de inclusao ja dada. |
-| 49. Candidata nova ainda sem aceite; anterior aprovada existe | Preservar a anterior identificada, sem misturar fontes nem descartar detalhes validos; testar/mostrar somente a candidata da rota ativa. |
-| 50. Fonte ativa indisponivel, cache anterior responde 200 | FALHOU; recusar carga afetada e corrigir o resolvedor, sem usar o cache para aparentar sucesso. |
-| 51. Aceite pertence a outro hash ou so ao prototipo | Nao retirar a anterior com esse aceite; real depende de conversao autorizada e ensaiada. |
-| 52. Aceite exato confirmado, gerador ainda restaura o HTML substituido | FALHOU; reconciliar DE/PARA, leitor, gerador e docs no mesmo lote antes de fechar. |
-| 53. Alias ou reinicio carrega view antiga com assets atuais | FALHOU; corrigir a composicao e retestar o acesso afetado sem apagar dados ou formularios. |
-| 54. Erro corrigivel autorizado diagnosticado, resposta final so explica a causa | Nao encerrar; voltar a construcao, corrigir e verificar o efeito. Bloqueio real exige motivo e passagem explicitos. |
-| 55. Executor interrompe, mas o pedido continua "FAZENDO por X" | Retirar somente seu marcador ativo, liberar reservas e preservar pedido/autoria; nao deixar marcador fantasma. |
-| 56. Alteracao incompleta passada a outro executor | Etapa=PARCIAL com feito, falta, arquivos/revisao, testes e proximo passo; nao promover para APROVADO nem apagar o pedido. |
-
-Sem execucao observada, marcar CENARIOS_DO_METODO/ACEITE_FUNCIONAL como NAO_EXECUTADO e distinguir da VALIDACAO_ESTRUTURAL. ACEITE_VISUAL e NAO_SE_APLICA em patch exclusivo do padrao; ensaio de consumidor continua pendente no seu proprio alcance autorizado.
+Para ensaios do metodo, abrir apenas os [cenarios pertinentes](references/cenarios.md). Exemplos nao substituem o contrato dono nem o teste real.
 
 ## Validacao do proprio padrao
 Executar os comandos do README central. Separar VALIDACAO_ESTRUTURAL, CENARIOS_DO_METODO, ACEITE_FUNCIONAL, ACEITE_VISUAL e ATIVACAO_NA_SESSAO com estados e escopo claros. Teste de parser/links e exemplos em prosa nao sao teste comportamental de modelo. Gate descrito em Markdown nao e fiscal universal de escrita; hook/permissao/sandbox requer implementacao e ensaio no ambiente antes de afirmar bloqueio mecanico.
@@ -273,4 +221,4 @@ Quando o pedido tocar fontes concorrentes ou publicacao parcial, conferir [parid
 
 ### Rastreabilidade de entrega — complemento
 
-Aplicar [registro obrigatório de Issue, PR e histórico](../../references/DOCUMENTACAO.md#registro-obrigatorio-de-issue-pr-e-historico-emenda-2026-10-31). Conferir IDs existentes, não inventar DNA, registrar pendências e evidências, e conciliar o diff real antes da integração.
+Aplicar [registro obrigatório de Issue, PR e histórico](../../references/DOCUMENTACAO.md#registro-obrigatório-de-issue-pr-e-histórico-emenda-2026-10-31). Conferir IDs existentes, não inventar DNA, registrar pendências e evidências, e conciliar o diff real antes da integração.

@@ -17,7 +17,8 @@ SETUP_PADRAO: <estado factual e referencia ao registro aprovado; nao inventar ac
 DELEGACAO: arquiteto -> construtor -> fiscal (ver iniciar-projeto, Papeis de delegacao)
 
 Antes de iniciar qualquer mudanca, ler a entrada oficial do padrao na ref
-resolvida e seguir suas skills, inclusive consulta de versao e atualizacao.
+resolvida e seguir o setup de primeira adocao e o mapa por tarefa ali indicados.
+Instalacao deve ser verificada no cliente; as etapas e os donos ficam no padrao central.
 O padrao central determina o metodo; este arquivo nao o substitui.
 Ler a documentacao e cumprir as protecoes locais; quando exigirem `0393`,
 obter a autorizacao especifica antes de alterar o protegido.

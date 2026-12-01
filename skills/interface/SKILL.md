@@ -9,6 +9,12 @@ Acionar esta skill em todo pedido que atinja a apresentacao ou interacao da tela
 
 Fonte dona da consistencia visual, composicao e peculiaridades. Use com `especificar` para proposta/utilidade, `construir` para conexoes e `verificar` para evidencias. Nao exige React, Tailwind, biblioteca ou estrutura de pastas especifica.
 
+## Rota visual curta
+
+1. Sem referencia: [perguntar quais telas usar](#setup-visual-por-referencia), distinguir escolha de padrao e autorizacao de migrar. Ja decidiu? [Gravar a definicao](#registro-progressivo-das-decisoes-visuais) com ID/revisao, sem perguntar de novo.
+2. Criar/editar: [achar e usar a mesma fonte](#2-uma-fonte-implementada-varios-consumidores), nao reproduzir CSS/markup. Reconciliar o [mapa da tela inteira](#mapa-visual-documentado-da-tela), tambem em edicao de um item; cobertura nao autoriza escrita fora do pedido. [Excecao](#ciclo-de-vida-de-uma-peca) altera so o que foi pedido.
+3. Fechar: [fiscal independente do resumo](../verificar/SKILL.md#cobertura-do-mapa-visual-e-dos-estados) confronta mapa/DNA, fonte real e evidencia. Aplicar [triagem de edicao pequena](#edicao-pontual-e-previa-quando-necessaria); nos demais casos [mostrar e perguntar](#mostrar-uma-tela-ou-modal-por-vez), [travar sem aceite](#trava-de-encerramento-da-revisao-visual).
+
 ## Metodo de design comum a Claude e Codex
 
 Aplicar obrigatoriamente [pesquisa e conhecimento visual](references/design-metodo.md) em todo efeito de UI: recuperar o padrao local -> consultar a base pertinente -> pesquisar lacuna real -> recomendar uma solucao concreta -> construir/revisar -> persistir a decisao -> reutilizar. O metodo e o acervo sao os mesmos para os dois clientes; nenhum deles fica dispensado por nao ter um plugin exclusivo do outro. A prova de conexao de cada MCP continua separada da leitura da skill.
@@ -123,7 +129,8 @@ Aplicar o [setup visual por referencia](#setup-visual-por-referencia) e o [regis
 
 1. Localizar o catalogo/briefing, os pedidos explicitos ja dados e as telas/componentes aprovados antes de perguntar. Materializar ou completar somente o dono previsto, ligado ao sumario; "DNA visual" e o contrato local com identidade estavel, nao outro arquivo concorrente nem DNA funcional por pixel.
 2. Escolher a referencia por tarefa (lista, formulario, detalhe ou operacao) no alcance ja aprovado. Examinar fonte, revisao e renderizacao disponiveis; identificar o que a referencia realmente define e o que falta. Uma tela aprovada pode fornecer composicao e pecas, sem impor seus campos/dados a outro modulo.
-3. Perguntar UMA decisao ausente por vez, com exemplo/recorte concreto, opcoes pertinentes, recomendacao e o motivo pratico: efeito em densidade, legibilidade, espaco ou operacao. Se nao houver referencia, propor uma composicao minima identificada como PROPOSTO. Nao pedir ao responsavel numeros que podem ser extraidos da fonte aprovada, nem agrupar varias escolhas na mesma pergunta.
+3. Sem referencia aprovada suficiente, inspecionar candidatas do projeto primeiro e perguntar: "Quais paginas ou estados voce quer que eu use como referencia para as proximas telas? Recomendo [candidata real] para [familia e motivo]." Se nao houver pagina util, propor composicao minima como PROPOSTO. Extrair medidas/estados da fonte, sem pedir numeros que a IA pode recuperar. Resolver uma decisao por vez; sem resposta, nao eleger a pagina por conta propria.
+   Depois de definida a referencia, se a migracao global ainda nao foi decidida e houver equivalentes com desvio real, perguntar uma vez: "Voce quer aplicar este padrao a todas as telas equivalentes identificadas ou so as novas e as que forem editadas?" Mostrar o alcance e o impacto. Sem aceite, preservar legado fora do alcance e seguir no autorizado. Nao repetir preferencia, recusa ou adiamento validos por tarefa.
 4. Registrar cada escolha conforme a secao seguinte e continuar o trecho ja autorizado. Nao aguardar um catalogo completo; lacuna bloqueia somente a parte que depende dela. Familias ainda nao usadas ficam A_DEFINIR ou NAO_APLICAVEL justificado. Reabrir apenas decisao nova ou contradicao indispensavel; bug, tela semelhante e escolha ja expressa nao repetem a entrevista.
 
 ### Proposta estrutural quando falta referencia
@@ -231,7 +238,9 @@ Pedido direto claro segue `especificar` e o ambiente de `prototipo-real`: constr
 
 Previa em imagem e opcional quando solicitada pelo responsavel ou quando uma decisao visual indispensavel permanece ausente. Nesse caso, partir da captura atual ou briefing, identificar origem/proposta e resolver somente essa escolha antes da parte dependente. Nao transformar uma edicao pontual definida em rodada obrigatoria de imagem/aprovacao. Pedido somente de ideias/previa nao autoriza construir.
 
-A apresentacao e confirmacao da implementacao da secao 6 continuam obrigatorias, mesmo sem previa. Sem navegador/screenshot, pode construir o recorte independente autorizado, mas registrar IMPLEMENTADO_NAO_APRESENTADO/BLOQUEADO e explicar o limite; nunca fingir apresentacao ou aceite. Preservar edicoes nao salvas e nao criar outra aba por rotina. Imagem gerada continua sendo proposta, nao screenshot real nem autorizacao de construir/publicar no real.
+**EDICAO_PEQUENA** dispensa a pergunta final apenas quando TODAS as condicoes forem comprovadas: pedido direto e exato; ajuste local de texto nao semantico (ex.: ortografia em rotulo nao critico); sem mudanca de estilo, medida, quebra, hierarquia, estado, acessibilidade, funcao, dado, contrato, componente compartilhado ou outra tela; sem escolha visual nova e sem pedido de aceite/guarda local mais estrita. Qtd. de linhas nao define tamanho. Cor, formato/campo, nome de acao com novo sentido, abas, menu, modal, remover funcao, redefinir padrao ou aplicar excecao nao entram pelo rito pequeno. Duvida ou falta de prova encaminha ao rito normal.
+
+No rito pequeno, manter cobertura da tela, DNA/contrato pertinente, prova renderizada do trecho e conferencias proporcionais, inclusive quebra nos modos pertinentes. Fiscal registra criterio e evidencia da revisao, informa o resultado sem pergunta extra e nao registra APROVADO_PELO_RESPONSAVEL nem promove padrao por silencio. Em edicao pequena somente a pergunta final e dispensada. Demais casos: apresentar e pedir confirmacao pela secao 6 mesmo sem previa. Sem navegador/screenshot, registrar IMPLEMENTADO_NAO_APRESENTADO/BLOQUEADO e nunca afirmar prova ou aceite. Imagem gerada e so proposta.
 
 Depois da edicao, confrontar o recorte com a referencia anterior e conferir as propriedades que deveriam permanecer. Mudanca fora do pedido e regressao a corrigir, nao melhoria presumida; nao alterar a referencia apenas para aceitar o desvio.
 
@@ -266,7 +275,7 @@ Falha corrigivel no alcance -> corrigir -> renderizar/testar de novo. Sem navega
 
 ## 6. Fila de construcao e confirmacao visual obrigatoria
 
-Esta secao e a fonte dona da apresentacao e confirmacao visual em PROTOTIPO e REAL; a conducao da fila de execucao pertence a construir. Autorizacao para construir, verificacao tecnica, apresentacao e aprovacao do resultado sao estados distintos. Nao aprovar regra, tela ou modal porque o codigo existe. Somente confirmacao explicita do responsavel aprova a revisao apresentada; silencio, novo pedido e mudanca de assunto nunca aprovam. Esta regra substitui o antigo fluxo de nao criar pendencia e de autorizacao por continuidade.
+Esta secao e a fonte dona da apresentacao e confirmacao visual em PROTOTIPO e REAL; somente [EDICAO_PEQUENA comprovada](#edicao-pontual-e-previa-quando-necessaria) segue o rito curto, sem fingir aceite humano; a conducao da fila de execucao pertence a construir. Autorizacao para construir, verificacao tecnica, apresentacao e aprovacao do resultado sao estados distintos. Nao aprovar regra, tela ou modal porque o codigo existe. O aceite exige confirmacao explicita conforme a trava abaixo. Silencio passivo, novo pedido, mudanca de assunto ou passar para outra tela nao aprovam.
 
 ### Registrar e delimitar antes de construir
 
@@ -288,21 +297,29 @@ Depois de implementar, verificar e passar pela [revisao dos plugins de design](#
 
 Capturar e apresentar screenshot REAL da implementacao de cada tela/modal/estado alterado, com pedido/item, local, revisao e descricao do delta. Mostrar antes/depois quando necessario para entender movimento/remocao. Usar destino de evidencia ja previsto, dados controlados e nenhuma credencial/dado privado em print ou Git. Imagem gerada e previa, nunca screenshot de implementacao. Captura nao substitui testes de clique, regra, acesso ou persistencia.
 
-Perguntar somente sobre o item ativo: "Pedido [ID], item [n/N]: na [tela/modal], fiz [alteracao] para [motivo]. Esta bom assim? Confirma esta versao?". Manter a tela e a evidencia correspondentes a essa pergunta. Sem possibilidade de abrir a pagina para o usuario, informar o limite; o print real pode ser o meio de revisao se ele aceitar explicitamente esse meio. Sem evidencia visual real disponivel, manter IMPLEMENTADO_NAO_APRESENTADO/BLOQUEADO, nunca inventar apresentacao ou aceite.
+Perguntar somente sobre o item ativo no seletor/modal nativo de pergunta da IA (Claude ou Codex), quando a superficie/sessao realmente o expuser. Nunca criar modal dentro do produto para coletar aceite. Se o seletor nao existir ou nao mostrar contexto suficiente, usar a pergunta na conversa com as mesmas opcoes, sem trocar modo do cliente por conveniencia.
+
+Modelo: "A tela [tela/aba/modal] esta aberta em [rota], pedido [ID], item [n/N], revisao [ref curta]. Voce pediu [pedido concreto] e alterei [delta]. Esta bom assim? Posso aprovar esta revisao?" Opcoes: **Aprovar esta revisao**, **Pedir ajuste** e **Adiar sem aprovar**. Usar rota/estado e evidencias realmente verificadas; se veio por print aceito, nao dizer que a tela esta aberta. Resposta escrita inequívoca ao item vale como selecionar a opcao. Manter a tela e a evidencia correspondentes a essa pergunta. Sem possibilidade de abrir a pagina para o usuario, informar o limite; o print real pode ser o meio de revisao se ele aceitar explicitamente esse meio. Sem evidencia visual real disponivel, manter IMPLEMENTADO_NAO_APRESENTADO/BLOQUEADO, nunca inventar apresentacao ou aceite.
 
 ### Confirmacao obrigatoria e conducao da fila
 
 Aguardar a resposta. "Sim", "esta bom", "aprovado", "beleza" ou equivalente inequivoco aprova somente o item ativo e a revisao exibida. Resposta ambigua exige esclarecer esse item. Nao usar autorizacao de construir como resposta de aceite, nem aprovar outros itens com a mesma resposta.
 
-Sem confirmacao, manter AGUARDANDO_CONFIRMACAO_VISUAL e retomar a pergunta especifica na proxima interacao pertinente. O ciclo e mostrar -> perguntar -> aguardar -> corrigir quando pedido -> mostrar novamente -> confirmar. Nao enviar perguntas repetidas sem nova interacao, simular execucao em segundo plano ou insistir apos adiamento/cancelamento explicito. Pode registrar novos pedidos, mas eles nao encerram, apagam ou aprovam a pendencia anterior. Uma pergunta de aceite por vez; o usuario pode mudar a ordem ou adiar explicitamente. Isso limita perguntas simultaneas, nao torna a fila inteira sequencial: construir os itens independentes ja autorizados conforme a conducao de construir, preservando a candidata e a tela em conferencia. Se o mesmo local mudar, reapresentar a revisao atual e nao usar a resposta sobre a anterior como seu aceite.
+Sem confirmacao, manter AGUARDANDO_CONFIRMACAO_VISUAL e retomar a pergunta especifica na proxima interacao pertinente. O ciclo e mostrar -> perguntar -> aguardar -> corrigir quando pedido -> mostrar novamente -> confirmar. Nao enviar perguntas repetidas sem nova interacao, simular execucao em segundo plano ou insistir apos adiamento/cancelamento explicito. Pedidos novos independentes nao encerram, apagam ou aprovam a pendencia anterior. Uma pergunta de aceite por vez; o usuario pode mudar a ordem ou adiar explicitamente. Isso limita perguntas simultaneas, nao torna a fila inteira sequencial: construir os itens independentes ja autorizados conforme a conducao de construir, preservando a candidata e a tela em conferencia. Se o mesmo local mudar, reapresentar a revisao atual e nao usar a resposta sobre a anterior como seu aceite.
 
 Confirmou: registrar evidencia/resposta/revisao no dono, salvar a decisao vigente e conduzir imediatamente ao proximo item pendente, abrindo seu local e apresentando o respectivo print. Nao encerrar com "feito" quando ainda houver locais a conferir nem esperar que o usuario descubra as outras telas. Se interromper, persistir o item atual, a ordem restante e o impedimento; retomar desse ponto na proxima execucao, sem afirmar trabalho assincrono.
 
 Correcao mantem o mesmo pedido/item, atualiza a candidata/revisao e sua evidencia, e exige nova apresentacao/pergunta/aceite do trecho atingido, preservando o restante aprovado. Alteracao posterior que atinja trecho ja aprovado reabre somente o aceite afetado e invalida seu screenshot anterior. Uma tela aprovada nao aprova a regra inteira: o pedido pai so fica aprovado quando todos os locais/estados afetados aplicaveis tiverem aceite da revisao atual e os checks pertinentes passarem. Para commit/push, seguir o contador e a selecao de lote de `construir`.
 
+### Resposta antes de passar a proxima tela
+
+Nao passar para a proxima apresentacao da fila visual sem uma resposta sobre a atual. Aprovar fecha somente a revisao apresentada; adiar explicitamente permite apresentar a proxima sem aprovar esta. Se o responsavel mandar ir para outra tela sem dizer o que fazer com a atual, esclarecer se quer aprovar ou adiar, sem inferir aceite. Trabalho independente ja autorizado pode continuar sem abrir uma segunda pergunta visual concorrente.
+
+Pedir ajuste mantem o mesmo pedido. Se a correcao ja estiver clara, fazer o delta rapido e reapresentar. Se ele so disser "nao esta bom", indicar o problema observavel, sugerir uma melhora concreta ligada ao pedido e oferecer alternativa pertinente no mesmo seletor/conversa. Nao implementar escolha visual indefinida por conta propria. Reabrir a candidata revisada, trocar evidencia e pedir aceite novamente. Sugestao, aceite visual e permissao para publicar ou ligar o real continuam separados.
+
 ### Trava de encerramento da revisao visual
 
-Antes de declarar uma revisao visual entregue, concluida ou aprovada, encerrar seu pedido/item por conclusao/aprovacao, retirar sua pendencia da fila como entregue ou conta-lo no lote elegivel para publicacao, conferir a cadeia abaixo no registro existente contra as evidencias originais. Status APROVADO escrito pelo executor, tabela preenchida ou resumo do construtor nao substituem essa conferencia. Adiamento, cancelamento ou substituicao expressos seguem o registro da decisao do responsavel, sem exigir aceite do resultado abandonado nem contar como aprovacao/elegibilidade.
+Salvo [EDICAO_PEQUENA comprovada](#edicao-pontual-e-previa-quando-necessaria), antes de declarar uma revisao visual entregue, concluida ou aprovada, encerrar seu pedido/item por conclusao/aprovacao, retirar sua pendencia da fila como entregue ou conta-lo no lote elegivel para publicacao, conferir a cadeia abaixo no registro existente contra as evidencias originais. Status APROVADO escrito pelo executor, tabela preenchida ou resumo do construtor nao substituem essa conferencia. Adiamento, cancelamento ou substituicao expressos seguem o registro da decisao do responsavel, sem exigir aceite do resultado abandonado nem contar como aprovacao/elegibilidade.
 
 | Conferencia | Evidencia exigida para o mesmo pedido/item e candidata |
 |---|---|
@@ -310,7 +327,7 @@ Antes de declarar uma revisao visual entregue, concluida ou aprovada, encerrar s
 | Apresentacao | Tela/aba/modal correto aberto no ambiente de revisao autorizado e acessivel ao responsavel, com a revisao servida conferida; meio alternativo somente nas condicoes de print real aceito previstas acima. |
 | Renderizacao | Verificacao do resultado renderizado e evidencia visual real apresentada daquele local/estado; codigo salvo, URL ou captura de outra revisao nao bastam. |
 | Pergunta enviada | Texto da pergunta de aceite efetivamente enviado ao responsavel, com origem/data disponiveis e vinculo ao item/revisao. Rascunho, frase somente no arquivo, promessa de perguntar ou status de espera nao comprovam envio. |
-| Resposta recebida | Resposta original, explicita e inequivoca do responsavel sobre a revisao apresentada, com texto e origem/data disponiveis. Autorizacao de construir, aprovacao de uma definicao visual, teste aprovado, silencio ou resposta sobre outro item/revisao/ambiente nao aprovam esse resultado. |
+| Resposta recebida | Resposta original, explicita e inequivoca do responsavel sobre a revisao apresentada. Guardar selecao/texto, origem/data disponiveis e revisao. Autorizacao de construir, teste aprovado, silencio passivo ou resposta sobre outro item/revisao/ambiente nao aprovam. |
 
 Usar link/ID da mensagem ou evento quando disponivel; caso a superficie nao os forneca, registrar o trecho original com origem/contexto e data disponiveis que permitam localizar a interacao. Nao inventar identificadores, datas, autoria, envio ou resposta; evidencia inacessivel/insuficiente permanece nao verificada. Reutilizar a fila e o destino canonico previstos, sem criar certificado, sistema de aprovacao ou segunda copia da regra.
 
@@ -332,7 +349,7 @@ A aprovacao visual nao substitui teste nem autoriza publicacao, mudanca de permi
 
 ## Conexoes funcionais no alcance autorizado
 
-A fila visual cobre os locais realmente afetados e autorizados da cadeia; cada tela/modal/estado exige screenshot real e confirmacao propria. Outra tela aprovada permanece intacta; ausencia de navegador nao autoriza prova inventada. Fonte dona: [conexoes funcionais e rastreabilidade bidirecional](../../references/DOCUMENTACAO.md#conexoes-funcionais-e-rastreabilidade-bidirecional), incluindo estados, auditoria seletiva e cenarios de aceite; nao duplicar esse esquema aqui.
+A fila visual cobre os locais realmente afetados e autorizados da cadeia; cada tela/modal/estado exige evidencia real e confirmacao propria conforme o rito, com a unica dispensa restrita de EDICAO_PEQUENA. Outra tela aprovada permanece intacta; ausencia de navegador nao autoriza prova inventada. Fonte dona: [conexoes funcionais e rastreabilidade bidirecional](../../references/DOCUMENTACAO.md#conexoes-funcionais-e-rastreabilidade-bidirecional), incluindo estados, auditoria seletiva e cenarios de aceite; nao duplicar esse esquema aqui.
 
 ## Paridade e concorrencia
 
