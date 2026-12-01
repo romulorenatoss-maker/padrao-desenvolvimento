@@ -285,6 +285,13 @@ def validate(root: Path) -> list[str]:
                        "PADRAO_REF: main", "PADRAO_ENTRADA: README.md", "SETUP_PADRAO:")
     if any(field not in template for field in required_fields):
         errors.append("templates/AGENTS.md: identidade/ponte/protecao incompleta")
+    start = template.partition("PROJETO:")[0]
+    for rule in ("## Antes de editar", "versao ativa no cliente", "skill vigente pertinente",
+                 "indice de `analisar`", "abrir DOCUMENTACAO_LOCAL", "dono da regra",
+                 "usar `verificar`", "## Pedido de execucao", "executar e verificar",
+                 "Nao encerrar sugerindo", "impedimento concreto", "sem marcar como concluido"):
+        if rule not in start:
+            errors.append(f"templates/AGENTS.md: regra de entrada ausente: {rule}")
     skill_list = re.compile(r"^\s*-\s+(?:" + "|".join(re.escape(name) for name in skills) + r")\s*$", re.M)
     if len(template.splitlines()) > 40 or SKILL_REF.search(template) or skill_list.search(template):
         errors.append("templates/AGENTS.md: deixou de ser minimo ou duplicou skills")

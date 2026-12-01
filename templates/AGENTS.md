@@ -1,5 +1,18 @@
 # AGENTS.md — identidade e entrada do projeto
 
+## Antes de editar
+1. Rota da tarefa: abrir PADRAO_ENTRADA na PADRAO_REF, confirmar a versao ativa no cliente
+   e usar o indice de `analisar` para abrir a skill vigente pertinente (tela, dados, teste etc.).
+2. Regra do projeto: abrir DOCUMENTACAO_LOCAL e ir ao documento dono da regra
+   da tela, acao ou dado afetado. Sem fonte obrigatoria, nao escrever no trecho dependente.
+3. Fechamento: usar `verificar` no indice do padrao e o aceite aplicavel ao pedido.
+
+## Pedido de execucao
+Se ja autorizado e claro, executar e verificar no ambiente permitido.
+Nao encerrar sugerindo fazer o que ja foi pedido nem pedir a mesma autorizacao.
+Se faltar aprovacao, decisao, acesso ou outra condicao indispensavel, registrar
+o impedimento concreto e o que falta, sem marcar como concluido.
+
 PROJETO: <nome confirmado>
 REPOSITORIO_OFICIAL: <owner/repo confirmado>
 BRANCH_OFICIAL: <branch confirmada>
@@ -16,9 +29,5 @@ PADRAO_VERSAO_CONFERIDA: <versao e commit oficiais efetivamente consultados; nao
 SETUP_PADRAO: <estado factual e referencia ao registro aprovado; nao inventar aceite>
 DELEGACAO: arquiteto -> construtor -> fiscal (ver iniciar-projeto, Papeis de delegacao)
 
-Antes de iniciar qualquer mudanca, ler a entrada oficial do padrao na ref
-resolvida e seguir o setup de primeira adocao e o mapa por tarefa ali indicados.
-Instalacao deve ser verificada no cliente; as etapas e os donos ficam no padrao central.
-O padrao central determina o metodo; este arquivo nao o substitui.
-Ler a documentacao e cumprir as protecoes locais; quando exigirem `0393`,
-obter a autorizacao especifica antes de alterar o protegido.
+Seguir setup e metodo do padrao central sem copia-los aqui. Preservar as
+protecoes locais; obter autorizacao especifica quando exigirem `0393`.

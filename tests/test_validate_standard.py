@@ -37,6 +37,18 @@ class DistributionTests(unittest.TestCase):
     def test_distribution_passes(self):
         self.assertEqual(validate(self.root), [])
 
+    def test_agents_entry_requires_specific_sources_and_actual_execution(self):
+        owner = "templates/AGENTS.md"
+        self.assert_mutations_fail([
+            (owner, "skill vigente pertinente", "alguma orientacao"),
+            (owner, "dono da regra", "generico"),
+            (owner, "indice de `analisar`", "indice qualquer"),
+            (owner, "usar `verificar`", "ver no final"),
+            (owner, "executar e verificar", "so sugerir"),
+            (owner, "impedimento concreto", "resumo parcial"),
+            (owner, "## Antes de editar", "## Antes de publicar"),
+        ])
+
     def test_setup_and_visual_routes_must_point_to_exact_sections(self):
         self.assert_mutations_fail([
             ("INSTALL.md", "#setup-verificavel-pos-instalacao", "#antes-de-qualquer-criacao"),
