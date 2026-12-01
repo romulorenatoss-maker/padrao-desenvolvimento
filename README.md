@@ -1,6 +1,6 @@
 # Padrao de Desenvolvimento
 
-Versao: 1.0.34
+Versao: 1.0.35
 Repositorio oficial: `romulorenatoss-maker/padrao-desenvolvimento`.
 
 Orienta IAs a trabalhar com o mesmo metodo: criar prototipos visuais com dados e regras simulados, revisar o comportamento com o responsavel e converter o aprovado ao real com documentacao por DNA de ponta a ponta. Modularizacao, contratos/RPCs, analise de impacto, preservacao do visual aprovado e limpeza verificada tornam alteracoes e remocoes rastreaveis; instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
@@ -91,6 +91,10 @@ Correcao fiel: DNA -> trecho vigente no dono -> codigo/consumidores -> teste ati
 A tela do prototipo aprovado ja e documentada no dono vigente, com estado PROTOTIPO, DNAs, regras, revisao/fontes e simulacoes/contratos a integrar. Conversao atualiza a mesma fonte e verifica prototipo x real, sem refazer entendimento nem duplicar manual. Falta indispensavel e resolvida antes da implementacao dependente; a entrega visual local continua rapida conforme `prototipo-real`.
 
 
-## Atualizar para 1.0.34
+## Atualizar para 1.0.35
+
+Na escolha de modelo/esforco, Claude e Codex usam a mesma [matriz por situacao](skills/economia-de-tokens/references/clientes.md#roteamento-de-capacidade-por-situacao), sem versoes/nomes fixos. Preservar perfis e configuracoes autorizadas; mapear a capacidade disponivel e verificar o efetivo quando o seletor permitir. Nao instala roteador ou muda conta; rollback por nova versao restrita a este lote.
+
+### Base de adocao da 1.0.34
 
 Aplicar o [setup verificavel](skills/iniciar-projeto/SKILL.md#setup-verificavel-pos-instalacao), o [fluxo visual por tarefa](skills/interface/SKILL.md#rota-visual-curta) e o [aceite por tamanho real do delta](skills/interface/SKILL.md#edicao-pontual-e-previa-quando-necessaria). O [checklist de cada edicao](skills/verificar/SKILL.md#checklist-de-fechamento-por-edicao) e a [passagem de vez e Git](skills/construir/SKILL.md#passagem-de-vez-e-commit-seletivo) mantem o trabalho compartilhado rastreavel. Projetos ja adotados preservam as decisoes/guardas e corrigem lacunas por lote autorizado, sem repetir o setup completo. O pacote nao migra o produto do consumidor nem altera dados/configuracoes globais. Para desfazer, publicar nova versao restrita ao lote e preservar documentos, evidencias e trabalho alheio. [Historico de entregas e migracoes](docs/historico-distribuicao.md) fica fora da leitura inicial.
