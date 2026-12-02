@@ -115,3 +115,5 @@ Entrega 1.0.36 — [issue #76](https://github.com/romulorenatoss-maker/padrao-de
 Entrega 1.0.37 — [issue #78](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues/78). Roteiro curto no inicio do modelo AGENTS: indice, skill e documento dono antes de editar; verificacao e continuacao do pedido claro autorizado. Atualizacao do modelo nao sobrescreve AGENTS existentes nem instala hooks.
 
 Entrega 1.0.38 — [issue #80](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues/80). Torna explicito o consumo do tema em codigo em qualquer recorte visual. O fiscal rastreia fonte efetiva e compara excecoes com o pedido original. Mantem catalogo e fichas existentes, sem editar consumidores ou instalar guardas.
+
+Entrega 1.0.39 — [issue #82](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues/82). Continuidade apos responder no inicio do modelo AGENTS e na fila de construir, para qualquer IA. Mantem aceite por revisao e fechamento com testes e fiscal. AGENTS existentes so recebem o bloco pela migracao local autorizada de INSTALL; publicar nao instala nem testa comportamento na sessao.

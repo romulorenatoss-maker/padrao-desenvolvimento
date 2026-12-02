@@ -286,7 +286,10 @@ def validate(root: Path) -> list[str]:
     if any(field not in template for field in required_fields):
         errors.append("templates/AGENTS.md: identidade/ponte/protecao incompleta")
     start = template.partition("PROJETO:")[0]
-    for rule in ("## Antes de editar", "versao ativa no cliente", "skill vigente pertinente",
+    if start.splitlines()[2:3] != ["## Responder e continuar"]:
+        errors.append("templates/AGENTS.md: continuidade deve abrir o modelo")
+    for rule in ("Vale para qualquer IA", "fila de Perguntas por modulo", "no mesmo turno",
+                 "siga o proximo autorizado", "conferencia do fiscal", "## Antes de editar", "versao ativa no cliente", "skill vigente pertinente",
                  "indice de `analisar`", "abrir DOCUMENTACAO_LOCAL", "dono da regra",
                  "usar `verificar`", "## Pedido de execucao", "executar e verificar",
                  "Nao encerrar sugerindo", "impedimento concreto", "sem marcar como concluido"):
