@@ -47,6 +47,10 @@ class DistributionTests(unittest.TestCase):
             (owner, "executar e verificar", "so sugerir"),
             (owner, "impedimento concreto", "resumo parcial"),
             (owner, "## Antes de editar", "## Antes de publicar"),
+            (owner, "Vale para qualquer IA", "Somente Codex"),
+            (owner, "no mesmo turno", "no proximo turno"),
+            (owner, "siga o proximo autorizado", "aguarde e encerre"),
+            (owner, "conferencia do fiscal", "resposta no chat"),
         ])
 
     def test_setup_and_visual_routes_must_point_to_exact_sections(self):
@@ -151,6 +155,9 @@ class DistributionTests(unittest.TestCase):
             "ID estavel", "origem do pedido", "executor", "dependencias",
             "mesmo lote pedidos relacionados", "seus IDs", "aceites identificaveis",
             "todos os pedidos executaveis e autorizados", "somente os dependentes",
+            "duvida apenas informativa nao vira tarefa", "qual pedido/item retoma",
+            "execute o proximo passo no mesmo turno",
+            "aceite visual sozinho nao fecha trabalho funcional pendente",
             "uma pergunta de aceite por vez", "Preservar a revisao mostrada",
             "um escritor por arquivo", "libera reservas/vez de Git",
             "SHA remoto confirmado", "bloqueado, pausado ou de outro executor",

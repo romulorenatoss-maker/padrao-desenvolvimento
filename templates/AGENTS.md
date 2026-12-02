@@ -1,5 +1,12 @@
 # AGENTS.md — identidade e entrada do projeto
 
+## Responder e continuar
+Vale para qualquer IA. Consulte a fila de Perguntas por modulo (ver `construir` no indice).
+Ao responder no meio do trabalho, diga qual item retoma e execute o proximo
+passo no mesmo turno. Se um item aguarda aceite, siga o proximo autorizado;
+so encerre sem trabalho executavel, por bloqueio indispensavel ou pausa expressa.
+Feche o item somente com aceite aplicavel, testes e conferencia do fiscal.
+
 ## Antes de editar
 1. Rota da tarefa: abrir PADRAO_ENTRADA na PADRAO_REF, confirmar a versao ativa no cliente
    e usar o indice de `analisar` para abrir a skill vigente pertinente (tela, dados, teste etc.).
