@@ -35,7 +35,8 @@ description: "Use quando for instalar ou adotar o padrao num projeto novo ou exi
 7. Fila: criar o arquivo no caminho declarado em FILA_DE_PEDIDOS, com a primeira linha `Ultimo numero usado: 0` (formato em `fila-de-pedidos`). Fila existente: nao recriar.
 8. Varrer o projeto com `auditar-projeto` (fora do padrao e lixo), com previa (pergunta 2). Nada e apagado sem o responsavel ver.
 9. Setup verificavel: registrar FONTE_CONSULTADA, INSTALADO e ATIVO, cada um com a evidencia (com `DNA_ID` quando o projeto usa), e gravar SETUP_PADRAO com o estado factual. Ler arquivo nao comprova plugin ativo. Havendo dado persistente, conferir o backup (`backup-recuperacao`).
-10. Instalar nao mexe no produto. Reforma de modulo (`construir`), banco (`banco-de-dados`), permissao (`seguranca`), desempenho (`desempenho-mobile`) e deploy (`prototipo-real`) sao pedidos proprios, cada um com ficha na fila.
+10. Biblioteca central externa: as skills universais pertencem somente ao repositorio central versionado, nunca sao copiadas para `skills/` ou `.claude/skills/` do projeto consumidor. O AGENTS local guarda identidade, fontes e rotas de consulta para a revisao central instalada, nao replica o conteudo das skills. Antes de remover uma skill local legada, classificar cada regra em universal (migrar ao dono central) ou especifica (documento dono do projeto), conferir links/consumidores, apresentar DE/PARA e preservar a origem ate haver validacao e aceite. Acesso ao repositorio nao comprova instalacao nem carregamento; cliente sem mecanismo de skills segue leitura dirigida por caminhos validos, registrando a limitacao.
+11. Instalar nao mexe no produto. Reforma de modulo (`construir`), banco (`banco-de-dados`), permissao (`seguranca`), desempenho (`desempenho-mobile`) e deploy (`prototipo-real`) sao pedidos proprios, cada um com ficha na fila.
 
 ## Perguntas ao responsavel
 
