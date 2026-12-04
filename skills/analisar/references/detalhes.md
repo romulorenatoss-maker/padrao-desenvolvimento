@@ -36,7 +36,8 @@ Pedido com dados/relacionamentos: antes de criar tabela, coluna ou cadastro, seg
 
 ## Leitura dirigida
 
-- **Revisao unica.** Fixar a ref/revisao do padrao e das fontes no inicio e usar a mesma em toda a execucao, sem misturar versoes. Fonte ja lida so e reutilizada se a revisao continuar valida; nova tarefa confere a revisao, sem reler tudo nem confiar em memoria vaga.
+- **Releitura por lote e retomada.** Antes da primeira escrita de cada lote, ao retomar depois de interrupcao e ao mudar alvo/escopo, reler AGENTS e os trechos determinantes das skills, padroes e documentos donos aplicaveis, mesmo em alteracao so documental. Registrar no pedido/evidencia existente fonte, revisao, secao, criterios que regem a mudanca e limites; marcador de leitura sem confronto real nao comprova cumprimento.
+- **Revisao unica.** Fixar ref/revisao do padrao e das fontes, sem misturar versoes. Dentro do mesmo lote, reutilizar leitura identificada enquanto fonte e escopo permanecem validos; nao reler todo o pacote a cada escrita. Mudou regra, referencia ou candidato: reler o trecho atingido, avaliar impacto e invalidar somente a verificacao dependente. Uma versao nova disponivel segue `atualizar-versao`, sem migracao silenciosa no meio do lote.
 - **Menor fonte suficiente.** Sumario -> modulo -> tela/cadeia/contrato -> codigo/dados/consumidores pertinentes. Ler os trechos, implementacoes e excecoes atingidos; nao confiar so no nome/ID. Nao abrir historico, exemplos ou acervo por rotina.
 - **Leitura pelo pedido.** Correcao fiel: DNA -> trecho vigente no dono -> codigo e consumidores atingidos -> teste que reproduz o defeito. Evolucao: briefing visual, fluxo e padrao tecnico pertinentes. Reconstrucao: guia do modulo e dependencias na revisao de origem conferida ([contratos de projeto e reconstrucao](../../../references/DOCUMENTACAO.md#contratos-de-projeto-e-reconstrucao)).
 - **Padroes locais.** Antes de criar ou modificar, ler nos [padroes locais](../../../references/DOCUMENTACAO.md#padroes-locais-preenchiveis) o trecho do padrao tecnico (linguagem, pastas, nomes, modulo, tipo de arquivo) e do catalogo visual (aparencia/interacao, inclusive efeito indireto). Padrao ausente -> `iniciar-projeto`; sistema a padronizar amplamente -> `auditar-projeto`.
@@ -63,7 +64,6 @@ Descobrir fornecedor, destino, consumidores comprovados/dinamicos e hipoteses po
 Antes de editar/remover capacidade compartilhada, consultar para que, por que e para quem serve no dono e seus [vinculos por DNA](../../../references/DOCUMENTACAO.md#como-escrever-o-documento-da-pagina-telamd-ou-equivalente). Correcao fiel ja autorizada nao exige nova entrevista.
 
 Fonte dona do esquema (estados, auditoria seletiva e cenarios de aceite): [conexoes funcionais e rastreabilidade bidirecional](../../../references/DOCUMENTACAO.md#conexoes-funcionais-e-rastreabilidade-bidirecional); nao duplicar aqui.
-```
 
 ## Paridade e concorrencia
 

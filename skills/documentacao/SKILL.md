@@ -1,14 +1,14 @@
 ---
 name: documentacao
-description: "Use quando mudar comportamento, tela, regra, contrato, dado, acesso ou decisao: gravar no documento dono certo, no mesmo lote, sem nota paralela."
+description: "Use quando escrever ou alterar codigo, visual, dados, documentos, instrucoes, configuracao, teste ou decisao: padronizar e rastrear no dono, sem nota paralela."
 ---
 
 # Documentacao
 
 ## Quando usar
-- Depois de qualquer mudanca aprovada (codigo, tela, regra, dado, permissao, contrato).
+- Toda escrita consultada pela IA, inclusive skill, comentario, asset, manifesto e CI; registrar fatos/estado; depois do aceite, consolidar a decisao aprovada.
 - "Documenta isso", "onde esta escrito isso?", regra dita so no chat.
-- Pedido da fila no estado APROVADO_FALTA_DOCUMENTAR (APROVADO_AUTO ainda nao: esperar o ok do responsavel).
+- Pedido APROVADO_FALTA_DOCUMENTAR. APROVADO_AUTO permite registro factual; promover decisao/peca a padrao e fechar/publicar esperam o ok aplicavel.
 
 ## Consulte antes
 - `DOCUMENTACAO_LOCAL` do AGENTS (sumario do projeto) e o sumario do modulo.
@@ -32,14 +32,15 @@ description: "Use quando mudar comportamento, tela, regra, contrato, dado, acess
 | Arquivo ou identificacao nova | inventario (`mapa-de-linhas`) |
 | Decisao do responsavel | documento dono da regra: o que mudou e o que substitui |
 | Remocao ou transferencia | mesmo documento dono: DE/PARA e consumidores reconciliados |
+| Instrucao, documento, configuracao, teste, texto ou asset | dono tecnico/documental/visual, identidade real e registro de entrega; sem DNA funcional inventado |
 
 3. Escrever a regra VIGENTE. Regra substituida e apagada do documento (o Git guarda). Defeito do codigo nao vira regra. Ideia futura valida fica PREVISTO no dono atual, sem pagina, API ou identificacao ficticia. Documentar o comportamento efetivamente implementado: trabalho incompleto leva estado de implementacao PARCIAL, com fontes e testes; o so planejado nunca e atribuido como implementado.
-4. Gravar no mesmo lote do codigo. Sem documento, o item nao fecha: estado APROVADO_FALTA_DOCUMENTAR (`fila-de-pedidos`).
+4. Gravar fatos e estado no mesmo lote do codigo, sem esperar o fiscal. Consolidar o aprovado apos aceite e voltar ao `fiscal` com o candidato completo, inclusive esse delta documental, antes de `salvar-no-git`; reusar so prova valida. Sem documento, o item nao fecha: APROVADO_FALTA_DOCUMENTAR.
 5. Documento novo so em destino previsto e com entrada no sumario; um por responsabilidade real, nunca por arquivo, funcao, botao ou execucao.
 6. Documento da tela: cabecalho (finalidade, rota, estado PROTOTIPO ou REAL, revisao); um item por funcao no formato da referencia; regra compartilhada tem um dono e os consumidores registram so o uso e o link de volta. `CONTEXTO_CONSOLIDADO: SIM` so depois de reconciliar o recorte, gravado no mesmo lote.
-7. Rastreabilidade: ligar identificacao existente a issue, PR e commit reais (`DNA | repo#issue | repo#PR | commit`); nunca inventar identificacao nem numero.
+7. Aplicar o [contrato comum](../../references/DOCUMENTACAO.md#contrato-comum-de-escrita-e-rastreabilidade) e a [consulta pelo sumario](../../references/DOCUMENTACAO.md#sumario-e-consulta-rapida): cada arquivo/unidade do lote chega ao dono, decisao, diff, commit e PR conforme a etapa; local atual e historico separados, sem ID/SHA inventado.
 8. Migrar texto de AGENTS ou CLAUDE: DE/PARA, destino validado antes de retirar a origem; protecao nao e enfraquecida ao mudar de lugar (`iniciar-projeto`).
-9. Reconciliar vinculos (links, identificacoes, consumidores) do que mudou. Antes de editar ou remover contrato compartilhado, conferir os dois lados e as chamadas reais; busca vazia nao prova ausencia de consumidor.
+9. Reconciliar determinacoes relidas, codigo, documentos finais e consumidores conforme [manutencao do conhecimento](../../references/DOCUMENTACAO.md#manutencao-e-limpeza-do-conhecimento-vigente). Conferir ambos os lados dos contratos; busca vazia nao prova ausencia. Desvio fora da escrita autorizada recebe proposta completa, nunca regra inventada para legitimar defeito.
 10. Proibido: tarefa ou pergunta aberta dentro de documento canonico; PLANO, IMPACTO, SETUP, FINAL, V2, backup, memoria ou certificado paralelo; decisao que so existe no chat.
 
 ## Perguntas ao responsavel
@@ -52,7 +53,8 @@ Tabela do passo 2. Historico de lote: documento de alteracoes do projeto, no mes
 - Documento da tela e de dados descreve o comportamento novo e nao guarda a regra antiga [leitura].
 - Identificacoes do mapa e do inventario existem e batem com o codigo [maquina*].
 - Ponteiros e links citados resolvem [maquina*].
-- Nenhuma decisao existe so no chat ou em memoria [leitura].
+- Toda unidade alterada tem dono/localizador e entrega; sumario chega a decisao/diff/commit/PR da etapa, sem omissao silenciosa [leitura].
+- Nenhuma decisao existe so no chat ou em memoria; fonte/alcance/revisao e resultado sao recuperaveis sem expor dado privado [leitura].
 - Nenhum documento novo fora de destino previsto, e todo documento novo esta no sumario [maquina*].
 
 [maquina*] = verificador declarado pelo projeto (por exemplo conferencia de lote); sem ele, leitura.

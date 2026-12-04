@@ -60,15 +60,15 @@ Gravar so o fato ocorrido. ANALISADO nao diz que o sistema esta corrigido. O val
 
 ## AGENTS.md minimo
 
-AGENTS = identidade + indice.
+AGENTS = identidade + comportamentos essenciais de entrada/fechamento + indice.
 
-- Preservar as duas regras de entrada do modelo: consulta obrigatoria da skill vigente e do documento dono antes de escrever; pedido claro e autorizado termina com execucao verificada ou impedimento concreto.
+- Preservar diretamente no AGENTS os blocos do modelo INICIO E RETOMADA, O PLANO OU RESUMO, RASTREABILIDADE e FECHAMENTO: releitura das determinacoes aplicaveis, respeito ao alcance/trabalho alheio, execucao verificada e conferencia do candidato final antes do commit, rastreabilidade de toda escrita e prova das decisoes ate o marco exigido. Nao mover esses gatilhos para uma referencia que a IA possa deixar de abrir.
 - Ao adotar em projeto existente, atualizar apenas a entrada autorizada, sem substituir protecoes locais nem copiar a skill.
 
 - Identidade: nome, repositorio, branch, pasta, ambiente, referencia publica do banco (nunca chave), deploy, sumario local, protecoes locais curtas, repositorio/ref/entrada do padrao, versao conferida, SETUP_PADRAO.
 - Indice: tabela "Vai fazer | Abra a skill | Depois", copiada do modelo da versao instalada, sem acrescentar nem tirar linha; a primeira e a da fila.
 - Campos de apontamento: FILA_DE_PEDIDOS, PADRAO_TECNICO, PADRAO_VISUAL, VERIFICADORES (caminho real ou `AUSENTE`).
-- Fica fora: texto de regra do padrao, contagem de skills, comando de instalacao, regra de negocio, historico de autorizacao. Regra local longa mora no documento de governanca; o AGENTS traz uma linha com o caminho.
+- Fica fora: copia extensa dos procedimentos das skills, contagem, instalacao, regra de negocio e historico de autorizacao. Os comportamentos obrigatorios do modelo ficam na entrada; detalhes e regra local longa ficam nos donos apontados, sem enfraquecer protecoes.
 - Nao gravar placeholder nem exemplo como fato.
 
 ## CLAUDE.md ponte

@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 from scripts.validate_standard import validate
+from scripts.validate_pr_traceability import validate_pull_request
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -91,6 +92,96 @@ class DistributionTests(unittest.TestCase):
         shutil.copytree(self.root / "skills/leveza", self.root / "skills/sem-linha")
         self.edit("skills/sem-linha/SKILL.md", "name: leveza", "name: sem-linha")
         self.assertTrue(any("indice divergente da pasta skills" in error for error in self.problems()))
+
+    def test_startup_cannot_be_moved_out_of_agents_or_routed_to_another_skill(self):
+        self.assert_reports([
+            ("templates/AGENTS.md", "INICIO E RETOMADA:", "Nota opcional:",
+             "bloco direto de inicio e retomada incompleto"),
+            ("AGENTS.md", "No inicio de cada lote e retomada", "Quando lembrar",
+             "comportamentos diretos de inicio/fechamento ausentes"),
+            ("skills/analisar/SKILL.md", "references/detalhes.md#leitura-dirigida)",
+             "references/detalhes.md)", "ponte de conferencia ausente em Passos"),
+            ("skills/analisar/references/detalhes.md", "## Leitura dirigida", "## Consulta opcional",
+             "contrato local ausente: Leitura dirigida"),
+        ])
+        path = self.root / "templates/AGENTS.md"
+        original = path.read_text(encoding="utf-8")
+        start = next(line for line in original.splitlines() if line.startswith("| Comecar qualquer tarefa"))
+        version = next(line for line in original.splitlines() if line.startswith("| Versao do padrao"))
+        # Mantem todas as skills, sem duplicacao, mas desvia a tarefa para a skill errada.
+        changed = original.replace(start, start.replace("| analisar |", "| atualizar-versao |"))
+        changed = changed.replace(version, version.replace("| atualizar-versao |", "| analisar |"))
+        try:
+            path.write_text(changed, encoding="utf-8")
+            self.assertIn("templates/AGENTS.md: inicio de tarefa deve encaminhar para analisar", self.problems())
+            self.assertFalse(any("indice divergente" in error for error in self.problems()))
+        finally:
+            path.write_text(original, encoding="utf-8")
+
+    def test_final_documentation_must_return_to_fiscal_inside_closure(self):
+        path = self.root / "templates/AGENTS.md"
+        original = path.read_text(encoding="utf-8")
+        final_review = " -> fiscal (reconferir o candidato final, inclusive delta documental; reutilizar so prova valida)"
+        self.assertIn(final_review, original)
+        without = original.replace(final_review, "")
+        # O primeiro fiscal continua presente em todos os casos negativos.
+        cases = {
+            "sem fiscal final": without,
+            "fiscal depois do salvamento": without.replace(" -> salvar-no-git", " -> salvar-no-git" + final_review),
+            "ponte fora do fechamento": without + "\n\nNota: -> documentacao" + final_review + " -> salvar-no-git\n",
+        }
+        try:
+            for label, candidate in cases.items():
+                with self.subTest(case=label):
+                    path.write_text(candidate, encoding="utf-8")
+                    self.assertIn("templates/AGENTS.md: fechamento exige documentacao -> fiscal -> salvar-no-git",
+                                  self.problems())
+        finally:
+            path.write_text(original, encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+
+    def test_final_review_links_belong_to_the_stage_that_uses_them(self):
+        routes = (
+            ("skills/fiscal/references/lista.md", "Conferencia obrigatoria do fiscal",
+             "../../analisar/references/detalhes.md#leitura-dirigida"),
+            ("skills/fiscal/references/lista.md", "Conferencia obrigatoria do fiscal",
+             "../../../references/DOCUMENTACAO.md#manutencao-e-limpeza-do-conhecimento-vigente"),
+            ("skills/salvar-no-git/references/detalhes.md", "Commit seletivo",
+             "../../fiscal/references/lista.md#conferencia-obrigatoria-do-fiscal"),
+        )
+        for relative, section, target in routes:
+            expected = f"{relative}: ponte de conferencia ausente em {section}: {target}"
+            self.assert_reports([(relative, target + ")", target.partition("#")[0] + ")", expected)])
+            path = self.root / relative
+            original = path.read_text(encoding="utf-8")
+            line = next(line for line in original.splitlines(True) if f"]({target})" in line)
+            try:
+                path.write_text(original.replace(line, "") + "\n## Nota fora da etapa\n\n" + line,
+                                encoding="utf-8")
+                self.assertIn(expected, self.problems())
+            finally:
+                path.write_text(original, encoding="utf-8")
+        self.assert_reports([
+            ("references/DOCUMENTACAO.md", "## Manutencao e limpeza do conhecimento vigente",
+             "## Outra secao", "contrato local ausente: Manutencao e limpeza do conhecimento vigente"),
+            ("skills/salvar-no-git/references/detalhes.md", "## Commit seletivo", "## Outra secao",
+             "contrato local ausente: Commit seletivo"),
+        ])
+        self.assertEqual(self.problems(), [])
+
+    def test_offline_identity_protocol_and_platform_contracts_are_distributed(self):
+        owner = "skills/desempenho-mobile/references/offline-atualizacao.md"
+        cases = [(owner, "## " + title, "## Secao removida", "contrato mobile ausente: " + title)
+                 for title in ("Autenticacao e autorizacao sem internet", "Recibos, conflitos e atribuicao",
+                               "Volume e recuperacao da fila", "Perfil por destino")]
+        cases.extend([
+            ("skills/desempenho-mobile/references/medicao-aceite.md", "### Autenticacao offline",
+             "### Secao removida", "contrato mobile ausente: Autenticacao offline"),
+            ("templates/PADRAO_TECNICO.md", "### Matriz por destino", "### Secao removida",
+             "contrato mobile ausente: Matriz por destino"),
+        ])
+        self.assert_reports(cases)
+        self.assertEqual(self.problems(), [])
 
     def test_setup_and_visual_routes_must_point_to_exact_sections(self):
         other = "](../skills/interface/references/detalhes.md"
@@ -834,6 +925,53 @@ class DistributionTests(unittest.TestCase):
                     path.write_text(original, encoding="utf-8")
         self.assertEqual(validate(self.root), [])
 
+    def test_traceability_contracts_cannot_disappear(self):
+        cases = [
+            ("references/DOCUMENTACAO.md", "## Contrato comum de escrita e rastreabilidade"),
+            ("references/DOCUMENTACAO.md", "## Sumario e consulta rapida"),
+            ("skills/fiscal/references/lista.md", "## Varredura de rastreabilidade e decisoes"),
+            ("skills/fila-de-pedidos/references/detalhes.md", "## Proveniencia das decisoes e retencao"),
+            ("skills/salvar-no-git/references/detalhes.md", "## Conferencia por etapa"),
+        ]
+        self.assert_reports([(path, title, "## Fonte retirada", "contrato local ausente: " + title[3:])
+                             for path, title in cases])
+        self.assert_reports([("templates/AGENTS.md", "RASTREABILIDADE:", "Nota opcional:",
+                              "bloco direto de rastreabilidade incompleto")])
+
+    def test_traceability_review_routes_stay_in_the_owner_step(self):
+        cases = [
+            ("skills/documentacao/SKILL.md", "../../references/DOCUMENTACAO.md#contrato-comum-de-escrita-e-rastreabilidade"),
+            ("skills/fiscal/SKILL.md", "references/lista.md#varredura-de-rastreabilidade-e-decisoes"),
+            ("skills/fiscal/references/lista.md", "../../fila-de-pedidos/references/detalhes.md#proveniencia-das-decisoes-e-retencao"),
+            ("skills/fiscal/references/lista.md", "../../salvar-no-git/references/detalhes.md#conferencia-por-etapa"),
+            ("skills/salvar-no-git/SKILL.md", "references/detalhes.md#conferencia-por-etapa"),
+        ]
+        for relative, target in cases:
+            with self.subTest(relative=relative, target=target):
+                path = self.root / relative
+                original = path.read_text(encoding="utf-8")
+                try:
+                    # Deixar o mesmo link em outra secao nao satisfaz o passo obrigatorio.
+                    changed = original.replace(f"]({target})", f"]({target.split('#')[0]})")
+                    path.write_text(changed + f"\n## Link deslocado\n[fonte]({target})\n", encoding="utf-8")
+                    self.assertTrue(any("ponte de conferencia ausente" in error and target in error
+                                        for error in validate(self.root)))
+                finally:
+                    path.write_text(original, encoding="utf-8")
+
+    def test_traceability_common_fields_cannot_be_moved_out_of_contract(self):
+        path = self.root / "references/DOCUMENTACAO.md"
+        original = path.read_text(encoding="utf-8")
+        for field in ("Identidade e dono", "Finalidade e regra", "Localizacao", "Estado e proveniencia", "Alteracao e prova"):
+            with self.subTest(field=field):
+                try:
+                    row = next(line for line in original.splitlines() if line.startswith(f"| {field} |"))
+                    path.write_text(original.replace(row + "\n", "") + "\n" + row + "\n", encoding="utf-8")
+                    self.assertIn(f"references/DOCUMENTACAO.md: campo comum de rastreabilidade ausente: {field}",
+                                  validate(self.root))
+                finally:
+                    path.write_text(original, encoding="utf-8")
+
     def test_system_theme_contract_requires_reuse_and_scoped_exception_review(self):
         for path, signals in {
             "skills/interface/references/detalhes.md": (
@@ -901,6 +1039,157 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(bad.returncode, 2, bad.stdout + bad.stderr)
         after = {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
+
+
+class PullRequestTraceabilityTests(unittest.TestCase):
+    BASE = "a" * 40
+    HEAD = "b" * 40
+
+    def request(self, draft=False):
+        # Fixture ficticia; os IDs/SHAs nao alegam existir no repositorio real.
+        body = f"""## Objetivo e resultado
+Correcao documental.
+## Issues relacionadas
+- Relaciona #17
+## Rastreabilidade
+- DNA_IDs existentes: SEM_DNA_FUNCIONAL: manutencao de instrucoes
+- Documentos donos e links: references/DOCUMENTACAO.md#sumario-e-consulta-rapida
+- Base e head conferidos: BASE={self.BASE}; HEAD={self.HEAD}
+- Diff e cobertura: diff da PR entre revisoes declaradas; dois documentos mapeados no registro da entrega
+- Decisoes e aprovacoes: PENDENTE: aceite do resultado; fonte protegida no pedido 17
+## Evidências
+- Testes executados e resultados: NAO_EXECUTADO: execucao ainda pendente no draft
+- Etapa e pendencias: revisao documental; integracao pendente
+"""
+        return {"body": body, "draft": draft, "base": {"sha": self.BASE}, "head": {"sha": self.HEAD}}
+
+    def test_valid_factual_pending_fields_pass_syntax_without_certifying_acceptance(self):
+        self.assertEqual(validate_pull_request(self.request(draft=True)), [])
+
+    def test_blank_dna_cannot_consume_next_field(self):
+        pr = self.request()
+        pr["body"] = pr["body"].replace("SEM_DNA_FUNCIONAL: manutencao de instrucoes", "\n- Estado: CONFIRMADO")
+        self.assertIn("Campo vazio ou placeholder: DNA_IDs existentes", validate_pull_request(pr))
+
+    def test_each_required_field_rejects_blank_or_placeholder(self):
+        for label in ("DNA_IDs existentes", "Documentos donos e links", "Base e head conferidos",
+                      "Diff e cobertura", "Decisoes e aprovacoes", "Testes executados e resultados", "Etapa e pendencias"):
+            for value in ("", " ", "N/A", "...", "<preencher>"):
+                with self.subTest(label=label, value=value):
+                    pr = self.request()
+                    pr["body"] = re.sub(r"(?m)^- " + re.escape(label) + r":[^\n]*$",
+                                        "- " + label + ": " + value, pr["body"])
+                    self.assertIn(f"Campo vazio ou placeholder: {label}", validate_pull_request(pr))
+
+    def test_fields_in_wrong_section_comments_or_examples_do_not_count(self):
+        line = "- Documentos donos e links: references/DOCUMENTACAO.md#sumario-e-consulta-rapida"
+        for disguise in ("<!-- " + line + " -->", "```text\n" + line + "\n```", "~~~\n" + line + "\n~~~",
+                         "> " + line, "## Outra secao\n" + line):
+            with self.subTest(disguise=disguise):
+                pr = self.request()
+                pr["body"] = pr["body"].replace(line, "") + "\n" + disguise
+                self.assertTrue(any("Campo ausente ou duplicado" in error and "Documentos donos" in error
+                                    for error in validate_pull_request(pr)))
+
+    def test_duplicate_field_or_section_is_rejected(self):
+        for text, expected in (("- Diff e cobertura: outra revisao\n", "Campo ausente ou duplicado"),
+                               ("## Rastreabilidade\n", "Secao duplicada")):
+            with self.subTest(text=text):
+                pr = self.request()
+                pr["body"] = pr["body"].replace("## Evidências", text + "## Evidências")
+                self.assertTrue(any(expected in error for error in validate_pull_request(pr)))
+
+    def test_issue_reference_must_be_in_its_section_and_visible(self):
+        for replacement in ("<!-- Relaciona #17 -->", "Relaciona #<numero>", "Relaciona https://github.com/test/repo/pull/17"):
+            with self.subTest(replacement=replacement):
+                pr = self.request()
+                pr["body"] = pr["body"].replace("Relaciona #17", replacement) + "\nIssue citada so aqui: #17\n"
+                self.assertTrue(any("Relacione uma issue" in error for error in validate_pull_request(pr)))
+        pr = self.request()
+        pr["body"] = pr["body"].replace("#17", "https://github.com/test/repo/issues/17")
+        self.assertEqual(validate_pull_request(pr), [])
+
+    def test_dna_state_requires_reason_and_pending_requires_draft(self):
+        for value in ("SEM_DNA_FUNCIONAL", "SEM_DNA_FUNCIONAL: ...", "DNA_PENDENTE: <motivo>"):
+            with self.subTest(value=value):
+                pr = self.request(draft=True)
+                pr["body"] = pr["body"].replace("SEM_DNA_FUNCIONAL: manutencao de instrucoes", value)
+                self.assertTrue(any("exige justificativa" in error for error in validate_pull_request(pr)))
+        pr = self.request(draft=True)
+        pr["body"] = pr["body"].replace("SEM_DNA_FUNCIONAL: manutencao de instrucoes", "DNA_PENDENTE: dono em conciliacao")
+        self.assertEqual(validate_pull_request(pr), [])
+        pr["draft"] = False
+        self.assertTrue(any("DNA_PENDENTE so em draft" in error for error in validate_pull_request(pr)))
+
+    def test_pending_dna_cannot_hide_in_markup_list_or_parallel_state(self):
+        for value in ("**DNA_PENDENTE**: falta identificar", "_DNA_PENDENTE_: falta identificar",
+                      "capacidade.real; DNA_PENDENTE: falta outra", "dna_pendente: falta identificar"):
+            with self.subTest(value=value):
+                pr = self.request()
+                pr["body"] = pr["body"].replace("SEM_DNA_FUNCIONAL: manutencao de instrucoes", value)
+                self.assertTrue(any("DNA_PENDENTE so em draft" in error for error in validate_pull_request(pr)))
+        pr = self.request()
+        pr["body"] = pr["body"].replace("## Evidências", "- Estado: DNA_PENDENTE\n## Evidências")
+        self.assertTrue(any("Estado separado" in error for error in validate_pull_request(pr)))
+
+    def test_workflow_rechecks_draft_transitions(self):
+        workflow = (ROOT / ".github/workflows/pr-rastreabilidade.yml").read_text(encoding="utf-8")
+        events = re.search(r"types: \[([^\]]+)\]", workflow)
+        self.assertIsNotNone(events)
+        declared = {item.strip() for item in events[1].split(",")}
+        self.assertTrue({"ready_for_review", "converted_to_draft", "synchronize", "edited"} <= declared)
+
+    def test_unexplained_pending_or_not_applicable_is_rejected(self):
+        for state in ("NAO_EXECUTADO", "NAO_EXECUTADO:", "PENDENTE: ...", "NAO_SE_APLICA: <motivo>",
+                      "**NAO_EXECUTADO**", "`NAO_EXECUTADO`", "_NAO_EXECUTADO_:", "__PENDENTE__"):
+            with self.subTest(state=state):
+                pr = self.request(draft=True)
+                pr["body"] = pr["body"].replace("NAO_EXECUTADO: execucao ainda pendente no draft", state)
+                self.assertTrue(any("Estado sem motivo" in error for error in validate_pull_request(pr)))
+
+        for state in ("**NAO_EXECUTADO**: ambiente indisponivel", "`NAO_EXECUTADO`: ambiente indisponivel",
+                      "_NAO_EXECUTADO_: ambiente indisponivel"):
+            with self.subTest(explained=state):
+                pr = self.request(draft=True)
+                pr["body"] = pr["body"].replace("NAO_EXECUTADO: execucao ainda pendente no draft", state)
+                self.assertEqual(validate_pull_request(pr), [])
+
+    def test_changed_base_or_head_invalidates_recorded_revision(self):
+        for side in ("base", "head"):
+            with self.subTest(side=side):
+                pr = self.request()
+                pr[side]["sha"] = "c" * 40
+                self.assertTrue(any(f"Revisao {side} divergente" in error for error in validate_pull_request(pr)))
+                pr.pop(side)
+                self.assertTrue(any(f"Revisao {side} indisponivel" in error for error in validate_pull_request(pr)))
+
+    def test_template_stays_unfinished_until_populated(self):
+        pr = self.request(draft=True)
+        pr["body"] = (ROOT / ".github/pull_request_template.md").read_text(encoding="utf-8")
+        errors = validate_pull_request(pr)
+        self.assertIn("Campo vazio ou placeholder: DNA_IDs existentes", errors)
+        self.assertIn("Campo vazio ou placeholder: Decisoes e aprovacoes", errors)
+        self.assertTrue(any("Relacione uma issue" in error for error in errors))
+
+    def test_command_line_reads_event_and_exits_nonzero_on_invalid_body(self):
+        import os
+        with tempfile.TemporaryDirectory() as directory:
+            event_path = Path(directory) / "event.json"
+            env = {**os.environ, "GITHUB_EVENT_PATH": str(event_path)}
+            for valid in (True, False):
+                with self.subTest(valid=valid):
+                    pr = self.request(draft=True)
+                    if not valid:
+                        pr["body"] = ""
+                    event_path.write_text(json.dumps({"pull_request": pr}), encoding="utf-8")
+                    result = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/validate_pr_traceability.py")],
+                                            env=env, capture_output=True, text=True, timeout=10)
+                    self.assertEqual(result.returncode, 0 if valid else 1, result.stdout + result.stderr)
+            event_path.write_text("{}", encoding="utf-8")
+            result = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/validate_pr_traceability.py")],
+                                    env=env, capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 1)
+
 
 
 if __name__ == "__main__":

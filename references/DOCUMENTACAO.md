@@ -2,10 +2,43 @@
 
 A skill dona e `documentacao`. Descobrir destinos canonicos antes de criar. Preservar nomes/IDs/vinculos corretos; fallback so quando nao existir equivalente. Sumario aponta, documento dono explica; nao copiar narrativa em cada consumidor.
 
+Consulta: [contrato comum](#contrato-comum-de-escrita-e-rastreabilidade) · [sumario rapido](#sumario-e-consulta-rapida) · [destinos](#fallback-para-projeto-sem-documentacao-adequada) · [codigo e linhas](#identificacao-e-documentacao-interna-do-codigo) · [tela e aba](#como-escrever-o-documento-da-pagina-telamd-ou-equivalente) · [entregas e historico](#rastreabilidade-dna-issue-pr-e-commit) · [conexoes](#conexoes-funcionais-e-rastreabilidade-bidirecional) · [manutencao](#manutencao-e-limpeza-do-conhecimento-vigente).
+
+## Contrato comum de escrita e rastreabilidade
+
+Aplicar a toda escrita mantida ou consultada pela IA: instrucoes/skills/AGENTS, documentacao, codigo e comentarios, textos/traducoes, visual/assets, testes, configuracao/manifests/CI, contratos, SQL/migrations e registros de pedido, decisao e entrega. Cada trecho alterado deve chegar a uma responsabilidade e a uma origem verificavel. Fonte externa ou pacote importado conserva formato/licenca; registrar origem/revisao no dono, sem reformatar terceiros por rotina. Reutilizar formatos/IDs do projeto; campos abaixo sao informacao obrigatoria quando aplicavel, nao um cabecalho identico para linguagens e artefatos diferentes.
+
+| Campo comum | O que precisa ser encontravel |
+|---|---|
+| Identidade e dono | ID existente da capacidade, peca, contrato ou documento/secao; dono canonico e alcance. Sem DNA funcional, usar caminho + ancora, simbolo, chave ou nome real, com SEM_DNA_FUNCIONAL justificado no registro de entrega. |
+| Finalidade e regra | Resumo curto do que faz/define e para quem; regra vigente completa no dono e links dos consumidores, sem copia da especificacao. |
+| Localizacao | Caminho e simbolo/secao atuais; linhas calculadas na consulta. Historico usa repositorio + SHA confirmado + caminho naquela revisao e trecho pertinente. |
+| Estado e proveniencia | Proposto/decidido, implementado, verificado e aceito separados; fonte da decisao, autor/decisor, momento e alcance comprovados. Desconhecido fica explicito. |
+| Alteracao e prova | Pedido/entrega, motivo conhecido, candidato/revisao, comparacao, verificacao e vinculos reais de issue/PR/commit por etapa. Registro de execucao aponta para a regra, nao a redefine. |
+
+Uma linha de codigo pertence a uma unidade identificada pelo `mapa-de-linhas`; um paragrafo pertence a uma secao dona; uma aba/botao pertence ao mapa da tela e a sua capacidade; um valor visual referencia o token/peca dono. Nao criar DNA, comentario ou documento por linha, margem ou decoracao. JSON e formatos sem comentarios usam chaves/caminhos e o dono externo, preservando sintaxe e schemas. Asset/binario usa nome/identidade, origem/revisao ou hash, gerador quando houver e consumidores, sem faixa ficticia. Gerados/dependencias apontam para fonte/lockfile/gerador; nao editar o derivado para simular rastreabilidade.
+
+Perguntas/tarefas abertas e respostas originais seguem a fila privada; decisoes vigentes e entregas guardam apenas a proveniencia necessaria, conforme [decisoes e retencao](../skills/fila-de-pedidos/references/detalhes.md#proveniencia-das-decisoes-e-retencao). Nunca copiar secrets, dados pessoais ou conversa privada para Git/PR. Referencia restrita continua restrita; falta de acesso e limite declarado, nao prova inventada.
+
+## Sumario e consulta rapida
+
+Usar o sumario existente como entrada unica. Ele liga padroes tecnico/visual/documental, modulos/capacidades e o historico de entregas; o sumario do modulo liga os donos. No dono, cada item tem ancora e ligacao ao codigo/mapa, consumidores e registro de entrega. Meta de navegacao: localizar o dono pelo rotulo/rota/ID em uma busca ou ate dois saltos pelo indice; detalhes e historia sao abertos sob demanda. Conferir esse percurso, sem alegar tempo de resposta medido por existir a tabela.
+
+| Busca | Percurso que precisa resolver |
+|---|---|
+| Tela, aba, botao, regra ou dado | Sumario -> dono/item -> DNA/peca/contrato -> fonte atual e consumidores. |
+| Quando e por que mudou | Item -> registro da entrega -> decisao/evidencia -> PR, commits e diff com revisoes declaradas. |
+| Pedido, PR ou commit conhecido | Historico/PR ou busca do identificador qualificado -> itens/donos atingidos -> fontes e testes. |
+| Codigo movido ou removido | Identidade ou caminho antigo -> DE/PARA/retirada no historico -> sucessor ou fonte anterior no SHA comprovado. |
+
+O indice lista termos/rotulos reais, identidades e links; cada regra e cada registro historico tem um dono. Nao copiar todos os commits em cada tela nem criar mapa paralelo. Quando a mesma entrega atingir muitos itens, cada item aponta para a mesma secao de entrega e esta lista seu alcance; repetir somente o vinculo. Uma mudanca interna sem nova regra atualiza o vinculo/estado necessario, sem narrativa artificial. Criacao, remocao ou renomeacao reconcilia ancoras e links no mesmo lote. ID retirado nao e reutilizado para outro significado; historico preserva a retirada sem manter a regra removida como vigente.
+
+Cobrir todos os arquivos e unidades do lote, inclusive documentos, assets, configuracao, testes, novos, removidos e renomeados. Distinguir o lote completo do legado ainda nao conciliado; descoberta de lacuna fora do alcance vira encaminhamento, nao falsa cobertura global. Usar mapa/busca existentes e leitura por recorte; nenhum cadastro manual por linha nem releitura integral do repositorio a cada ajuste. O [fiscal reconcilia a cobertura](../skills/fiscal/references/lista.md#varredura-de-rastreabilidade-e-decisoes) com a lista real de alteracoes.
+
 ## Fallback para projeto sem documentacao adequada
 | Necessidade real | Destino padrao | Conteudo minimo |
 |---|---|---|
-| Entrada geral | `docs/SUMARIO.md` | Finalidade/stack em resumo, modulos reais e links para donos; sem catalogo de skills central. |
+| Entrada geral | `docs/SUMARIO.md` | Finalidade/stack em resumo, modulos, padroes, donos e historico de entregas pela consulta rapida acima; sem catalogo de skills central. |
 | Entrada do modulo | `docs/modulos/<modulo>/SUMARIO.md` | Capacidades, telas, dados, contratos e consumidores existentes; somente links que resolvem. |
 | Briefing visual | `docs/architecture/BRIEFING_DESIGN.md` | Decisoes visuais aprovadas e referencias aos tokens/componentes; consultar antes de criar/alterar UI. |
 | Catalogo de interface | `docs/architecture/componentes/sistema.padrao_visual.md` | Pecas com ID, revisao, contrato de aparencia/comportamento, variantes desktop/mobile, implementacao, consumidores e excecoes. Reutilizar catalogo/briefing equivalente; modelo central abaixo. |
@@ -100,6 +133,8 @@ EVIDENCIAS E LIMITES POR AMBIENTE:
 
 Codigo escrito a mao identifica arquivo, modulo dono, finalidade curta e documento canonico existente no cabecalho. Reutilizar metadados/convenções exigidos pelo projeto; na falta deles, usar `ARQUIVO_ID: arquivo:<caminho relativo>`, `MODULO_DONO: <modulo>`, `FINALIDADE: <uma frase>` e `DOCUMENTO_CANONICO: <caminho/ancora que resolve>`. Nao escrever placeholders como se fossem cadastro pronto, nem repetir a especificacao de negocio no cabecalho.
 
+A localizacao historica segue [rastreabilidade de entregas](#rastreabilidade-dna-issue-pr-e-commit); numero de linha atual nao e identidade permanente.
+
 DNA fica imediatamente junto da unidade funcional que identifica (funcao, acao, handler ou entrada publica), nao apenas no topo do arquivo. Usar `DNA_ID` e a identidade estavel do mapa dono; auxiliares usam `DNA_AUX` quando a convencao local exigir. Exemplo ilustrativo de marcador: `/* DNA_ID: producao.transferencia.liberar::js.confirmarTransferencia */`. O mapa/dono define a identidade antes de introduzi-la; nao fabricar DNA para cada linha, variavel ou elemento decorativo, nem reduzir a granularidade nominal ja exigida pelo projeto.
 
 Extracao conserva o DNA da mesma capacidade, atualiza caminho/simbolo nos mapas e aponta consumidores ao novo destino; nao trocar ID por renomear arquivo nem duplicar identidade entre implementacoes concorrentes. Copias aprovadas de prototipo seguem o contrato de prototipo-real e distinguem plano/revisao sem virar outra capacidade. Remocao confere finalidade, chamadores estaticos/dinamicos, assets, contratos, testes e documentos antes de retirar referencias exclusivas. DNA ajuda localizar, mas nao prova desuso sozinho.
@@ -114,7 +149,11 @@ Retirar duplicacao somente depois de conferir dono, equivalencia, referencias e 
 
 No fechamento, requisito/DNA -> dono -> fonte/contrato/RPC/dado -> consumidores/testes, e inverso, deve concordar no alcance. O fiscal independente confere o candidato exato e a limpeza prevista; nao aceita somente a declaracao de que o executor seguiu o manual. Conferencia documental nao certifica funcao, pixels ou deploy; `verificar` define a evidencia por efeito. Uma regra escrita nao instala nem substitui uma guarda executavel.
 
-O executor documenta ao alterar, sem esperar o fiscal. Quando houver registro temporario do lote, reutilizar o instrumento existente: caminhos/simbolos alterados, DNAs e donos documentais, estado da conciliacao e pendencias; nao copiar regras para ele. O fiscal confronta esse registro com o diff real, inclusive omissoes e consumidores atingidos, aponta divergencias ao executor e reconfere a correcao. So altera documentacao com autorizacao e propriedade dos caminhos; seu delta recebe revisao independente. Ao encerrar, retirar o temporario pelo fluxo autorizado, depois dos checks/recibos exigidos; preservar evidencia no dono/Git. Em interrupcao ou falha, manter o aberto para retomar. Manifest usado pela guarda e recibo obrigatorio seguem seu ciclo local, sem apagamento antecipado ou certificado paralelo.
+Reconciliar as determinacoes consultadas pela [leitura dirigida](../skills/analisar/references/detalhes.md#leitura-dirigida) com o resultado. Separar documento desatualizado, implementacao divergente e decisao ainda desconhecida; nao escolher o codigo como regra so porque existe. Atualizacao factual e correcao ja autorizadas seguem; conflito sem fonte suficiente bloqueia somente o trecho dependente. Defeito nao vira novo padrao. Para divergencias visuais/documentais, usar a [proposta completa](../skills/medir-tela/references/detalhes.md#conferencia-integral-em-cada-passagem), no pedido existente, e corrigir o autorizado com seus consumidores.
+
+O executor documenta ao alterar, sem esperar o fiscal: fatos da candidata nao significam aprovacao. Depois do aceite, consolidar a decisao no dono e submeter o candidato final, incluindo esse delta, ao fiscal antes do commit. Reutilizar testes cuja evidencia continua valida; nova regra, mudanca de comportamento ou de alcance exige a verificacao/decisao pertinente. Registrar fielmente uma decisao ja aprovada nao exige pedir a mesma autorizacao outra vez. O indice a commitar deve corresponder ao conteudo conferido; alteracao posterior invalida a parte atingida do laudo.
+
+Quando houver registro temporario do lote, reutilizar o instrumento existente: caminhos/simbolos alterados, DNAs e donos documentais, estado da conciliacao e pendencias; nao copiar regras para ele. O fiscal independente nao escreve codigo nem documento: confronta o registro com o diff, aponta divergencias ao executor e reconfere. O executor responsavel corrige com autorizacao e propriedade dos caminhos; seu delta recebe revisao independente. Ao encerrar, retirar o temporario pelo fluxo autorizado, depois dos checks/recibos exigidos; preservar evidencia no dono/Git. Em interrupcao ou falha, manter o aberto para retomar. Manifest usado pela guarda e recibo obrigatorio seguem seu ciclo local, sem apagamento antecipado ou certificado paralelo.
 
 ## Como escrever o documento da pagina (TELA.md ou equivalente)
 
@@ -152,7 +191,7 @@ REGRA DONA: <link + ancora do contrato/componente; regra local fica aqui>
 CONEXOES: <DNA | recebe de/fornece a/compartilha | dono/ancora | o que usa e por que | efeito de mudar/remover>
 DETALHE: <regra particular, condicoes/estados/excecoes; arquivos/simbolos, action/contrato/dados pertinentes>
 DECISAO/EVIDENCIA: <fonte da finalidade/aprovacao; revisao, verificacao e limites>
-RASTREABILIDADE (quando existente): <repositorio, links de issue/PR e commit da entrega>
+RASTREABILIDADE: <link ao registro de entrega/decisao, identidade e fontes atuais; issue/PR/commit/diff reais ou estado da etapa>
 ```
 
 O bloco e um modelo de escrita, nao um formulario a repetir vazio: omitir campos NAO_SE_APLICA, integrar secoes/tabelas equivalentes existentes e tornar desconhecidos relevantes explicitos. Nao publicar placeholders como documentacao pronta. Mostrar condicoes exatas quando alteram comportamento; duas linhas resumem, nao substituem detalhes necessarios. As mesmas regras nao sao copiadas para cada item: usar link ao dono e registrar somente a aplicacao particular na pagina.
@@ -183,11 +222,26 @@ Registrar tambem a revisao e o alcance da reconciliacao, partes inacessiveis e l
 
 ## Rastreabilidade DNA, issue, PR e commit
 
-No item/secao do documento dono, associar os IDs existentes aos links completos de issue e PR do repositorio correto e ao commit conferido. DNA identifica a capacidade/elemento estavel; issue identifica tarefa; PR identifica entrega. Nunca substituir/sufixar o DNA com o numero GitHub, inventar identificador para preencher campo ou usar numero solto sem repositorio. Uma issue/PR pode atingir varios DNAs e um DNA pode ter varias entregas; nao exigir correspondencia um-para-um.
+DNA identifica a capacidade estavel; pedido/issue identifica trabalho; commit registra uma revisao; diff compara revisoes declaradas; PR reune a proposta e a revisao da integracao. Usar IDs existentes e links qualificados pelo repositorio correto. Nao sufixar DNA com numero de ticket, prever numero/SHA ou exigir relacao um-para-um. Sem DNA funcional, conservar identidade documental/tecnica real. Issue/PR sao obrigatorias quando o fluxo do projeto as exige; NAO_SE_APLICA precisa do motivo, nunca serve para dispensar exigencia declarada.
 
-Reutilizar campo/tabela/registro de lote existente. Se precisar de formato, usar uma linha curta por entrega: `DNA existente | owner/repo#issue (link) | owner/repo#PR (link) | commit conferido`. Antes de a PR/commit existirem, omitir o campo ou indicar ainda nao criado no registro de trabalho; nao prever numeros/SHA. Issue e PR tambem apontam para os DNAs e documentos pertinentes. O mapa/sumario atual aponta ao dono; nao criar arquivo de mapa paralelo, cadastro universal ou copia manual em cada consumidor.
+Reutilizar a secao da entrega no historico existente como ponto de encontro, com ancora estavel (pedido/versao ja existentes) e links de ida/volta para os donos atingidos. O item atual aponta a essa secao; Git/PR permitem recuperar entregas anteriores. Registrar uma vez por marco util, com conteudo enxuto:
 
-Consulta rapida: mapa/DNA -> decisao vigente no dono -> issue/PR/commit quando a tarefa/evidencia exigir -> codigo/consumidores atingidos. Ticket antigo nao reativa regra superada e PR/issue fechada nao comprova deploy ou funcionamento. Manter conhecimento vigente completo no TELA.md/equivalente; o Git e o GitHub preservam historia de entregas, sem acumular alternativas antigas no item ativo. Vinculos dos consumidores continuam bidirecionais e sem especificacao duplicada.
+| Registro da entrega | Conteudo necessario |
+|---|---|
+| Alcance | Pedido, IDs/documentos/ancoras e caminhos/unidades afetados; finalidade/motivo conhecido; DE/PARA quando houver. |
+| Decisoes | Fonte/decisor/momento/alcance/revisao e resultado, distinguindo autorizacao, definicao e aceite; original protegido recuperavel quando exigido, sem publicar conversa privada. |
+| Revisoes e diff | Repositorio, base, candidato/head e semantica da comparacao; diff recuperavel dos endpoints ou do registro permitido do candidato; nao so estatistica ou nome de branch mutavel. |
+| Marcos e evidencia | Commit real, push confirmado, PR e integracao quando existirem; datas com fuso conhecido, verificacao e pendencias reais; etapa ainda inexistente fica AINDA_NAO_CRIADO no trabalho. |
+
+**Localizacao atual:** ID -> caminho + simbolo/ancora -> faixa calculada pelo mapa. **Localizacao historica:** repositorio + SHA completo conferido + caminho + trecho/faixa daquela revisao. Link em `main` serve a consulta vigente, nao congela evidencia. Diff exige os dois endpoints ou base + identidade recuperavel do candidato: `A...B` usa ancestral comum ate B; comparar dois estados diretamente tem outra finalidade. Usar o diff efetivo da PR e suas revisoes, sem presumir igualdade com qualquer pagina de comparacao. Arquivos novos nao rastreados precisam de leitura propria antes do commit.
+
+Antes do commit, identificar a candidata no registro de trabalho (base + conteudo/arquivos ou arvore conferida). **Nao exigir o SHA do proprio commit dentro dele:** no historico do mesmo lote, COMMITS pode apontar para a entrega identificada por pedido/versao e para a PR/issue ja existente, dizendo que a revisao sera resolvida pelo Git. Depois do commit, confirmar o SHA no registro de entrega ja adotado, na fila e/ou na PR; nao emendar nem criar uma sequencia de commits so para inserir seus proprios hashes. O indice e o Git mantem o percurso consultavel. Quando houver squash/rebase autorizado no servidor, distinguir os SHAs revisados do SHA/intervalo efetivamente integrado e conferir o resultado, sem prometer que os hashes serao iguais.
+
+A fonte da historia de mudancas e o Git; a fonte da revisao e a PR; a fonte da decisao vigente e o dono. `git log`/`git blame` ajudam a localizar alteracoes, mas nao demonstram aprovacao ou identificam sozinhos a causa de um bug. Horario de commit nao e horario de aceite/deploy; nao inventar precisao para registro antigo. Schema/migration no Git nao comprova aplicacao no banco. Build, publicacao e versao ativa guardam suas proprias evidencias quando exigidos.
+
+A execucao e a utilidade de diff/commit/PR ficam em [salvar-no-git](../skills/salvar-no-git/references/detalhes.md#diff-commit-e-pr-finalidade); o fiscal verifica os [marcos da entrega](../skills/salvar-no-git/references/detalhes.md#conferencia-por-etapa) e a prova de decisao. Nao criar arquivo `.diff`, certificado ou cadastro paralelo por rotina. Retencao/acesso precisam permitir recuperar a evidencia exigida; link quebrado, artefato expirado ou fonte inacessivel fica NAO_VERIFICADO, sem PASSOU presumido.
+
+Referencias tecnicas: [Git diff](https://git-scm.com/docs/git-diff), [Git log](https://git-scm.com/docs/git-log), [Git blame](https://git-scm.com/docs/git-blame), [PR no GitHub](https://docs.github.com/en/pull-requests/reference/pull-requests) e [permalinks de arquivo/trecho](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files).
 
 Metodo comum fica no padrao central; AGENTS local guarda ponte e protecoes, nao copia lista de ferramentas/regras. No processo/PROJETO.md ou equivalente existente, registrar somente o perfil concreto: ferramenta e finalidade, versao/revisao, comando/check, ambiente, alcance e estado CONFIGURADO/VERIFICADO/PREVISTO/NAO_SE_APLICA. Marcar opcional e motivo quando pertinente; nunca registrar segredo ou alegar instalacao por citar o nome. Nao criar arquivo vazio so para repetir o perfil.
 

@@ -23,7 +23,7 @@ description: "Use quando alterar qualquer ponto de uma tela que ja existe (campo
 4. "Padronizar a tela inteira" abre ficha nova na fila, com aceite proprio. "Manter por enquanto" vira ficha parada por modulo, oferecida de novo ao passar pela tela.
 5. Atualizar o mapa visual da tela no documento dono: grupos e presenca, contrato visual, selecao, fonte usada, conformidade e evidencia.
 6. Peculiaridade aprovada: fica registrada como excecao e a padronizacao nao a "corrige"; mudar peculiaridade exige pedido do responsavel.
-7. EDICAO_PEQUENA (texto ou rotulo sem mudar estrutura, ou ajuste que volta ao padrao): dispensa previa e proposta; nao dispensa medir, fiscal nem a pergunta de aceite. Mudar cor, tamanho ou forma de peca do catalogo nao e edicao pequena: pergunta o alcance (`tipos-de-tela`, pergunta 2) e mede a tela inteira. Condicoes exatas em `references/detalhes.md`.
+7. EDICAO_PEQUENA: somente texto nao semantico que cumpra todas as condicoes de `references/detalhes.md`; dispensa previa especifica do retoque, nao cobertura, proposta dos outros desvios encontrados, fiscal ou aceite final. Cor, medida, forma, funcao ou retorno visual ao padrao seguem o rito normal e o alcance de `tipos-de-tela`.
 8. Migrar ao padrao tela por tela, sem lote global sem ordem. Tela fora do catalogo e defeito: apontar e corrigir so no alcance autorizado.
 9. Layout aprovado so muda com pedido do responsavel; mudanca de estrutura visual por iniciativa do executor e revertida.
 10. Decisao de tema ou visual sem referencia: `interface`.

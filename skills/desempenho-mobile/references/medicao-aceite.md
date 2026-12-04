@@ -98,11 +98,32 @@ Selecionar pelo efeito real e incluir os obrigatorios do contrato local:
 | Download/ativacao interrompidos ou crash do novo app | Em assets, fallback compativel quando suportado; em binario, recuperacao pelo canal real. Nao prometer downgrade silencioso nem apagar dados para reinstalar. |
 | Mudanca de plugin/permissao nativa | Nova release binaria pelo canal correto; nao fingir que deploy web atualizou o APK. |
 | APK release em aparelho e offline provisionado | Mesmo artefato assinado/identificado abre, responde, conserva fila e atualiza pelo canal ensaiado. |
+| Interrupcao entre dados e outbox | Uma transacao confirma ambos ou nenhum; sem sucesso visual antecipado nem entidade sem evento correspondente. |
+| Recibo perdido ou fora de ordem | Consultar/repetir mesmo ID, recuperar resultado duravel e comparar versao causal; falta de ACK permanece desconhecimento ate reconciliar. |
+| Fechamento offline e cancelamento do escritorio | Exercitar nao aplicado comprovado, aplicado antes do fechamento e desconhecido; aplicar politica correspondente, preservar evidencias e alertar, sem sobrescrever snapshot integral. |
+| Liberacao forcada e fechamento atrasado | Incremento/validacao atomicos de geracao; escrita velha nao substitui nova; fechamento conserva evidencia para reconciliacao autorizada. |
+| Muitos aparelhos, evento invalido e dependencias | Lotes/concorrencia limitados, justica, erro definitivo fora do retry infinito; independentes avancam e dependentes mostram motivo. |
+| Android, iOS e Windows escolhidos | Mesmos contratos/testes de negocio, adaptadores reais, login frio offline e fila duravel; build, assinatura/update e evidencia separados por destino. |
 
 Fiscal confronta trace/artefato e diff, nao apenas o resumo do executor.
 Nao certificar performance no aparelho por build, print, teste de parser,
 types, numero de arquivos ou texto "offline first". Nao desativar permissao,
 integridade, idempotencia ou durabilidade para atingir um tempo.
+
+### Autenticacao offline
+
+Aplicar quando entrada offline estiver autorizada, pelo [contrato de autenticacao](offline-atualizacao.md#autenticacao-e-autorizacao-sem-internet). Prova do pacote documental nao executa esses casos no app; registrar NAO_EXECUTADO sem ambiente/aparelho pertinente.
+
+| ID | Cenario | Resultado exigido |
+|---|---|---|
+| AUTH-01 | Primeiro login sem rede com pacote offline autorizado | Importar somente pacote valido do contexto; usuario/senha validos liberam apenas a concessao local, sem chamada obrigatoria de API. |
+| AUTH-02 | Encerrar/reiniciar com rede ausente e concessao valida | Abrir shell/login locais, autenticar e executar a tarefa offline; nenhuma espera por DNS, versao ou token remoto. |
+| AUTH-03 | Senha incorreta repetida e reinicio | Negar acesso; contador/atraso persistem; nao registrar senha nem oferecer bypass. |
+| AUTH-04 | Token da API expirou; concessao local ainda valida | Login e capacidade local continuam; sincronizacao pede reautenticacao pertinente sem perder fila. |
+| AUTH-05 | Concessao expirada, relogio retrocedido ou tempo incerto | Aplicar limite especifico do perfil, preservar pendencias e informar recuperacao; nao inventar validade nem apagar dados. |
+| AUTH-06 | Trocar usuario, empresa ou instalacao; copiar pacote | Isolar dados/fila; rejeitar destinatario errado, adulteracao/replay indevido; nenhum envio A autenticado como B. |
+| AUTH-07 | Revogacao aconteceu enquanto offline; depois reconectar | Declarar limite enquanto desconhecida; ao conhece-la bloquear capacidades afetadas e reconciliar fila com autorizacao, sem aplicar tudo automaticamente. |
+| AUTH-08 | Instalar sem identidade/concessao ou com pacote invalido | Estado nao provisionado e caminho autorizado de preparo; sem usuario ficticio, senha embutida ou carregamento infinito. |
 
 ## Conferencia do inventario
 

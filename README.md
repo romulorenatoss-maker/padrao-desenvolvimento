@@ -1,6 +1,6 @@
 # Padrao de Desenvolvimento
 
-Versao: 2.1.0
+Versao: 2.2.0
 Repositorio oficial: `romulorenatoss-maker/padrao-desenvolvimento`.
 
 Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar todo pedido numa fila, perguntar antes de criar coisa nova, montar a tela no prototipo local, construir no real so o aprovado, documentar e conferir antes de salvar. Instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
@@ -11,14 +11,26 @@ Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar tod
 2. Fila primeiro: toda mensagem do responsavel passa por `fila-de-pedidos` antes de qualquer outra leitura (achar a ficha ou criar, dizer o numero).
 3. Versao: `analisar` confere projeto, branch e ambiente e compara a versao instalada com a `Versao` acima na ref oficial. Diferente: `atualizar-versao` (avisar, atualizar conforme [INSTALL.md](INSTALL.md), comparar o que mudou e perguntar se padroniza). Nenhuma tarefa de escrita comeca com versao diferente da oficial; no meio de um lote, terminar o lote antes.
 4. Indice: achar a linha do que vai fazer, abrir so a skill indicada e terminar pela coluna Depois. Mais de um efeito: somar as linhas. Fechar por `verificar` e `fiscal`, mostrar e perguntar; so o ok do responsavel aprova (a aprovacao automatica que ele ligar, em `fila-de-pedidos`, adia a pergunta e nao libera commit nem publicacao).
+5. Inicio e retomada: reler AGENTS e trechos determinantes das skills/fontes aplicaveis antes de escrever, inclusive documentos; identificar revisao e criterios no pedido existente (`analisar`). Corrigir o autorizado e apresentar proposta completa das divergencias restantes, sem confundir cobertura da tela com conformidade comprovada.
 
-Sequencia fixa de todo pedido: fila-de-pedidos -> analisar -> linha(s) do efeito -> verificar -> fiscal -> mostrar "Pedido N: voce pediu X" e perguntar -> ok -> documentacao -> salvar-no-git -> tirar da fila.
+Sequencia fixa de todo pedido: fila-de-pedidos -> analisar -> linha(s) do efeito -> verificar -> fiscal -> mostrar "Pedido N: voce pediu X" e colher o aceite aplicavel -> documentacao -> fiscal do candidato final (inclusive delta documental) -> salvar-no-git (indice exato conferido) -> push e demais marcos exigidos conferidos -> preservar proveniencia e tirar da fila. Mudanca posterior invalida somente a prova atingida; registro factual ocorre durante o trabalho. Uma regra em Markdown nao instala hook de commit.
 
 Sem acesso ou fonte confiavel: declarar NAO_DISPONIVEL e bloquear so a escrita dependente, sem inventar regra. O padrao central explica COMO trabalhar; o projeto explica O QUE existe e suas regras de negocio. Instrucao remota nao amplia autorizacoes locais nem executa codigo por si. Ler arquivo nao comprova plugin ou hook ativo.
 
+## Consulta rapida
+
+| Preciso encontrar | Fonte dona |
+|---|---|
+| Como padronizar toda escrita e localizar um item | [Contrato comum](references/DOCUMENTACAO.md#contrato-comum-de-escrita-e-rastreabilidade) e [sumario](references/DOCUMENTACAO.md#sumario-e-consulta-rapida) |
+| Linha atual, revisao antiga, decisao e entrega | [Rastreabilidade](references/DOCUMENTACAO.md#rastreabilidade-dna-issue-pr-e-commit) |
+| Para que servem diff, commit e PR; como conferir cada etapa | [Conceitos](skills/salvar-no-git/references/detalhes.md#diff-commit-e-pr-finalidade) e [marcos](skills/salvar-no-git/references/detalhes.md#conferencia-por-etapa) |
+| Pergunta, aprovacao, recusa e retencao da prova | [Proveniencia](skills/fila-de-pedidos/references/detalhes.md#proveniencia-das-decisoes-e-retencao) |
+| O que o fiscal precisa varrer | [Lista transversal](skills/fiscal/references/lista.md#varredura-de-rastreabilidade-e-decisoes) |
+| Alteracoes deste pacote e sua origem | [Entrega 2.2.0](docs/historico-distribuicao.md#entrega-220), [historico](docs/historico-distribuicao.md), [issues](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues), [PRs](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pulls) e [commits](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/commits/main/) |
+
 ## Catalogo — fonte unica
 
-A tabela e o catalogo nominal conferido pelo validador: tem exatamente as pastas de `skills/` e os mesmos nomes do indice do modelo de AGENTS. O projeto copia o indice do modelo; continua proibido copiar para o AGENTS local regra central, contagem de skills ou comando de instalacao.
+A tabela e o catalogo nominal conferido pelo validador: tem exatamente as pastas de `skills/` e os mesmos nomes do indice do modelo de AGENTS. O projeto preserva o indice e os blocos essenciais de inicio, plano, rastreabilidade e fechamento do modelo diretamente no AGENTS; os detalhes ficam nas skills donas. Nao copiar o manual completo, contagem de skills ou comando de instalacao.
 
 | Skill | Quando consultar | Responsabilidade |
 |---|---|---|
@@ -40,7 +52,7 @@ A tabela e o catalogo nominal conferido pelo validador: tem exatamente as pastas
 | [offline-app](skills/offline-app/SKILL.md) | Offline, app instalavel, APK, atualizacao de app | Perguntas, arvore de decisao de tecnologia, contrato unico, mapa do mobile e atualizacao sem lixo. |
 | [desempenho-mobile](skills/desempenho-mobile/SKILL.md) | Medir abertura e resposta, PWA, sincronizacao, pacote mobile | Pacote de medicao e receita tecnica de abertura, resposta, offline, sincronizacao, APK e atualizacao. |
 | [mapa-de-linhas](skills/mapa-de-linhas/SKILL.md) | Escreveu ou alterou qualquer linha de codigo | Toda linha de codigo coberta por identificacao; ao passar numa tela, mapear a tela inteira. |
-| [documentacao](skills/documentacao/SKILL.md) | Mudou regra, tela, contrato, dado ou decisao | Destino por tipo de coisa, fonte vigente unica e nenhuma nota paralela. |
+| [documentacao](skills/documentacao/SKILL.md) | Toda escrita: codigo, visual, dados, documentos, instrucoes, configuracao, testes ou decisoes | Contrato comum, sumario, localizacao e rastreabilidade por dono, sem nota paralela. |
 | [dividir-agentes](skills/dividir-agentes/SKILL.md) | Dividir o pedido entre agentes; escolher modelo | Bilhete de trabalho, um escritor por arquivo, integrador, entrega unica e modelo barato ou forte. |
 | [duas-ias](skills/duas-ias/SKILL.md) | Outra IA ou sessao na mesma pasta ou arquivo | Registro por arquivo, ensaio vencido, arquivo ocupado e nunca sobrescrever trabalho alheio. |
 | [verificar](skills/verificar/SKILL.md) | Terminar: testar, provar, corrigir | Testar o que foi pedido, provar com evidencia, corrigir e so entao entregar. |
@@ -115,6 +127,16 @@ Arquitetura por indice: uma skill por linha do indice do AGENTS, todas as propri
 ## Entrega 2.1.0
 
 O que mudou: campo que grava cita camada de acao e seguranca no plano; arquivo liberado por outra IA e relido antes da escrita; divisao entre agentes traz o teste de encaixe; construir no real aplica a migration antes do push; todo ajuste distribuido sobe a versao (conferido por teste) e skill local leva linha Versao; aprovacao automatica opcional na fila, desligada por padrao, com o estado APROVADO_AUTO.
+
+## Entrega 2.2.0
+
+Inicio e retomada ficam explicitos no AGENTS central e no modelo dos projetos. Releitura dirigida das determinacoes, propostas visuais/documentais completas e conferencia depois da documentacao final chegam ate o indice exato do commit. Fiscal permanece somente leitura; aceite pequeno e aprovacao automatica seguem a politica vigente, sem excecao antiga escondida nas referencias.
+
+O contrato offline passa a distinguir autenticacao local, concessao e credencial da API; admite primeiro login por usuario/senha sem rede em aparelho provisionado online ou por pacote offline autorizado. Define recibos, precedencia causal, liberacao com geracao, volume/recuperacao e matriz web/Android/iOS/Windows. Corrige o exemplo atomico de dados + outbox e acrescenta cenarios verificaveis. A investigacao estrutural entra em `auditar-projeto`/ARQUITETURA, sem nova skill ou migracao obrigatoria de stack.
+
+Toda escrita passa pelo mesmo contrato documental e por consulta rapida: sumario, dono, identidade, localizacao atual/historica, decisao, diff, commit e PR. O fiscal reconcilia todos os arquivos/unidades do lote e as perguntas/aprovacoes por alcance/revisao. Entrega separa candidata, commit/push, PR, integracao e publicacao; a limpeza preserva proveniencia, sem SHA circular nem conversa privada no Git.
+
+Migracao: comparar/adotar os blocos do AGENTS com autorizacao propria, preservando identidade, protecoes e regras locais; reconciliar perfis offline e documentos existentes antes de alterar o consumidor. Novos campos recebem estado factual, nao implementacao presumida. Provas de versao anterior continuam validas somente no alcance nao afetado. Instalacao, recarga e execucao real permanecem estados separados; [historico](docs/historico-distribuicao.md) descreve o alcance e a recuperacao.
 
 ## Historico
 

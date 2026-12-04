@@ -85,6 +85,31 @@ Perfil de app web/mobile, inclusive preparo para APK, usa a [receita de construc
 
 Interface -> entrada/transporte/sessao -> normalizacao -> regra/autorizacao -> persistencia/contrato -> integridade no banco. Materializar apenas o necessario, idiomaticamente na stack. Funcao local de UI nao exige backend; efeito oficial nao fica apenas no navegador. Somente a persistencia do modulo dono acessa o banco, conforme [acesso ao banco](DADOS.md#acesso-ao-banco-somente-pela-persistencia-do-modulo).
 
+## Investigacao estrutural do existente
+
+Em `auditar-projeto`, estudar uma cadeia real antes de propor reorganizacao.
+Perguntar o que precisa mudar junto, o que tem ciclo independente e quais
+contratos ligam as partes. Ler entradas, chamadas/imports, configuracao, dados,
+geradores e consumidores dinamicos. Historico de mudancas conjuntas no Git e
+grafo de dependencias sao pistas: nem frequencia nem numero de arquivos provam
+uma fronteira correta. Declarar limites quando nao houver historico ou acesso.
+
+Agrupar sintomas por causa demonstrada: responsabilidade espalhada, dependencia
+oculta/invertida, regra duplicada divergente, fronteira sem contrato ou artefato
+sem finalidade comprovada. Nao confundir tolerancia a falhas, retry, seguranca,
+compatibilidade, adaptador de plataforma ou auditoria obrigatoria com excesso.
+Remocao exige provar desuso; ausencia de import estatico sozinha nao basta.
+
+Propor no registro existente: causa/evidencia -> dono atual -> manter, reunir,
+extrair, corrigir contrato ou retirar -> DE/PARA -> consumidores/documentos ->
+risco e teste do encaixe. Menor unidade coerente primeiro; preservar IDs e
+comportamento, sem troca de stack ou camada vazia por organizacao. Executar
+somente o alcance autorizado e conferir integracao, documentos e consumidores.
+
+Leitura complementar: [Untangle Codebase, de Maze](https://github.com/caldoai/skills/tree/main/skills/untangle-codebase).
+E uma referencia de investigacao; nao substitui as autorizacoes, regras de
+seguranca, contratos offline, padrao visual ou fechamento deste pacote.
+
 ## JavaScript por responsabilidade e tamanho
 Vale para fontes JavaScript escritas a mao no prototipo e no real. Alvo: ate 300 linhas de codigo por arquivo; acima de 500, revisar e separar responsabilidades antes de fechar a entrega. Contar linhas de fonte legivel, desconsiderando linhas vazias e exclusivamente de comentario. Nao minificar, juntar instrucoes ou esconder templates em linhas gigantes para cumprir o numero. Gerados/minificados e dependencias de terceiros ficam fora dessa contagem, com origem identificada.
 
