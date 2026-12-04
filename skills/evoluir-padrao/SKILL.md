@@ -35,6 +35,8 @@ Texto exato, digitado (nao e menu): "Alterar [skill/referencia/modelo/manifesto/
 - `docs/historico-distribuicao.md`: o que a versao nova determina.
 - Sem nota paralela, certificado ou memoria como fonte.
 
+- Renomear ou migrar o repositorio central exige inventario de referencias em README, INSTALL, manifestos, templates, skills, scripts e consumidores; separar preparacao de corte, validar instalacao e rollback, atualizar versao e historico antes de publicar. Nao incluir dados, segredos ou configuracoes privadas dos projetos na distribuicao.
+
 ## O fiscal confere
 - Validador e testes sem falha nova [maquina].
 - README e os tres manifestos com a mesma versao [maquina].
