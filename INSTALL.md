@@ -36,7 +36,7 @@ Confirmar modo full e hooks pelo mecanismo suportado. Nao ativar ultra nem confi
 
 Design usa a [base comum de interface](skills/interface/references/design-base.md) e os [MCPs/adaptadores](skills/interface/references/design-fontes-mcp.md) distribuidos no mesmo pacote para Claude e Codex. O metodo de consulta, pesquisa, qualidade e reutilizacao e obrigatorio; autenticar e comprovar as ferramentas em cada superficie antes de alegar uso. O pacote inclui definicoes de conexao para getdesign.md, 21st.dev e MotionSites, sem chaves e sem permissao automatica de escrita externa.
 
-Frontend-design e UI Design Review/UXKIN ja instalados podem complementar o processo conforme [interface](skills/interface/SKILL.md#plugins-de-design-na-construcao-e-revisao). Nao instalar upstreams duplicados para obter conhecimento ja incluido; falta de plugin exclusivo nao elimina a base ou a revisao obrigatoria. Figma, code-map e outros recursos permanecem condicionados a pertinencia/disponibilidade e ao alcance autorizado.
+Frontend-design e UI Design Review/UXKIN ja instalados podem complementar o processo conforme [interface](skills/interface/references/detalhes.md#plugins-de-design-na-construcao-e-revisao). Nao instalar upstreams duplicados para obter conhecimento ja incluido; falta de plugin exclusivo nao elimina a base ou a revisao obrigatoria. Figma, code-map e outros recursos permanecem condicionados a pertinencia/disponibilidade e ao alcance autorizado.
 
 ## Codex — marketplace e instalacao na superficie correta
 Comandos do catalogo documentados; executar somente os disponiveis no cliente:
@@ -51,17 +51,23 @@ Para Ponytail ausente, cadastrar `DietrichGebert/ponytail` pelo mesmo mecanismo 
 
 A sessao deve comprovar a redescoberta. Se nao suportar recarga, reiniciar/abrir nova sessao pelo mecanismo adequado; preservar contexto no dono documental, nao gerar memoria paralela. Configurar plugin nao delega geracao de codigo.
 
-## Migracao de nomes — 1.0.0
+## Depois de instalar ou atualizar
 
-O pacote/repositorio passa de `romulo-dev-standard` para `padrao-desenvolvimento`. Skills existentes retiram `romulo-` do nome; a nova skill e `backup-recuperacao`. O [catalogo vigente](README.md#catalogo-e-encaminhamento--fonte-unica) determina nomes/efeitos; nao usar comandos legados como alias nem distribuir duas copias da mesma politica. Historico, autoria e licenca nao sao apagados.
+1. Comparar as versoes: a instalada (listagem do cliente) com a `Versao` do [README.md](README.md) na ref oficial. Diferentes: dizer "achei uma versao diferente do padrao (instalada X, oficial Y)", atualizar pelos comandos desta pagina em todos os escopos instalados e recarregar; so no inicio da execucao, nunca no meio de um lote.
+2. Abrir a skill atualizar-versao: ela compara o que a versao antiga dizia com a nova e pergunta "A versao nova determina [X e Y]. Padronizo agora?" com as opcoes Padronizar agora (Recomendado), Fichas por modulo na fila e Manter por enquanto. Nada do projeto e alterado ou apagado antes da resposta.
+3. Projeto sem AGENTS feito pelo modelo: abrir a skill iniciar-projeto.
 
-Terminar lotes abertos na revisao fixada. Confirmar que a nova origem oficial realmente existe e aponta ao mesmo repositorio/revisao publicada antes de migrar consumidores. Conferir APIs/comandos do cliente instalado e seu escopo. Cadastrar/instalar o novo nome pelos comandos abaixo/gerenciador suportado, conferir versao/catalogo completo e migrar as pontes/invocacoes com autorizacao pertinente. Remover/desabilitar apenas a antiga distribuicao deste padrao pelo mecanismo nativo apos comprovar a nova; nao remover outros plugins nem editar caches internos. Nao repetir marketplace add se a origem ja estiver cadastrada sob o nome novo.
+No Codex e em qualquer cliente sem hook, subagente ou menu de opcoes, vale a secao "Sem recurso" de cada skill.
 
-AGENTS local aponta ao novo repositorio/ref/README; nao lista skills, nao muda identidade/guardas/stack. Se remoto, instalacao ou recarga estiverem pendentes, declarar o impedimento e preservar a fonte anterior fixada, sem fingir a nova versao ativa nem deixar ponte apontando para repositorio inexistente. Conferir nomes na sessao nova ou recarga suportada, e registrar evidencia nos donos existentes.
+## Migracao 2.0.0
+
+O AGENTS do projeto passa a ser identidade mais indice: a tabela "Vai fazer, Abra a skill, Depois" do [modelo](templates/AGENTS.md) e copiada inteira e a primeira linha manda toda mensagem do responsavel para a fila. Fila e aceite, pecas e tipos de tela, medicao e mapa visual da tela, prototipo local, fiscal, Git, concorrencia entre IAs, delegacao entre agentes, molde de modulo, banco, mapa de linhas, regra leve e offline ganharam skill propria; o de/para completo esta no [README.md](README.md), bloco "Migracao 2.0.0". Nomes antigos continuam existindo com o assunto titular; nao usar ancora de skill antiga como comando.
+
+Ao atualizar um projeto ja adotado: terminar os lotes abertos na versao fixada; atualizar o plugin; comparar e perguntar (secao acima); com "Fichas por modulo", cada diferenca vira ficha na fila do projeto, sem editar o projeto. Trocar o AGENTS local pelo modelo novo e alteracao protegida: preservar as regras locais nos donos documentais, apresentar o diff e aguardar a autorizacao especifica. Filas antigas (perguntas por modulo, pasta temporaria) viram fichas pelo de/para da skill da fila; nenhum item aberto se perde.
 
 ## Primeiro uso pelo AGENTS
 
-Ao receber pedido de instalar/adotar via AGENTS, confirme versao e sessao ativa acima; depois siga o [setup verificavel pos-instalacao](skills/iniciar-projeto/SKILL.md#setup-verificavel-pos-instalacao). Instalacao nao migra estrutura, DNA, documentos nem telas automaticamente.
+Ao receber pedido de instalar/adotar via AGENTS, confirme versao e sessao ativa acima; depois siga o [setup verificavel pos-instalacao](skills/iniciar-projeto/references/detalhes.md#setup-verificavel-pos-instalacao). Instalacao nao migra estrutura, DNA, documentos nem telas automaticamente.
 
 ## AGENTS local e CLAUDE ponte
 A skill dona e iniciar-projeto, indicada no catalogo central. Buscar [templates/AGENTS.md](templates/AGENTS.md), nunca copiar o AGENTS da raiz deste repositorio. Ler TODO o contrato atual, identificar protecoes e apresentar o diff de migracao. Preencher dados comprovados e remover campos opcionais nao aplicaveis; nao salvar placeholders.

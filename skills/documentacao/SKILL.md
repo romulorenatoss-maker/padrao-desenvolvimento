@@ -1,48 +1,63 @@
 ---
 name: documentacao
-description: "Use quando mudar comportamento, estrutura, contrato, regra, dado, acesso ou conhecimento canonico; aplicar destinos existentes ou fallback central e reconciliar vinculos no mesmo lote sem notas paralelas."
+description: "Use quando mudar comportamento, tela, regra, contrato, dado, acesso ou decisao: gravar no documento dono certo, no mesmo lote, sem nota paralela."
 ---
 
 # Documentacao
 
-Documentacao explica responsabilidade, comportamento e vinculos; nao reescreve codigo em prosa. Consultar `analisar` e [destinos/conteudo](../../references/DOCUMENTACAO.md), fonte dona do formato e da manutencao. Decisao construida vive no modulo dono; definicao visual expressamente escolhida e salva de imediato pelo [registro progressivo](../interface/SKILL.md#registro-progressivo-das-decisoes-visuais), com aplicacao/aceite separados. Pergunta aberta e trabalho a construir ficam na [pasta temp](../construir/SKILL.md#pasta-temp-de-perguntas-e-fila-temporarias), por referencia a definicao quando ja registrada, sem fila no documento.
+## Quando usar
+- Depois de qualquer mudanca aprovada (codigo, tela, regra, dado, permissao, contrato).
+- "Documenta isso", "onde esta escrito isso?", regra dita so no chat.
+- Pedido da fila no estado APROVADO_FALTA_DOCUMENTAR.
 
-Atualizar o dono existente; documento novo somente por responsabilidade real sem equivalente, necessidade/autorizacao e previsao no gate. Nao criar um por agente, arquivo, funcao, botao, linha ou execucao, nem arvore vazia/PLANO/FINAL/V2/backup/memoria/certificado paralelo. Mapas nominais e evidencias exigidos por instrumentos locais permanecem. Mudanca interna sem conhecimento novo nao exige narrativa artificial, salvo registro local obrigatorio.
+## Consulte antes
+- `DOCUMENTACAO_LOCAL` do AGENTS (sumario do projeto) e o sumario do modulo.
+- Ficha do pedido em `fila-de-pedidos` (campo Documento dono).
+- [destinos, formatos e fallback](../../references/DOCUMENTACAO.md) (fonte dona de formato e manutencao).
+- Leitura dirigida de `analisar`.
 
-## Escrever e manter a fonte vigente
+## Passos
+1. Achar o documento dono pelo sumario. Sem destino no projeto: fallback de DOCUMENTACAO.md. Ainda sem: pergunta abaixo.
+2. Escolher o destino pelo tipo de mudanca:
 
-Aplicar [documento da pagina](../../references/DOCUMENTACAO.md#como-escrever-o-documento-da-pagina-telamd-ou-equivalente) e [manutencao e limpeza](../../references/DOCUMENTACAO.md#manutencao-e-limpeza-do-conhecimento-vigente): documento util por pagina, secoes por abas relacionadas e DNAs existentes; ate duas frases respondem para que, por que e para quem serve. Detalhes/contratos necessarios ficam abaixo ou por referencia. Documentar durante a alteracao, com fechamento do registro temporario pelo fluxo da referencia. Preservar exemplos, excecoes e condicoes validas; nao copiar chat nem cortar regra critica para caber no resumo.
+| Mudanca | Destino |
+|---|---|
+| Acao, servico, repositorio | cadeia do assunto (entrada, regra, autorizacao, persistencia, erros, consumidores) |
+| Tabela, constraint, policy, funcao | documento de dados (nome real, migration fonte, estado de aplicacao, rollback) |
+| Tela, script, estilo, botao, modal, aba | documento da tela (coisa nova: secao Especificacao aprovada de `especificar`) |
+| Contrato entre modulos | contratos (fornecedor, consumidores nominais, efeitos) |
+| Permissao | seguranca e manifesto de permissoes |
+| Peca ou tipo de tela | catalogo visual, so apos aprovacao (`interface`, `tipos-de-tela`) |
+| Campo comum | padrao tecnico do projeto e dados do dono |
+| Arquivo ou identificacao nova | inventario (`mapa-de-linhas`) |
+| Decisao do responsavel | documento dono da regra: o que mudou e o que substitui |
+| Remocao ou transferencia | mesmo documento dono: DE/PARA e consumidores reconciliados |
 
-Regra compartilhada tem dono unico; seus consumidores/DNAs dizem o que usam, por que e o efeito de mudar/remover. Pagina registra so sua aplicacao e referencia o dono, sem duplicar regra/lista; excecao visual aplicada recebe linha `PADRAO_EXCECAO: E## <peca>` com link ao catalogo e o mesmo marcador em comentario abaixo do DNA da unidade no lote de aplicacao ([padroes locais](../../references/DOCUMENTACAO.md#padroes-locais-preenchiveis)). Definicao ainda nao implementada conserva esse estado, sem inventar marcador ou caminho. Reconciliar no mesmo lote paginas/abas comprovadamente atingidas, IDs/links/arquivos/contratos e continuidade da informacao. Pagina sem impacto nao exige texto novo. Configuracao transversal registra finalidade/escopo/excecoes no dono; descreve-la nao autoriza instalar controles em todas as telas.
+3. Escrever a regra VIGENTE. Regra substituida e apagada do documento (o Git guarda). Defeito do codigo nao vira regra. Ideia futura valida fica PREVISTO no dono atual, sem pagina, API ou identificacao ficticia. Documentar o comportamento efetivamente implementado: trabalho incompleto leva estado de implementacao PARCIAL, com fontes e testes; o so planejado nunca e atribuido como implementado.
+4. Gravar no mesmo lote do codigo. Sem documento, o item nao fecha: estado APROVADO_FALTA_DOCUMENTAR (`fila-de-pedidos`).
+5. Documento novo so em destino previsto e com entrada no sumario; um por responsabilidade real, nunca por arquivo, funcao, botao ou execucao.
+6. Documento da tela: cabecalho (finalidade, rota, estado PROTOTIPO ou REAL, revisao); um item por funcao no formato da referencia; regra compartilhada tem um dono e os consumidores registram so o uso e o link de volta. `CONTEXTO_CONSOLIDADO: SIM` so depois de reconciliar o recorte, gravado no mesmo lote.
+7. Rastreabilidade: ligar identificacao existente a issue, PR e commit reais (`DNA | repo#issue | repo#PR | commit`); nunca inventar identificacao nem numero.
+8. Migrar texto de AGENTS ou CLAUDE: DE/PARA, destino validado antes de retirar a origem; protecao nao e enfraquecida ao mudar de lugar (`iniciar-projeto`).
+9. Reconciliar vinculos (links, identificacoes, consumidores) do que mudou. Antes de editar ou remover contrato compartilhado, conferir os dois lados e as chamadas reais; busca vazia nao prova ausencia de consumidor.
+10. Proibido: tarefa ou pergunta aberta dentro de documento canonico; PLANO, IMPACTO, SETUP, FINAL, V2, backup, memoria ou certificado paralelo; decisao que so existe no chat.
 
-Fonte vigente deve permitir entender a decisao sem chat. Substituidos/descartados saem da especificacao ativa; ideias futuras ainda validas ficam PREVISTO no dono atual com detalhes/fonte, sem pagina/API/tabela/DNA ficticio. Pedido novo atualiza o mesmo item, preservando detalhes ainda validos e apresentando ideias anteriores pertinentes conforme `especificar`. Bug do codigo nao vira intencao aprovada.
+## Perguntas ao responsavel
+- "Nao achei documento dono para [regra/tela]. Onde gravo?" — [documento mais proximo] (Recomendado): grava nele e cria entrada no sumario se faltar / Criar [destino previsto]: cria documento novo com entrada no sumario / Outra: descreva.
 
-Ao consolidar, aplicar a [marcacao do contexto consolidado](../../references/DOCUMENTACAO.md#marcacao-do-contexto-consolidado): gravar CONTEXTO_CONSOLIDADO: SIM e retirar a pendencia documental do recorte concluido no mesmo lote antes da entrega/commit, sem pedir nova autorizacao para o fechamento factual. Seguir os limites da referencia; nao promover aba incompleta/documento inteiro nem confundir contexto com construcao, teste, aceite visual ou publicacao. Documento consolidado usa conhecimento vigente, sem reativar decisoes de chats antigos.
+## Onde documentar
+Tabela do passo 2. Historico de lote: documento de alteracoes do projeto, no mesmo commit (`salvar-no-git`). Perguntas e tarefas abertas ficam na fila (`fila-de-pedidos`), nunca no documento.
 
-Decisao de `especificar` e referencia/peculiaridade de `interface` ficam no dono local; metodo global permanece central. Registrar separadamente pedido/proposta, codigo candidato e revisao aprovada, com fonte/revisao, estados e lacunas: previsto, simulado, construido, testado, publicado. Pedido direto autoriza construir no prototipo conforme `especificar`, mas nao transforma o candidato em aprovado; silencio ou tarefa nova nao encerram o item anterior. Manter [DNA/issue/PR/commit](../../references/DOCUMENTACAO.md#rastreabilidade-dna-issue-pr-e-commit) no item/lote e mapa existentes, com links qualificados; ticket nao substitui regra vigente nem cria outro mapa.
+## O fiscal confere
+- Documento da tela e de dados descreve o comportamento novo e nao guarda a regra antiga [leitura].
+- Identificacoes do mapa e do inventario existem e batem com o codigo [maquina*].
+- Ponteiros e links citados resolvem [maquina*].
+- Nenhuma decisao existe so no chat ou em memoria [leitura].
+- Nenhum documento novo fora de destino previsto, e todo documento novo esta no sumario [maquina*].
 
-Aplicar o contrato de propriedade/reutilizacao de DOCUMENTACAO no dono vigente. Chat usa links para cadastro, nao copia a especificacao do contato. Manter DE/PARA, regra atual, consumidores e evidencias de retirada; historico nao se torna segunda fonte ativa. Consolidar uma decisao nao comprova migracao aplicada. Fonte: [contrato de propriedade e reutilizacao](../../references/DOCUMENTACAO.md#contrato-documentado-de-propriedade-e-reutilizacao).
+[maquina*] = verificador declarado pelo projeto (por exemplo conferencia de lote); sem ele, leitura.
 
-## Projeto, prototipo e reconstrucao
-
-Aplicar [contratos de projeto e reconstrucao](../../references/DOCUMENTACAO.md#contratos-de-projeto-e-reconstrucao): briefing visual, fluxo e TRD nos equivalentes existentes; guia modular referencia codigo/assets, contratos/RPCs/dados/controles, ordem/ambiente, testes e lacunas reais. Nao duplicar esses contratos em cada tela/ajuste, nem depender somente de narrativa para reconstruir o codigo.
-
-No prototipo documentado, o TELA.md/dono registra o recorte/revisao aprovados, DNAs, comportamentos e simulacoes. Conversao atualiza a mesma fonte com contratos reais e evidencias, sem refazer manual ou transportar dados ficticios. Entrega visual e autorizacao documental seguem [prototipo-real](../prototipo-real/SKILL.md#revisao-rapida-do-prototipo-e-documentacao-paralela); documentar nao autoriza conversao/publicacao real.
-
-No fechamento: artefato -> identidade/responsabilidade -> mapa/dono -> consumidores/testes, e inverso pertinente. Conferir fontes e consumidores reais antes de afirmar cobertura. Perfil local de ferramentas/checks ocupa o processo/PROJETO.md ou equivalente ja existente, sem duplicar metodo no AGENTS; resumo curto nao remove evidencia de guarda/fiscal.
-
-## Limites e migracao
-
-Migrar texto de AGENTS/CLAUDE usa DE/PARA e preservacao da referencia, com `iniciar-projeto`. Validar destino/link antes de retirar origem; protegido sem autorizacao nao e reduzido. Evolucao global segue `evoluir-padrao`; negocio, guarda, permissao e infraestrutura peculiares permanecem no projeto. Verificar fechamento com `verificar`.
-
-## Conexoes funcionais no alcance autorizado
-
-Manter no dono existente o mapa e os links reversos por capacidade; origem explica fornecimento e consumidor explica uso. Registrar classificacao/estado/prova/escopo por ligacao, invalidando referencias stale sem criar indice ou manual paralelo. Fonte dona: [conexoes funcionais e rastreabilidade bidirecional](../../references/DOCUMENTACAO.md#conexoes-funcionais-e-rastreabilidade-bidirecional), incluindo estados, auditoria seletiva e cenarios de aceite; nao duplicar esse esquema aqui.
-
-## Paridade e concorrencia
-
-Para interface compartilhada, registrar no dono existente a instancia/rota, fontes carregadas/revisao, candidato/aprovado, consumidores e evidencias conforme [fonte ativa verificavel](../prototipo-real/SKILL.md#instancia-e-fonte-ativa-verificaveis); dependencia/publicacao seguem [integracao concorrente](../construir/SKILL.md#integracao-de-trabalhos-concorrentes). Nao duplicar mapa/fila nem promover escrita de skill a correcao executada.
-
-### Rastreabilidade de entrega — complemento
-
-Aplicar [registro obrigatório de Issue, PR e histórico](../../references/DOCUMENTACAO.md#registro-obrigatório-de-issue-pr-e-histórico-emenda-2026-10-31). Conferir IDs existentes, não inventar DNA, registrar pendências e evidências, e conciliar o diff real antes da integração.
+## Sem recurso
+- Sem hook ou verificador: percorrer a lista do fiscal [maquina*] a mao, por leitura, e dizer no aviso final que foi manual.
+- Sem subagente: o mesmo executor confere o diff contra o documento, depois de uma pausa entre escrever e conferir.
+- Sem menu de opcoes: perguntas numeradas (1, 2, 3 e "Outra: descreva"), recomendada primeiro.

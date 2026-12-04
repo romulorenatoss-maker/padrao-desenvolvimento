@@ -1,18 +1,55 @@
 ---
 name: economia-de-tokens
-description: "Use para diagnosticar consumo ou tomar decisoes sobre contexto, continuidade, modelo, esforco ou MCP no Claude Code e no Codex."
+description: "Use quando o responsavel falar de consumo, contexto, modelo, esforco, MCP ou reiniciar a sessao do executor no Claude Code ou no Codex."
 ---
 
-# Economia de tokens do executor
+## Quando usar
 
-Economizar contexto e retrabalho sem cortar requisitos, seguranca, fiscal, aceite ou testes. Usar o minimo de contexto suficiente: ler trechos das fontes donas, aproveitar evidencia da mesma revisao, resumir logs/saidas e ampliar a leitura quando houver risco, dependencias ou prova insuficiente. Ler [operacao por cliente](references/clientes.md) apenas para o cliente e a duvida em questao.
+- "Estou gastando muito token", "o contexto encheu", "compacta", "limpa a sessao".
+- "Qual modelo ou esforco usar para isso?", "troca para o modelo barato".
+- "Desliga os MCPs que nao uso", "o que esta pesando na sessao?".
+- Fim de um recorte fechado e a proxima tarefa e independente.
 
-1. **Contexto.** Mesma tarefa: manter a sessao e o cache; se o contexto crescer a ponto de atrapalhar, preparar um resumo de continuidade e compactar pelo mecanismo nativo. Tarefa independente: preferir contexto novo apos o fechamento autorizado de [construir](../construir/SKILL.md#encerramento-e-reset-da-sessao-do-executor); nao limpar a cada mensagem ou ajuste. /clear nao devolve cota nem desfaz consumo. Sem suporte ou com sessao ocupada, nao simular reset nem interromper trabalho.
-2. **Continuidade.** Usar a fila/passagem privada existente ou o registro dono previsto, sem criar memoria paralela: objetivo e aceite, repo/branch/revisao e worktree, IDs e fontes donas, o que mudou, testes e resultados, decisoes, pendencias/aprovacoes e proximo passo. Registrar antes de compactar quando houver risco de perda, obrigatoriamente antes de reset com trabalho a recuperar. Conferir na retomada, sem reler o transcript completo; reabrir a sessao anterior se faltar detalhe decisivo. Nao gravar segredos ou dados desnecessarios.
-3. **Modelo.** Antes de executar, aplicar a [matriz comum por situacao](references/clientes.md#roteamento-de-capacidade-por-situacao) e mapear o nivel ao cliente real, sem nome fixo. O risco comprovado prevalece sobre tamanho do diff ou nome do modulo. Distinguir capacidade, esforco, ferramenta e velocidade. Respeitar [perfil aprovado](../iniciar-projeto/SKILL.md#perfil-de-execucao-otimizado-por-cliente), escolha expressa e escopo. Registrar recomendacao e modelo/esforco efetivos quando verificaveis; nao afirmar troca pelo texto.
-4. **MCP.** Preferir ferramenta nativa quando suficiente; identificar a necessidade e consultar somente os servidores e ferramentas relevantes. Distinguir **nao invocado**, **esquema adiado/filtrado** e **servidor desativado**. Se houver controle nativo autorizado, deixar os demais fora do perfil daquela tarefa; preservar escopos, permissoes e fluxos ativos. Nao remover servidor, desligar ferramenta obrigatoria ou alterar configuracao persistente sem alcance correspondente. Consulta de design continua seguindo [interface](../interface/SKILL.md); usar a base local aprovada quando suficiente, ou a fonte externa pertinente quando houver lacuna.
-5. **Uso.** Diagnosticar em checkpoints uteis ou por pedido, nao a cada turno. Separar contexto ativo, tokens reais (incluindo cache quando exibido), limite do plano e custo. Tratar sugestao do cliente como proposta: revisar escopo/efeito, aplicar somente o permitido e medir depois em tarefas comparaveis. Sem metrica ou acesso, marcar NAO_MEDIDO ou NAO_EXECUTADO. O fiscal usa o criterio abaixo sem exigir telemetria onde nao houve intervencao ou alegacao de ganho.
+## Consulte antes
 
-## Conferencia de economia e continuidade
+- [references/clientes.md](references/clientes.md): comandos por cliente, medicao e a [matriz por situacao](references/clientes.md#roteamento-de-capacidade-por-situacao) (R3, R2, R0, R1).
+- [construir](../construir/SKILL.md): encerramento e fiscal exigido antes de qualquer reset.
+- [iniciar-projeto](../iniciar-projeto/SKILL.md): dono do perfil otimizado (pergunta, registro, PREFERIDO/CONFIGURADO/ATIVO).
+- [interface](../interface/SKILL.md): consulta de design continua nela.
+- Registro de continuidade ou fila privada que o projeto ja tem.
 
-Confrontar evidencia com alegacao: cliente/versao/modelo/effort efetivos quando relevantes, mudanca realmente aplicada, estados MCP distintos e retomada com os registros necessarios. Checar que nenhuma obrigacao de projeto foi cortada e que nenhuma recomendacao reduziu capacidade em tarefa critica sem revisao pertinente. Contrastar antes/depois somente com metrica, tarefa e janela comparaveis; informar cache e retrabalho, se observaveis. Sem prova, nao prometer reducao percentual, cota recuperada ou automacao ativa. Desfazer somente a propria alteracao autorizada se piorar o resultado; preservar trabalho alheio.
+## Passos
+
+1. **Contexto.** Mesma tarefa: manter a sessao e compactar pelo mecanismo nativo, com resumo de objetivo, decisoes, pendencias e proximo passo. Tarefa independente: contexto novo so apos o passo 6. Nao limpar a cada mensagem; `/clear` nao devolve cota.
+2. **Continuidade.** Antes de compactar ou resetar com trabalho a recuperar, gravar no registro que ja existe (nunca memoria paralela): objetivo e aceite, repo/branch/revisao, fontes donas, o que mudou, testes e resultados, decisoes, pendencias, proximo passo. Sem segredos. Na retomada, conferir esse registro sem reler o transcript.
+3. **Modelo e esforco.** Classificar pela matriz em `references/clientes.md` (o risco comprovado vale mais que o tamanho do diff) e mapear o nivel ao cliente real, sem nome fixo. Respeitar perfil aprovado e escolha expressa. Nao trocar no meio de lote aberto nem de chamada: ativar no proximo ponto seguro. Registrar numa linha nivel, recomendado e efetivo; se nao der para confirmar, dizer NAO_VERIFICADO.
+4. **MCP.** Preferir ferramenta nativa. Consultar so os servidores pertinentes. Distinguir nao invocado, esquema adiado e servidor desativado. Desligar so com controle nativo autorizado; nao remover servidor nem mudar configuracao persistente fora do alcance.
+5. **Uso.** Diagnosticar em checkpoint ou a pedido, nao a cada turno. Separar contexto ativo, tokens reais, limite do plano e custo. Advisor le a conversa e soma tokens. Sem metrica, marcar NAO_MEDIDO; nao prometer economia, percentual ou cota recuperada.
+6. **Reset do executor.** Gatilho: recorte fechado e proxima tarefa independente. Impedem o reset: pendencia que impede fechar o recorte, aprovacao aguardada, agente ativo, escrita compartilhada sem liberacao. Se nada impede, resetar so a sessao do executor, pelo mecanismo do cliente. Nunca resetar o coordenador, nem criar executor concorrente, nem apagar dados ou documentos. Sem mecanismo no host, declarar "reset nao executado". Nao resetar a cada pequena correcao. Na nova sessao, seguir AGENTS, mapa de `analisar`, skills pertinentes.
+
+## Perguntas ao responsavel
+
+Nenhuma aqui. A pergunta "Deseja usar o modo otimizado sempre neste projeto?" e feita uma vez por [iniciar-projeto](../iniciar-projeto/SKILL.md); recusa ou adiamento registrados nao a repetem.
+
+## Onde documentar
+
+- Continuidade: registro ou fila privada existente do projeto.
+- Nivel, modelo e esforco efetivos: andamento ou perfil existente, uma linha.
+- Perfil otimizado e configuracao: dono definido em `iniciar-projeto`.
+- Comando ou capacidade nova de cliente: `references/clientes.md`.
+
+## O fiscal confere
+
+- [leitura] Cliente, versao, modelo e esforco efetivos batem com a alegacao; senao, NAO_VERIFICADO.
+- [leitura] Mudanca realmente aplicada; estados de MCP distintos; continuidade registrada antes do reset.
+- [leitura] Nenhuma obrigacao do projeto cortada; nenhuma reducao de capacidade em tarefa R3.
+- [leitura] Antes/depois so com metrica, tarefa e janela comparaveis; sem ganho prometido sem medicao.
+- [leitura] Reset so apos fechamento conferido, so no executor; senao "reset nao executado".
+- [maquina] Links `](references/clientes.md)` e `](references/clientes.md#roteamento-de-capacidade-por-situacao)` presentes (validate_standard.py).
+
+## Sem recurso
+
+- Sem hook ou telemetria: nao instalar; usar o registro existente e marcar NAO_MEDIDO.
+- Sem subagente ou advisor: seguir sozinho e registrar que o fiscal independente nao rodou.
+- Sem menu de opcoes ou seletor de modelo: recomendar o nivel por texto, dizer que a troca e do responsavel e marcar NAO_VERIFICADO.
+- Sem comando de reset no host: "reset nao executado"; nao simular limpeza.
