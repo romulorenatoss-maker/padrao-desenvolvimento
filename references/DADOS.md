@@ -34,9 +34,9 @@ Check de formato roda antes de aplicar, no executor local e no CI quando houver;
 
 PROTOTIPO VISUAL: usar simulacao isolada com as assinaturas e retornos previstos. Registrar no dono o modelo, campos, origem, constraints e metodos de leitura/escrita. Antes do aceite nao criar schema ou banco para apresentar a tela.
 
-PROTOTIPO FUNCIONAL: apos o aceite, aplicar a [etapa de construcao local](../skills/prototipo-real/SKILL.md#construcao-funcional-local-apos-o-aceite-visual) quando pertinente. Reusar ambiente de ensaio e suas guardas; schema/SQL necessario pode ser construido e ensaiado somente ali, conforme o perfil local. Nenhum dado de ensaio, credencial ou escrita chega ao oficial.
+PROTOTIPO FUNCIONAL: apos o aceite, aplicar a [etapa de construcao local](../skills/prototipo/references/detalhes.md#construcao-funcional-local-apos-o-aceite-visual) quando pertinente. Reusar ambiente de ensaio e suas guardas; schema/SQL necessario pode ser construido e ensaiado somente ali, conforme o perfil local. Nenhum dado de ensaio, credencial ou escrita chega ao oficial.
 
-REAL: ordem separada. Preservar metodos e visual, verificar compatibilidade com o modelo do dono, ensaiar a migration pertinente e aplicar no oficial somente sob autorizacao e [manutencao](../skills/construir/SKILL.md#modo-manutencao-ao-mexer-no-real). Divergencia do modelo previsto volta ao dono antes de aplicar.
+REAL: ordem separada. Preservar metodos e visual, verificar compatibilidade com o modelo do dono, ensaiar a migration pertinente e aplicar no oficial somente sob autorizacao e manutencao (`prototipo-real`). Divergencia do modelo previsto volta ao dono antes de aplicar.
 
 ## Perfil local de dados
 

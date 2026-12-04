@@ -1,0 +1,56 @@
+---
+name: medir-tela
+description: "Use quando alterar qualquer ponto de uma tela que ja existe (campo, botao, coluna, modal, aba): medir a tela inteira contra o padrao, fazer o ponto pedido e perguntar se padroniza o resto."
+---
+
+# Medir tela
+
+## Quando usar
+- "Muda esse botao", "tira essa coluna", "troca esse campo de lugar".
+- "Padroniza essa tela", "pega tal tela como referencia".
+- Qualquer efeito visual em tela, aba ou modal que ja existe (efeito indireto por CSS ou componente compartilhado conta).
+
+## Consulte antes
+- Catalogo visual do projeto: campo `PADRAO_VISUAL` do AGENTS (o projeto declara o caminho; Mixupa: `docs/architecture/componentes/sistema.padrao_visual.md`, "Mapa rapido" e "Indice de usos"). Formato das secoes: `../../templates/PADRAO_VISUAL.md` (Mapa visual da tela, Matriz de composicao, Medidas e evidencia, Diferencas e excecoes).
+- Documento da tela (TELA.md ou dono equivalente), com o mapa visual atual.
+- `tipos-de-tela` para a linha de cada peca.
+- `references/detalhes.md` (mapa, conferencia, medidas, peculiaridade, edicao pequena, migracao).
+
+## Passos
+1. Gatilho: pedido que muda um ponto de tela existente. No mesmo turno, abrir a tela no ambiente local e medir a TELA INTEIRA, peca por peca, contra o catalogo, em desktop e em largura de celular.
+2. Fazer o ponto pedido com a peca do catalogo; o alcance da escrita e o pedido. Nunca copiar CSS/markup de outra tela nem dar cor, fonte ou espacamento proprios a peca que ja tem padrao. Peca igual repetida na tela (dois botoes Salvar) e o mesmo ponto: pergunta-se o alcance, nao qual.
+3. Entregar a lista curta do que esta fora do padrao e perguntar (abaixo); N = pecas fora do catalogo contadas pela propria IA na tela aberta. A pergunta de aceite do pedido (`fila-de-pedidos`) vem antes desta.
+4. "Padronizar a tela inteira" abre ficha nova na fila, com aceite proprio. "Manter por enquanto" vira ficha parada por modulo, oferecida de novo ao passar pela tela.
+5. Atualizar o mapa visual da tela no documento dono: grupos e presenca, contrato visual, selecao, fonte usada, conformidade e evidencia.
+6. Peculiaridade aprovada: fica registrada como excecao e a padronizacao nao a "corrige"; mudar peculiaridade exige pedido do responsavel.
+7. EDICAO_PEQUENA (texto ou rotulo sem mudar estrutura, ou ajuste que volta ao padrao): dispensa previa e proposta; nao dispensa medir, fiscal nem a pergunta de aceite. Mudar cor, tamanho ou forma de peca do catalogo nao e edicao pequena: pergunta o alcance (`tipos-de-tela`, pergunta 2) e mede a tela inteira. Condicoes exatas em `references/detalhes.md`.
+8. Migrar ao padrao tela por tela, sem lote global sem ordem. Tela fora do catalogo e defeito: apontar e corrigir so no alcance autorizado.
+9. Layout aprovado so muda com pedido do responsavel; mudanca de estrutura visual por iniciativa do executor e revertida.
+10. Decisao de tema ou visual sem referencia: `interface`.
+11. Fechar: `verificar`; depois o `fiscal` (outro agente, em modelo barato; sem subagente: passada separada declarada) repassa a tela no ambiente local, peca por peca, antes da pergunta de aceite e do aviso.
+
+## Perguntas ao responsavel
+"A tela X tem N pontos fora do padrao: [lista curta]. Padronizo a tela inteira?"
+- Padronizar a tela inteira (Recomendado): abre pedido proprio e mostro no fim.
+- So o ponto pedido: nada mais muda agora.
+- Manter por enquanto: vira ficha parada na fila.
+- Outra: descreva.
+
+## Onde documentar
+- Mapa visual e padronizacao: documento da tela.
+- Excecao ou variante: catalogo visual, secao Diferencas e excecoes.
+- Pendencia e "manter por enquanto": fila (`fila-de-pedidos`).
+
+## O fiscal confere
+- Medicao da tela inteira feita no mesmo turno e pergunta enviada [leitura].
+- Ponto alterado usa a peca do catalogo [leitura].
+- Composicao e medidas conferidas na tela aberta, nao em print antigo [leitura].
+- Commit que muda estrutura visual declara o pedido (`Estrutura-visual` com `Pedido-do-dono`) [maquina*].
+- Mapa visual da tela atualizado e coerente com o diff [leitura].
+- Cor solta ou estilo de aba/botao no CSS do modulo [maquina*].
+
+## Sem recurso
+- Sem menu de opcoes: numerar (1 Padronizar a tela inteira, 2 So o ponto pedido, 3 Manter por enquanto, 4 Outra: descreva) e aceitar a resposta pelo numero.
+- Sem subagente: medir e conferir em sequencia, depois reler o mapa contra a tela aberta.
+- Sem navegador ou captura: registrar medicao NAO_VERIFICADO e nunca afirmar conformidade nem aceite.
+- Sem verificador do projeto ([maquina*]): conferir por leitura do diff.

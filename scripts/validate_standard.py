@@ -14,16 +14,62 @@ NAME = "padrao-desenvolvimento"
 MANIFESTS = ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json")
 SKILL_NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SKILL_REF = re.compile(r"(?:skills/|\.\./)(" + SKILL_NAME + r")/SKILL\.md")
+FORMATO_LIVRE = ("desempenho-mobile", "docker-portabilidade", "motion-principles")
+TITULOS = ("Quando usar", "Consulte antes", "Passos", "Perguntas ao responsavel", "Onde documentar",
+           "O fiscal confere", "Sem recurso")
 ROUTES = {
-    "especificar": ("analisar", "interface", "prototipo-real", "verificar"),
-    "analisar": ("especificar", "interface", "verificar", "backup-recuperacao", "desempenho-mobile"),
-    "construir": ("analisar", "especificar", "interface", "verificar", "desempenho-mobile"),
-    "verificar": ("analisar", "especificar", "interface", "construir", "backup-recuperacao", "desempenho-mobile"),
-    "iniciar-projeto": ("analisar", "especificar", "interface", "construir", "backup-recuperacao", "desempenho-mobile"),
-    "prototipo-real": ("especificar", "interface", "verificar", "desempenho-mobile"),
+    "fila-de-pedidos": ("analisar", "especificar", "verificar", "fiscal", "documentacao", "salvar-no-git"),
+    "analisar": ("fila-de-pedidos", "especificar", "atualizar-versao", "backup-recuperacao", "verificar"),
+    "atualizar-versao": ("fila-de-pedidos", "auditar-projeto", "iniciar-projeto"),
+    "especificar": ("tipos-de-tela", "fila-de-pedidos", "construir", "offline-app"),
+    "tipos-de-tela": ("interface", "medir-tela", "especificar", "fiscal"),
+    "medir-tela": ("tipos-de-tela", "interface", "fila-de-pedidos"),
+    "interface": ("tipos-de-tela", "medir-tela", "motion-principles", "desempenho-mobile"),
+    "prototipo": ("prototipo-real", "tipos-de-tela", "fila-de-pedidos"),
+    "prototipo-real": ("prototipo", "banco-de-dados", "seguranca", "salvar-no-git", "verificar"),
+    "construir": ("analisar", "especificar", "molde-de-modulo", "mapa-de-linhas", "verificar", "leveza",
+                  "interface", "desempenho-mobile"),
+    "molde-de-modulo": ("banco-de-dados", "seguranca", "mapa-de-linhas", "offline-app"),
+    "banco-de-dados": ("seguranca", "documentacao", "prototipo-real"),
+    "mapa-de-linhas": ("documentacao", "fiscal"),
+    "seguranca": ("molde-de-modulo", "banco-de-dados", "verificar"),
+    "leveza": ("desempenho-mobile", "fiscal", "banco-de-dados"),
+    "offline-app": ("especificar", "desempenho-mobile", "molde-de-modulo", "fiscal"),
+    "documentacao": ("mapa-de-linhas", "fila-de-pedidos", "analisar", "especificar", "interface"),
+    "dividir-agentes": ("duas-ias", "fiscal", "economia-de-tokens"),
+    "duas-ias": ("salvar-no-git", "dividir-agentes", "fila-de-pedidos"),
+    "verificar": ("fiscal", "construir", "fila-de-pedidos", "analisar", "especificar", "interface",
+                  "backup-recuperacao", "desempenho-mobile"),
+    "fiscal": ("verificar", "salvar-no-git", "duas-ias", "mapa-de-linhas", "leveza"),
+    "salvar-no-git": ("fiscal", "fila-de-pedidos", "duas-ias", "prototipo-real"),
+    "iniciar-projeto": ("auditar-projeto", "atualizar-versao", "analisar", "backup-recuperacao"),
+    "auditar-projeto": ("iniciar-projeto", "fila-de-pedidos", "documentacao"),
+    "evoluir-padrao": ("atualizar-versao", "iniciar-projeto"),
     "desempenho-mobile": ("analisar", "construir", "documentacao", "seguranca", "verificar", "interface"),
-    "documentacao": ("analisar", "especificar", "interface"),
-    "auditar-projeto": ("analisar", "especificar", "interface"),
+}
+# Texto que cada skill dona precisa manter no SKILL.md (comparacao sem diferenciar maiusculas).
+FRAGMENTS = {
+    "fila-de-pedidos": ("Ultimo numero usado", "ABERTO", "FEITO_AGUARDA_OK", "APROVADO_FALTA_DOCUMENTAR",
+                        "A_CONFIRMAR", "voce pediu", "Fila:", "references/detalhes.md"),
+    "especificar": ("precisa existir agora", "Vou construir", "NAO vou construir",
+                    "references/banco-de-perguntas.md"),
+    "tipos-de-tela": ("Gravo como padrao", "references/detalhes.md"),
+    "medir-tela": ("Padronizo a tela inteira", "EDICAO_PEQUENA"),
+    "molde-de-modulo": ("references/detalhes.md",),
+    "offline-app": ("references/detalhes.md", "Mudo em todos agora"),
+    "dividir-agentes": ("Papel", "Escreve", "Consulta", "Contrato", "Devolve", "um escritor por arquivo",
+                        "sem fiscal separado"),
+    "duas-ias": ("VENCIDO", "nunca sobrescrever", "references/registro.md",
+                 "liberar somente a propria reserva"),
+    "fiscal": ("[maquina]", "[leitura]", "references/lista.md", "sem fiscal separado",
+               "reprovar copia visual"),
+    "verificar": ("NAO_EXECUTADO",),
+    "salvar-no-git": ("Pedido N", "Separar hunks"),
+    "atualizar-versao": ("padronizo agora",),
+    "leveza": ("select *",),
+    "iniciar-projeto": ("FONTE_CONSULTADA", "INSTALADO", "ATIVO", "DNA_ID"),
+    "prototipo": ("Nao criar HTML avulso", "dados ficticios"),
+    "analisar": ("cobertura integral da tela por dominio",),
 }
 DOCS = ("README.md", "INSTALL.md", "AGENTS.md", "templates/AGENTS.md", "templates/CLAUDE.md",
         "references/ARQUITETURA.md", "references/DOCUMENTACAO.md", "references/DADOS.md",
@@ -230,6 +276,7 @@ def validate(root: Path) -> list[str]:
             errors.append(f"{relative}: marketplace invalido")
 
     skills: dict[str, str] = {}
+    descriptions: dict[str, str] = {}
     try:
         directory = safe_path("skills")
         folders = sorted(directory.iterdir())
@@ -257,6 +304,7 @@ def validate(root: Path) -> list[str]:
             if not 1 <= len(fields.get("description", "").strip()) <= 1024:
                 raise ValueError("descricao invalida")
             skills[folder.name] = text
+            descriptions[folder.name] = fields["description"].strip()
         except (OSError, UnicodeError, ValueError):
             errors.append(f"{relative}: corpo/metadados invalidos ou ausentes")
     if not skills:
@@ -281,23 +329,34 @@ def validate(root: Path) -> list[str]:
 
     template = docs.get("templates/AGENTS.md", "")
     required_fields = ("PROJETO:", "REPOSITORIO_OFICIAL:", "BRANCH_OFICIAL:", "DOCUMENTACAO_LOCAL:",
+                       "FILA_DE_PEDIDOS:", "PADRAO_TECNICO:", "PADRAO_VISUAL:", "VERIFICADORES:",
                        "PROTECOES_LOCAIS:", f"PADRAO_REPOSITORIO: https://github.com/romulorenatoss-maker/{NAME}",
                        "PADRAO_REF: main", "PADRAO_ENTRADA: README.md", "SETUP_PADRAO:")
     if any(field not in template for field in required_fields):
         errors.append("templates/AGENTS.md: identidade/ponte/protecao incompleta")
-    start = template.partition("PROJETO:")[0]
-    if start.splitlines()[2:3] != ["## Responder e continuar"]:
-        errors.append("templates/AGENTS.md: continuidade deve abrir o modelo")
-    for rule in ("Vale para qualquer IA", "fila de Perguntas por modulo", "no mesmo turno",
-                 "siga o proximo autorizado", "conferencia do fiscal", "## Antes de editar", "versao ativa no cliente", "skill vigente pertinente",
-                 "indice de `analisar`", "abrir DOCUMENTACAO_LOCAL", "dono da regra",
-                 "usar `verificar`", "## Pedido de execucao", "executar e verificar",
-                 "Nao encerrar sugerindo", "impedimento concreto", "sem marcar como concluido"):
-        if rule not in start:
+    if template.splitlines()[:1] != ["# AGENTS.md \u2014 identidade e indice do projeto"]:
+        errors.append("templates/AGENTS.md: titulo do modelo divergente")
+    for rule in ("Vale igual para Claude e Codex", "abra so a skill", "Sem a fonte obrigatoria", "Sem recurso",
+                 "executar e verificar", "impedimento concreto", "sem marcar como concluido"):
+        if rule not in template:
             errors.append(f"templates/AGENTS.md: regra de entrada ausente: {rule}")
+    # Indice "Vai fazer | Abra a skill | Depois": mesma lista de nomes da pasta skills e do catalogo.
+    index_header = "| Vai fazer | Abra a skill | Depois |\n"
+    index_rows = re.findall(r"^\| ([^|\n]+) \| ([^|\n]+) \| ([^|\n]+) \|$",
+                            template.partition(index_header)[2], re.M)
+    index_names = [row[1].strip() for row in index_rows]
+    if index_header not in template:
+        errors.append("templates/AGENTS.md: tabela indice ausente")
+    elif (not index_rows or not index_rows[0][0].startswith("Toda mensagem do responsavel")
+          or index_names[0] != "fila-de-pedidos"):
+        errors.append("templates/AGENTS.md: a primeira linha do indice deve ser a fila de pedidos")
+    for name in sorted(set(index_names) - set(skills)):
+        errors.append(f"templates/AGENTS.md: indice cita skill inexistente: {name}")
+    if set(skills) - set(index_names) or len(index_names) != len(set(index_names)):
+        errors.append("templates/AGENTS.md: indice divergente da pasta skills ou duplicado")
     skill_list = re.compile(r"^\s*-\s+(?:" + "|".join(re.escape(name) for name in skills) + r")\s*$", re.M)
-    if len(template.splitlines()) > 40 or SKILL_REF.search(template) or skill_list.search(template):
-        errors.append("templates/AGENTS.md: deixou de ser minimo ou duplicou skills")
+    if len(template.splitlines()) > 70 or SKILL_REF.search(template):
+        errors.append("templates/AGENTS.md: passou do teto ou aponta caminho de skill")
     if re.search(r"\b\d+ skills\b|VERSAO_MINIMA|plugin (?:install|add|update|marketplace)", template):
         errors.append("templates/AGENTS.md: catalogo/instalacao/versao duplicados")
     if "0393" not in template or "protecoes locais" not in template.lower():
@@ -350,114 +409,121 @@ def validate(root: Path) -> list[str]:
     }.items():
         if any(fragment not in skills.get(name, "") for fragment in fragments):
             errors.append(f"{name}: referencia/gate obrigatorio ausente")
-    # Distribuicao das responsabilidades, nao certificacao de runtime ou obediencia da IA.
-    if "## Instancia e fonte ativa verificaveis" not in skills.get("prototipo-real", ""):
-        errors.append("prototipo-real: fonte dona da paridade ausente")
-    if "### Preservacao por estagio e retirada apos aceite" not in skills.get("prototipo-real", ""):
-        errors.append("prototipo-real: fonte dona da preservacao por estagio ausente")
-    for consumer in ("construir", "verificar"):
-        if "../prototipo-real/SKILL.md#preservacao-por-estagio-e-retirada-apos-aceite" not in skills.get(consumer, ""):
-            errors.append(f"{consumer}: ponte para preservacao por estagio ausente")
-    if "## Integracao de trabalhos concorrentes" not in skills.get("construir", ""):
-        errors.append("construir: integracao concorrente ausente")
-    for consumer in ("analisar", "interface", "verificar", "documentacao"):
-        if "../prototipo-real/SKILL.md#" not in skills.get(consumer, ""):
-            errors.append(f"{consumer}: ponte para paridade ausente")
+    for name, fragments in FRAGMENTS.items():
+        for fragment in fragments:
+            if fragment.casefold() not in skills.get(name, "").casefold():
+                errors.append(f"{name}: regra operacional ausente: {fragment}")
+    # Formato unico das skills proprias; os pacotes importados ficam isentos por lista explicita.
+    for name, text in skills.items():
+        if name in FORMATO_LIVRE:
+            continue
+        body = text.split("---\n", 2)[2]
+
+        def section(title: str) -> str:
+            return body.partition(f"## {title}\n")[2].partition("\n## ")[0]
+
+        problems = []
+        if not descriptions.get(name, "").startswith("Use quando"):
+            problems.append('description deve comecar por "Use quando"')
+        if tuple(re.findall(r"^## (.+)$", body, re.M)) != TITULOS:
+            problems.append("titulos ## fora da lista ou da ordem")
+        if re.search(r"^### ", body, re.M):
+            problems.append("subtitulo ### nao permitido")
+        if len(text.splitlines()) > 80 or len(text) > 7000:
+            problems.append("acima do teto de 80 linhas ou 7000 caracteres")
+        if not section("Perguntas ao responsavel").strip():
+            problems.append("perguntas ao responsavel vazias")
+        if any(re.match(r"\s*(?:-|\d+\.) ", line) and not re.search(r"\[(?:maquina\*?|leitura)\]", line)
+               for line in section("O fiscal confere").splitlines()):
+            problems.append("item do fiscal sem marca [maquina] ou [leitura]")
+        if re.search(r"\b\d{2}/\d{2}/\d{4}\b|Autorizado com", text):
+            problems.append("data ou historico no texto")
+        for problem in problems:
+            errors.append(f"skills/{name}/SKILL.md: formato unico: {problem}")
+    # Outra skill e citada pelo nome; ancora para SKILL.md so dentro dos pacotes importados.
+    skill_anchor = re.compile(r"(?:(" + SKILL_NAME + r")/)?SKILL\.md#")
+    for relative, text in texts.items():
+        parts = relative.split("/")
+        if parts[0] == "skills" and parts[1] in FORMATO_LIVRE:
+            continue
+        if any(match.group(1) not in FORMATO_LIVRE for match in skill_anchor.finditer(text)):
+            errors.append(f"{relative}: ancora para SKILL.md nao permitida")
     # Fonte dona de propriedade/retirada de dados e seus encaminhamentos.
     dados = docs.get("references/DADOS.md", "")
     for heading in ("## Reutilizacao e propriedade de dados", "## Retirada segura de dados e modulos",
                     "## Perfil de comunicacao e chat"):
         if heading not in dados:
             errors.append(f"references/DADOS.md: secao dona ausente: {heading[3:]}")
-    for consumer in ("analisar", "construir", "verificar", "auditar-projeto"):
-        if "../../references/DADOS.md#re" not in skills.get(consumer, ""):
+    for consumer in ("banco-de-dados", "auditar-projeto"):
+        if "../../references/DADOS.md" not in skills.get(consumer, ""):
             errors.append(f"{consumer}: ponte para propriedade de dados ausente")
     # Contratos de preenchimento e suas fontes donas devem viajar no pacote.
     # Presenca/roteamento textual nao valida valores locais ou obediencia do fiscal.
+    visual_owner = "skills/tipos-de-tela/references/detalhes.md"
+    measure_owner = "skills/medir-tela/references/detalhes.md"
     local_contracts = {
         "references/ARQUITETURA.md": ("## Padrao tecnico local",
                                     "### Exemplos de modulo financeiro por stack"),
         "references/DOCUMENTACAO.md": ("## Padroes locais preenchiveis",),
         "templates/PADRAO_TECNICO.md": ("## Stack por escopo", "## Estrutura e nomes",
-                                      "## Referencias por linguagem", "## Verificacao e fiscal"),
+                                      "## Referencias por linguagem", "## Molde de modulo",
+                                      "## Padrao de banco", "## Desempenho (regra leve)",
+                                      "### Mapa do mobile", "## Verificacao e fiscal",
+                                      "### Fila e registro entre IAs"),
         "templates/PADRAO_VISUAL.md": ("## Entrada unica e indice de consulta",
                                      "## Setup e decisoes vigentes", "## Matriz de cobertura",
+                                     "## Tipos de tela",
                                      "## Ficha de peca", "## Matriz de composicao", "## Mapa visual da tela",
                                      "### Aplicacao em botoes, campos e colunas",
                                      "## Medidas e evidencia", "### Densidade de listas e tabelas",
                                      "## Diferencas e excecoes", "## Cobertura e conferencia"),
-        "skills/interface/SKILL.md": ("### Consulta unica dos padroes visuais",
-                                     "### Catalogo local e promocao de uma peca",
-                                     "### Ciclo de vida de uma peca",
-                                     "### Mapa visual documentado da tela",
-                                     "### Conferencia integral em cada passagem",
-                                     "### Consulta e justificativa antes da escrita",
-                                     "### Setup visual por referencia",
-                                     "### Proposta estrutural quando falta referencia",
-                                     "### Registro progressivo das decisoes visuais",
-                                     "### Matriz de composicao e medidas verificaveis",
-                                     "### Desktop e mobile no mesmo padrao",
-                                     "### Contrato de listas e carregamento",
-                                     "### Trava de encerramento da revisao visual"),
-        "skills/verificar/SKILL.md": ("## Conferencia obrigatoria do fiscal",
-                                     "### Cobertura do inventario de desempenho",
-                                     "### Cobertura do mapa visual e dos estados",
-                                     "### Conferencia da composicao e das medidas"),
+        visual_owner: ("## Consulta unica dos padroes visuais",
+                       "## Catalogo local e promocao de uma peca",
+                       "## Ciclo de vida de uma peca",
+                       "## Consulta e justificativa antes da escrita",
+                       "## Setup visual por referencia",
+                       "## Proposta estrutural quando falta referencia",
+                       "## Registro progressivo das decisoes visuais"),
+        measure_owner: ("## Mapa visual documentado da tela",
+                        "## Conferencia integral em cada passagem",
+                        "## Matriz de composicao e medidas verificaveis"),
+        "skills/interface/references/detalhes.md": ("## Desktop e mobile no mesmo padrao",
+                                                   "## Contrato de listas e carregamento"),
+        "skills/fiscal/references/lista.md": ("## Conferencia obrigatoria do fiscal",
+                                             "## Cobertura do inventario de desempenho",
+                                             "## Cobertura do mapa visual e dos estados",
+                                             "## Conferencia da composicao e das medidas"),
+        "skills/prototipo/references/detalhes.md": ("## Instancia e fonte ativa verificaveis",
+                                                   "## Conferencia antes do fechamento do prototipo",
+                                                   "## Construcao funcional local apos o aceite visual"),
+        "skills/prototipo-real/references/detalhes.md": ("## Preservacao por estagio e retirada apos aceite",),
+        "skills/duas-ias/references/registro.md": ("## Integracao de trabalhos concorrentes",),
+        "skills/analisar/references/detalhes.md": ("## Cobertura integral da tela por dominio",),
+        "skills/iniciar-projeto/references/detalhes.md": ("## Setup verificavel pos-instalacao",),
     }
     for relative, headings in local_contracts.items():
         for heading in headings:
             if heading not in texts.get(relative, "").splitlines():
                 errors.append(f"{relative}: contrato local ausente: {heading.lstrip('# ')}")
-    for template_name, owner in (("PADRAO_TECNICO.md", "references/ARQUITETURA.md"),
-                                  ("PADRAO_VISUAL.md", "skills/interface/SKILL.md")):
-        for consumer in ("skills/iniciar-projeto/SKILL.md", "references/DOCUMENTACAO.md", owner):
+    if "Trava de encerramento" not in texts.get("skills/fila-de-pedidos/references/detalhes.md", ""):
+        errors.append("skills/fila-de-pedidos/references/detalhes.md: trava de encerramento ausente")
+    for template_name, owner in (("PADRAO_TECNICO.md", "skills/molde-de-modulo/SKILL.md"),
+                                  ("PADRAO_VISUAL.md", "skills/tipos-de-tela/SKILL.md")):
+        consumers = ["skills/iniciar-projeto/SKILL.md", "references/DOCUMENTACAO.md", owner]
+        if template_name == "PADRAO_TECNICO.md":
+            consumers.append("references/ARQUITETURA.md")
+        for consumer in consumers:
             if f"templates/{template_name})" not in texts.get(consumer, ""):
                 errors.append(f"{consumer}: ponte para {template_name} ausente")
-    for consumer in ("analisar", "iniciar-projeto", "construir", "verificar"):
+    for consumer in ("analisar", "molde-de-modulo", "tipos-de-tela"):
         if "../../references/DOCUMENTACAO.md#padroes-locais-preenchiveis)" not in skills.get(consumer, ""):
             errors.append(f"{consumer}: consulta aos padroes locais ausente")
-    # As entradas apontam para os contratos donos, sem duplicar regras no bootstrap/fiscal.
+    # Os modelos e a referencia documental apontam para as donas do catalogo e da medicao.
     # Esta guarda detecta perda de distribuicao; nao mede pixels nem avalia decisoes de um agente.
-    visual_routes = {
-        "skills/interface/SKILL.md": ("../../templates/PADRAO_VISUAL.md#entrada-unica-e-indice-de-consulta",
-                                     "../../templates/PADRAO_VISUAL.md#matriz-de-cobertura",
-                                     "../../templates/PADRAO_VISUAL.md#aplicacao-em-botoes-campos-e-colunas",
-                                     "../../templates/PADRAO_VISUAL.md#mapa-visual-da-tela"),
-        "skills/analisar/SKILL.md": ("../interface/SKILL.md#consulta-unica-dos-padroes-visuais",
-                                    "../interface/SKILL.md#conferencia-integral-em-cada-passagem",
-                                    "../interface/SKILL.md#proposta-estrutural-quando-falta-referencia"),
-        "skills/iniciar-projeto/SKILL.md": ("../interface/SKILL.md#setup-visual-por-referencia",),
-        "skills/construir/SKILL.md": ("../interface/SKILL.md#registro-progressivo-das-decisoes-visuais",
-                                     "../interface/SKILL.md#mapa-visual-documentado-da-tela",
-                                     "../interface/SKILL.md#consulta-unica-dos-padroes-visuais",
-                                     "../interface/SKILL.md#conferencia-integral-em-cada-passagem",
-                                     "../interface/SKILL.md#proposta-estrutural-quando-falta-referencia",
-                                     "../interface/SKILL.md#consulta-e-justificativa-antes-da-escrita"),
-        "skills/documentacao/SKILL.md": ("../interface/SKILL.md#registro-progressivo-das-decisoes-visuais",),
-        "skills/verificar/SKILL.md": ("../interface/SKILL.md#matriz-de-composicao-e-medidas-verificaveis",
-                                     "../interface/SKILL.md#registro-progressivo-das-decisoes-visuais",
-                                     "../interface/SKILL.md#mapa-visual-documentado-da-tela",
-                                     "../interface/SKILL.md#consulta-unica-dos-padroes-visuais",
-                                     "../interface/SKILL.md#conferencia-integral-em-cada-passagem",
-                                     "../interface/SKILL.md#proposta-estrutural-quando-falta-referencia",
-                                     "../interface/SKILL.md#consulta-e-justificativa-antes-da-escrita",
-                                     "../interface/SKILL.md#trava-de-encerramento-da-revisao-visual"),
-        "references/DOCUMENTACAO.md": ("../skills/interface/SKILL.md#registro-progressivo-das-decisoes-visuais",
-                                       "../skills/interface/SKILL.md#mapa-visual-documentado-da-tela",
-                                       "../skills/interface/SKILL.md#consulta-unica-dos-padroes-visuais",
-                                       "../skills/interface/SKILL.md#conferencia-integral-em-cada-passagem",
-                                       "../skills/interface/SKILL.md#matriz-de-composicao-e-medidas-verificaveis"),
-        "templates/PADRAO_VISUAL.md": ("../skills/interface/SKILL.md#setup-visual-por-referencia",
-                                      "../skills/interface/SKILL.md#consulta-unica-dos-padroes-visuais",
-                                      "../skills/interface/SKILL.md#conferencia-integral-em-cada-passagem",
-                                      "../skills/interface/SKILL.md#mapa-visual-documentado-da-tela",
-                                      "../skills/interface/SKILL.md#consulta-e-justificativa-antes-da-escrita",
-                                      "../skills/interface/SKILL.md#registro-progressivo-das-decisoes-visuais"),
-    }
-    for consumer, targets in visual_routes.items():
-        for target in targets:
-            if f"]({target})" not in texts.get(consumer, ""):
-                errors.append(f"{consumer}: ponte para contrato visual ausente: {target.split('#', 1)[1]}")
+    for consumer in ("templates/PADRAO_VISUAL.md", "references/DOCUMENTACAO.md"):
+        for target in (visual_owner, measure_owner):
+            if f"](../{target}" not in texts.get(consumer, ""):
+                errors.append(f"{consumer}: ponte para contrato visual ausente: {target}")
     # Protege o indice unico e o mapa distribuidos, nao a descoberta/medicao de uma tela.
     visual_template = docs.get("templates/PADRAO_VISUAL.md", "")
     visual_index = visual_template.partition("## Matriz de cobertura\n")[2].partition("\n## ")[0]
@@ -475,39 +541,18 @@ def validate(root: Path) -> list[str]:
             errors.append(f"templates/PADRAO_VISUAL.md: campo separado do mapa ausente: {field}")
     # Preserva o contrato de cobertura e seus encaminhamentos, nao a execucao
     # da descoberta, fiscalizacao ou testes em uma tela consumidora.
-    coverage_contracts = {
-        "skills/analisar/SKILL.md": "## Cobertura integral da tela por dominio",
-        "references/DOCUMENTACAO.md": "### Cobertura da tela por dominio",
-        "skills/seguranca/SKILL.md": "## Triagem de seguranca da tela inteira",
-        "skills/verificar/SKILL.md": "### Cobertura integral da tela por dominio",
-        "skills/prototipo-real/SKILL.md": "## Conferencia antes do fechamento do prototipo",
-    }
-    for owner, heading in coverage_contracts.items():
-        if heading not in texts.get(owner, "").splitlines():
-            errors.append(f"{owner}: contrato de cobertura ausente: {heading.lstrip('# ')}")
+    if "### Cobertura da tela por dominio" not in texts.get("references/DOCUMENTACAO.md", "").splitlines():
+        errors.append("references/DOCUMENTACAO.md: contrato de cobertura ausente: Cobertura da tela por dominio")
+    if "`seguranca`" not in texts.get("references/SEGURANCA.md", ""):
+        errors.append("references/SEGURANCA.md: ponte para a skill seguranca ausente")
     coverage_anchor = "#cobertura-integral-da-tela-por-dominio"
-    coverage_record = "#cobertura-da-tela-por-dominio"
+    coverage_owner = "../skills/analisar/references/detalhes.md" + coverage_anchor
     coverage_routes = {
-        "README.md": ("skills/analisar/SKILL.md" + coverage_anchor,
-                      "skills/verificar/SKILL.md" + coverage_anchor,
-                      "skills/prototipo-real/SKILL.md#conferencia-antes-do-fechamento-do-prototipo"),
-        "skills/analisar/SKILL.md": ("../../references/DOCUMENTACAO.md" + coverage_record,
-                                    "../verificar/SKILL.md" + coverage_anchor),
-        "references/DOCUMENTACAO.md": ("../skills/analisar/SKILL.md" + coverage_anchor,
-                                       "../skills/verificar/SKILL.md" + coverage_anchor),
-        "templates/PADRAO_TECNICO.md": ("../skills/analisar/SKILL.md" + coverage_anchor,),
-        "skills/construir/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,),
-        "skills/interface/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,),
-        "skills/seguranca/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,),
+        "references/DOCUMENTACAO.md": (coverage_owner,),
+        "templates/PADRAO_TECNICO.md": (coverage_owner,),
         "skills/desempenho-mobile/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,),
         "skills/desempenho-mobile/references/construcao.md": ("../../analisar/SKILL.md" + coverage_anchor,),
         "skills/desempenho-mobile/references/medicao-aceite.md": ("../../analisar/SKILL.md" + coverage_anchor,),
-        "references/SEGURANCA.md": ("../skills/seguranca/SKILL.md#triagem-de-seguranca-da-tela-inteira",),
-        "skills/verificar/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,
-                                     "../../references/DOCUMENTACAO.md" + coverage_record,
-                                     "../seguranca/SKILL.md#triagem-de-seguranca-da-tela-inteira"),
-        "skills/prototipo-real/SKILL.md": ("../analisar/SKILL.md" + coverage_anchor,
-                                         "../verificar/SKILL.md" + coverage_anchor),
     }
     for consumer, targets in coverage_routes.items():
         for target in targets:
@@ -551,8 +596,6 @@ def validate(root: Path) -> list[str]:
         "references/DADOS.md": "../skills/desempenho-mobile/references/offline-atualizacao.md#persistencia-e-sessao-local",
         "references/DOCUMENTACAO.md": "../skills/desempenho-mobile/SKILL.md#documentos-e-arquivos-desde-a-primeira-capacidade",
         "templates/PADRAO_TECNICO.md": "../skills/desempenho-mobile/SKILL.md",
-        "skills/construir/SKILL.md": "../desempenho-mobile/references/offline-atualizacao.md#operacao-e-sincronizacao",
-        "skills/verificar/SKILL.md": "../desempenho-mobile/references/medicao-aceite.md#cenarios-de-aceite",
     }
     for consumer, target in mobile_routes.items():
         if f"]({target})" not in texts.get(consumer, ""):
@@ -570,10 +613,6 @@ def validate(root: Path) -> list[str]:
         "templates/PADRAO_TECNICO.md": ("../skills/desempenho-mobile/references/construcao.md" + inventory_anchor,),
         "references/DOCUMENTACAO.md": ("../skills/desempenho-mobile/references/construcao.md" + inventory_anchor,),
         "references/DADOS.md": ("../skills/desempenho-mobile/references/construcao.md" + inventory_anchor,),
-        "skills/analisar/SKILL.md": ("../desempenho-mobile/references/construcao.md" + inventory_anchor,),
-        "skills/construir/SKILL.md": ("../desempenho-mobile/references/construcao.md" + inventory_anchor,),
-        "skills/interface/SKILL.md": ("../desempenho-mobile/references/construcao.md" + inventory_anchor,),
-        "skills/verificar/SKILL.md": ("../desempenho-mobile/references/medicao-aceite.md" + review_anchor,),
     }
     for consumer, targets in performance_routes.items():
         for target in targets:
@@ -603,7 +642,7 @@ def validate(root: Path) -> list[str]:
         "skills/interface/SKILL.md": ("references/design-metodo.md", "references/design-perfis.md",
                                       "references/design-base.md", "references/design-catalogo.md",
                                       "references/design-fontes-mcp.md", "references/fontes.lock.json"),
-        "skills/verificar/SKILL.md": ("../interface/references/design-metodo.md",),
+        "skills/fiscal/references/lista.md": ("../../interface/references/design-metodo.md",),
         "templates/PADRAO_VISUAL.md": ("../skills/interface/references/design-metodo.md",),
         "INSTALL.md": ("skills/interface/references/design-fontes-mcp.md",),
     }
@@ -611,35 +650,18 @@ def validate(root: Path) -> list[str]:
         for target in targets:
             if f"]({target})" not in texts.get(consumer, ""):
                 errors.append(f"{consumer}: ponte obrigatoria de design ausente: {target}")
+    setup_owner = "skills/iniciar-projeto/references/detalhes.md#setup-verificavel-pos-instalacao"
     entry_routes = {
-        "README.md": ("docs/historico-distribuicao.md", "skills/iniciar-projeto/SKILL.md#setup-verificavel-pos-instalacao",
-                      "skills/interface/SKILL.md#rota-visual-curta", "skills/prototipo-real/SKILL.md#front-end-primeiro-na-fonte-ativa"),
-        "INSTALL.md": ("skills/iniciar-projeto/SKILL.md#setup-verificavel-pos-instalacao",),
-        "skills/analisar/SKILL.md": ("../interface/SKILL.md#rota-visual-curta",
-                                     "../../references/ARQUITETURA.md#catalogo-condicional-de-criacao"),
-        "skills/prototipo-real/SKILL.md": ("../verificar/SKILL.md#checklist-de-fechamento-por-edicao",
-                                           "../interface/SKILL.md#edicao-pontual-e-previa-quando-necessaria"),
-        "skills/verificar/SKILL.md": ("references/cenarios.md", "../interface/SKILL.md#edicao-pontual-e-previa-quando-necessaria"),
+        "README.md": ("docs/historico-distribuicao.md", setup_owner),
+        "INSTALL.md": (setup_owner,),
+        "skills/verificar/SKILL.md": ("references/cenarios.md",),
     }
     for owner, targets in entry_routes.items():
         for target in targets:
             if f"]({target})" not in texts.get(owner, ""):
                 errors.append(f"{owner}: ponte da rota curta ausente: {target}")
-    for name, fragments in {
-        "iniciar-projeto": ("## Setup verificavel pos-instalacao", "FONTE_CONSULTADA", "INSTALADO", "ATIVO", "DNA_ID"),
-        "interface": ("## Rota visual curta", "EDICAO_PEQUENA", "somente a pergunta final e dispensada", "Silencio passivo, novo pedido", "**Aprovar esta revisao**", "**Adiar sem aprovar**", "seletor/modal nativo"),
-        "prototipo-real": ("## Front-end primeiro na fonte ativa", "Nao criar HTML avulso", "dados ficticios"),
-        "construir": ("### Passagem de vez e commit seletivo", "liberar somente a propria reserva", "Separar hunks"),
-        "verificar": ("## Checklist de fechamento por edicao", "reprovar copia visual", "outro agente quando permitido"),
-    }.items():
-        if any(fragment.casefold() not in skills.get(name, "").casefold() for fragment in fragments):
-            errors.append(f"{name}: regra operacional da rota curta ausente")
     economy_routes = {
-        "skills/analisar/SKILL.md": "../economia-de-tokens/SKILL.md",
-        "skills/construir/SKILL.md": "../economia-de-tokens/SKILL.md",
-        "skills/iniciar-projeto/SKILL.md": "../economia-de-tokens/SKILL.md",
         "skills/interface/references/design-fontes-mcp.md": "../../economia-de-tokens/SKILL.md",
-        "skills/verificar/SKILL.md": "../economia-de-tokens/SKILL.md#conferencia-de-economia-e-continuidade",
         "skills/economia-de-tokens/SKILL.md": "references/clientes.md",
     }
     for consumer, target in economy_routes.items():
@@ -663,7 +685,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}")
         return 1
-    print("PASSOU — manifests, catalogo central, skills, templates, links, roteamento, acervo e paridade MCP.")
+    print("PASSOU — manifests, catalogo, indice do modelo, formato unico das skills, links, roteamento, acervo e paridade MCP.")
     print("Nao certifica ativacao no host, comportamento do agente, telas ou bloqueio universal de escrita.")
     return 0
 

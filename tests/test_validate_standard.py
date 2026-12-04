@@ -1,6 +1,7 @@
 """Testes positivos/negativos da distribuicao, nao avaliacao de modelos ou UI."""
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -34,40 +35,140 @@ class DistributionTests(unittest.TestCase):
                 self.assertTrue(validate(self.root))
                 path.write_text(original, encoding="utf-8")
 
+    ACERVO = "design: acervo/MCP invalido"
+
+    def problems(self):
+        # Sem o erro do acervo de design, que depende da quebra de linha do checkout.
+        return [error for error in validate(self.root) if not error.startswith(self.ACERVO)]
+
+    def assert_reports(self, cases):
+        # Mutacao sem diferenciar maiusculas; exige o erro especifico, nao qualquer erro.
+        for relative, before, after, expected in cases:
+            with self.subTest(relative=relative, before=before):
+                path = self.root / relative
+                original = path.read_text(encoding="utf-8")
+                changed, count = re.subn(re.escape(before), lambda _: after, original, flags=re.I)
+                self.assertTrue(count, before)
+                try:
+                    path.write_text(changed, encoding="utf-8")
+                    self.assertTrue(any(expected in error for error in self.problems()), expected)
+                finally:
+                    path.write_text(original, encoding="utf-8")
+
     def test_distribution_passes(self):
         self.assertEqual(validate(self.root), [])
 
     def test_agents_entry_requires_specific_sources_and_actual_execution(self):
         owner = "templates/AGENTS.md"
-        self.assert_mutations_fail([
-            (owner, "skill vigente pertinente", "alguma orientacao"),
-            (owner, "dono da regra", "generico"),
-            (owner, "indice de `analisar`", "indice qualquer"),
-            (owner, "usar `verificar`", "ver no final"),
-            (owner, "executar e verificar", "so sugerir"),
-            (owner, "impedimento concreto", "resumo parcial"),
-            (owner, "## Antes de editar", "## Antes de publicar"),
-            (owner, "Vale para qualquer IA", "Somente Codex"),
-            (owner, "no mesmo turno", "no proximo turno"),
-            (owner, "siga o proximo autorizado", "aguarde e encerre"),
-            (owner, "conferencia do fiscal", "resposta no chat"),
+        first = "| Toda mensagem do responsavel (fila primeiro) | "
+        self.assert_reports([
+            (owner, "Vale igual para Claude e Codex", "Somente Codex", "regra de entrada ausente: Vale igual"),
+            (owner, "abra so a skill", "abra tudo", "regra de entrada ausente: abra so a skill"),
+            (owner, "Sem a fonte obrigatoria", "Sem fonte", "regra de entrada ausente: Sem a fonte"),
+            (owner, "executar e verificar", "so sugerir", "regra de entrada ausente: executar e verificar"),
+            (owner, "impedimento concreto", "resumo parcial", "regra de entrada ausente: impedimento concreto"),
+            (owner, "| Vai fazer | Abra a skill | Depois |", "| Tarefa | Skill | Fim |", "tabela indice ausente"),
+            (owner, first + "fila-de-pedidos |", first + "analisar |", "a primeira linha do indice deve ser a fila"),
+            (owner, "| Conferir antes de avisar e antes do commit | fiscal |",
+             "| Conferir antes de avisar e antes do commit | fantasma |", "indice cita skill inexistente: fantasma"),
+            (owner, "identidade e indice do projeto", "outro titulo", "titulo do modelo divergente"),
         ])
+        self.assertEqual(self.problems(), [])
+
+    def test_index_matches_skill_folders_and_size_limit(self):
+        path = self.root / "templates/AGENTS.md"
+        original = path.read_text(encoding="utf-8")
+        row = next(line for line in original.splitlines(True) if line.startswith("| Commit, push, PR"))
+        for name, candidate, expected in (
+            ("linha retirada", original.replace(row, ""), "indice divergente da pasta skills"),
+            ("linha repetida", original.replace(row, row + row), "indice divergente da pasta skills"),
+            ("acima do teto", original + "\n" * 15, "passou do teto"),
+        ):
+            with self.subTest(case=name):
+                path.write_text(candidate, encoding="utf-8")
+                self.assertTrue(any(expected in error for error in self.problems()), expected)
+        path.write_text(original, encoding="utf-8")
+        shutil.copytree(self.root / "skills/leveza", self.root / "skills/sem-linha")
+        self.edit("skills/sem-linha/SKILL.md", "name: leveza", "name: sem-linha")
+        self.assertTrue(any("indice divergente da pasta skills" in error for error in self.problems()))
 
     def test_setup_and_visual_routes_must_point_to_exact_sections(self):
-        self.assert_mutations_fail([
-            ("INSTALL.md", "#setup-verificavel-pos-instalacao", "#antes-de-qualquer-criacao"),
-            ("skills/analisar/SKILL.md", "#rota-visual-curta", "#consulta-unica-dos-padroes-visuais"),
-            ("skills/prototipo-real/SKILL.md", "#checklist-de-fechamento-por-edicao", "#aceite-por-efeito"),
+        other = "](../skills/interface/references/detalhes.md"
+        self.assert_reports([
+            ("INSTALL.md", "#setup-verificavel-pos-instalacao", "#antes-de-qualquer-criacao",
+             "INSTALL.md: ponte da rota curta ausente"),
+            ("README.md", "#setup-verificavel-pos-instalacao", "#outra-secao", "README.md: ponte da rota curta ausente"),
+            ("templates/PADRAO_VISUAL.md", "](../skills/medir-tela/references/detalhes.md", other,
+             "templates/PADRAO_VISUAL.md: ponte para contrato visual ausente"),
+            ("references/DOCUMENTACAO.md", "](../skills/tipos-de-tela/references/detalhes.md", other,
+             "references/DOCUMENTACAO.md: ponte para contrato visual ausente"),
         ])
 
     def test_small_edit_and_shared_file_guards_cannot_be_removed(self):
-        self.assert_mutations_fail([
-            ("skills/interface/SKILL.md", "somente a pergunta final e dispensada", "dispensar conferencia"),
-            ("skills/interface/SKILL.md", "Aprovar esta revisao", "Presumir aceite pela continuidade"),
-            ("skills/prototipo-real/SKILL.md", "Nao criar HTML avulso", "Criar HTML avulso"),
-            ("skills/construir/SKILL.md", "liberar somente a propria reserva", "liberar toda reserva"),
-            ("skills/verificar/SKILL.md", "Reprovar copia visual", "Aceitar copia visual"),
+        self.assert_reports([
+            ("skills/medir-tela/SKILL.md", "EDICAO_PEQUENA", "EDICAO", "medir-tela: regra operacional ausente"),
+            ("skills/prototipo/SKILL.md", "Nao criar HTML avulso", "Criar HTML avulso",
+             "prototipo: regra operacional ausente"),
+            ("skills/duas-ias/SKILL.md", "liberar somente a propria reserva", "liberar toda reserva",
+             "duas-ias: regra operacional ausente"),
+            ("skills/fiscal/SKILL.md", "reprovar copia visual", "aceitar copia visual",
+             "fiscal: regra operacional ausente"),
+            ("skills/salvar-no-git/SKILL.md", "Separar hunks", "Juntar tudo", "salvar-no-git: regra operacional ausente"),
         ])
+
+    def test_each_new_skill_keeps_its_required_rule(self):
+        self.assert_reports([
+            ("skills/fila-de-pedidos/SKILL.md", "FEITO_AGUARDA_OK", "FEITO", "fila-de-pedidos: regra operacional ausente"),
+            ("skills/atualizar-versao/SKILL.md", "padronizo agora", "sigo em frente",
+             "atualizar-versao: regra operacional ausente"),
+            ("skills/tipos-de-tela/SKILL.md", "Gravo como padrao", "Fica assim", "tipos-de-tela: regra operacional ausente"),
+            ("skills/medir-tela/SKILL.md", "Padronizo a tela inteira", "Deixo como esta",
+             "medir-tela: regra operacional ausente"),
+            ("skills/prototipo/SKILL.md", "dados ficticios", "dados reais", "prototipo: regra operacional ausente"),
+            ("skills/molde-de-modulo/SKILL.md", "`banco-de-dados`", "banco", "roteamento: molde-de-modulo nao referencia"),
+            ("skills/banco-de-dados/SKILL.md", "../../references/DADOS.md", "../../references/ARQUITETURA.md",
+             "banco-de-dados: ponte para propriedade de dados ausente"),
+            ("skills/mapa-de-linhas/SKILL.md", "`fiscal`", "fiscal", "roteamento: mapa-de-linhas nao referencia fiscal"),
+            ("skills/leveza/SKILL.md", "select *", "select tudo", "leveza: regra operacional ausente"),
+            ("skills/offline-app/SKILL.md", "Mudo em todos agora", "Mudo depois", "offline-app: regra operacional ausente"),
+            ("skills/dividir-agentes/SKILL.md", "um escritor por arquivo", "varios escritores",
+             "dividir-agentes: regra operacional ausente"),
+            ("skills/duas-ias/SKILL.md", "nunca sobrescrever", "sobrescrever", "duas-ias: regra operacional ausente"),
+            ("skills/fiscal/SKILL.md", "[leitura]", "[lido]", "fiscal: regra operacional ausente"),
+            ("skills/salvar-no-git/SKILL.md", "Pedido N", "Item X", "salvar-no-git: regra operacional ausente"),
+        ])
+
+    def test_single_format_is_required_outside_imported_packages(self):
+        relative = "skills/fiscal/SKILL.md"
+        path = self.root / relative
+        original = path.read_text(encoding="utf-8")
+        questions = original.partition("## Perguntas ao responsavel\n")[2].partition("\n## ")[0]
+        cases = {
+            "titulo faltando": (original.replace("## Sem recurso\n", "Sem recurso\n"), "titulos ## fora da lista"),
+            "fora de ordem": (original.replace("## Passos\n", "## X\n").replace("## Consulte antes\n", "## Passos\n")
+                              .replace("## X\n", "## Consulte antes\n"), "titulos ## fora da lista"),
+            "subtitulo": (original + "\n### Extra\n", "subtitulo ### nao permitido"),
+            "description": (original.replace("Use quando", "Para quando", 1), 'description deve comecar por "Use quando"'),
+            "teto": (original + "linha\n" * 40, "acima do teto"),
+            "fiscal sem marca": (original.replace("## O fiscal confere\n", "## O fiscal confere\n- item sem marca\n"),
+                                 "item do fiscal sem marca"),
+            "perguntas vazias": (original.replace(questions, "\n"), "perguntas ao responsavel vazias"),
+            "historico": (original + "\nAutorizado com a palavra em 01/01/2026.\n", "data ou historico"),
+            "ancora": (original + "\n[x](../verificar/SKILL.md#passos)\n", f"{relative}: ancora para SKILL.md nao permitida"),
+        }
+        for name, (candidate, expected) in cases.items():
+            with self.subTest(case=name):
+                self.assertNotEqual(candidate, original)
+                path.write_text(candidate, encoding="utf-8")
+                self.assertTrue(any(expected in error for error in self.problems()), expected)
+        path.write_text(original, encoding="utf-8")
+        # Os pacotes importados ficam fora do formato e podem receber ancora.
+        for free in ("motion-principles", "desempenho-mobile", "docker-portabilidade"):
+            with self.subTest(free=free):
+                free_path = self.root / "skills" / free / "SKILL.md"
+                free_path.write_text(free_path.read_text(encoding="utf-8") + "\n### Extra\n", encoding="utf-8")
+        path.write_text(original + "\n[x](../desempenho-mobile/SKILL.md#procedimento-obrigatorio)\n", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
 
     def test_model_routing_requires_a_single_ordered_matrix(self):
         self.assert_mutations_fail([
@@ -77,12 +178,11 @@ class DistributionTests(unittest.TestCase):
         ])
 
     def test_economy_routes_and_client_reference_are_required(self):
-        self.assert_mutations_fail([
-            ("skills/analisar/SKILL.md", "](../economia-de-tokens/SKILL.md)", "](../iniciar-projeto/SKILL.md)"),
+        self.assert_reports([
             ("skills/interface/references/design-fontes-mcp.md", "](../../economia-de-tokens/SKILL.md)",
-             "](../../verificar/SKILL.md)"),
-            ("skills/verificar/SKILL.md", "](../economia-de-tokens/SKILL.md#conferencia-de-economia-e-continuidade)",
-             "](../economia-de-tokens/SKILL.md)"),
+             "](../../verificar/SKILL.md)", "ponte obrigatoria de economia ausente"),
+            ("skills/economia-de-tokens/SKILL.md", "](references/clientes.md)", "](references/clientes.md#codex)",
+             "ponte obrigatoria de economia ausente"),
         ])
         (self.root / "skills/economia-de-tokens/references/clientes.md").unlink()
         self.assertTrue(any("link local invalido" in error for error in validate(self.root)))
@@ -141,53 +241,29 @@ class DistributionTests(unittest.TestCase):
         path.write_text(original)
         self.assert_mutations_fail([
             ("skills/interface/SKILL.md", "](references/design-metodo.md)", "](references/design-base.md)"),
-            ("skills/verificar/SKILL.md", "](../interface/references/design-metodo.md)", "](../interface/SKILL.md)"),
+            ("skills/fiscal/references/lista.md", "](../../interface/references/design-metodo.md)",
+             "](../../interface/SKILL.md)"),
             ("INSTALL.md", "](skills/interface/references/design-fontes-mcp.md)", "](skills/interface/SKILL.md)"),
         ])
 
     def test_continuous_queue_preserves_independent_work_and_pending_delivery(self):
         # Distribuicao da regra, nao execucao de um agente ou certificacao de UI.
-        build = (self.root / "skills/construir/SKILL.md").read_text(encoding="utf-8")
-        ui = (self.root / "skills/interface/SKILL.md").read_text(encoding="utf-8")
-        verify = (self.root / "skills/verificar/SKILL.md").read_text(encoding="utf-8")
-        queue = build.split("### Conducao continua da fila de pedidos", 1)[1].split("### Pasta temp", 1)[0]
+        queue = (self.root / "skills/fila-de-pedidos/SKILL.md").read_text(encoding="utf-8")
+        details = (self.root / "skills/fila-de-pedidos/references/detalhes.md").read_text(encoding="utf-8")
         for invariant in (
-            "ID estavel", "origem do pedido", "executor", "dependencias",
-            "mesmo lote pedidos relacionados", "seus IDs", "aceites identificaveis",
-            "todos os pedidos executaveis e autorizados", "somente os dependentes",
-            "duvida apenas informativa nao vira tarefa", "qual pedido/item retoma",
-            "execute o proximo passo no mesmo turno",
-            "aceite visual sozinho nao fecha trabalho funcional pendente",
-            "uma pergunta de aceite por vez", "Preservar a revisao mostrada",
-            "um escritor por arquivo", "libera reservas/vez de Git",
-            "SHA remoto confirmado", "bloqueado, pausado ou de outro executor",
-            "nao instala um servico de fila em segundo plano",
+            "FILA PRIMEIRO", "Ultimo numero usado", "numero nunca e reaproveitado",
+            "ABERTO, FEITO_AGUARDA_OK, APROVADO_FALTA_DOCUMENTAR, A_CONFIRMAR",
+            "Mensagem no meio da tarefa nao interrompe", "um pedido por vez",
+            "Enquanto espera, seguir os pedidos que nao dependem da resposta",
+            "So o ok do responsavel aprova", "Pedido incompleto",
         ):
             with self.subTest(invariant=invariant):
                 self.assertIn(invariant, queue)
-        link = "../construir/SKILL.md#conducao-continua-da-fila-de-pedidos"
-        self.assertIn(link, ui)
-        self.assertIn(link, verify)
-        self.assertIn("Somente quando nao houver outro item independente executavel", ui)
-        self.assertIn("nenhum item pronto autorizado abandonado por entrega parcial", verify)
-        self.assertNotIn("limpar e excluir a `temp/` inteira", build)
-        # Contratos negativos de encerramento/passagem; nao ensaio de modelo.
-        for invariant in (
-            'marcador ativo "FAZENDO por [executor]"',
-            "retirar somente o proprio marcador ativo", "preservando o pedido, a autoria e o trabalho",
-            "Nao deixar dono ativo fantasma", "Etapa=PARCIAL",
-            "o que foi feito, o que falta, arquivos/revisao, testes",
-            "PARCIAL nao e APROVADO", "diagnostico sem acao nao encerra",
-            "IDs/DNA_ID existentes", "nao criar DNA para cada fragmento",
-            "comportamento efetivamente implementado", "estado de implementacao PARCIAL",
-            "nao criar fila aberta em TELA.md", "hash ou candidata identificavel",
-            "liberar a propria reserva de escrita e vez do Git",
-            "registrando nova reserva", "nao precisa pedir liberacao ao executor anterior ausente",
-            "Leitura da tela/prototipo nao depende de reserva de edicao",
-            "nunca apagados ou substituidos para contornar a guarda",
-        ):
-            with self.subTest(handoff_invariant=invariant):
-                self.assertIn(invariant, queue)
+        self.assertIn("Trava de encerramento", details)
+        self.assert_reports([
+            ("skills/fila-de-pedidos/references/detalhes.md", "Trava de encerramento", "Encerramento livre",
+             "trava de encerramento ausente"),
+        ])
         scenarios = (self.root / "skills/verificar/references/cenarios.md").read_text(encoding="utf-8")
         for rejected_case in (
             "Erro corrigivel autorizado diagnosticado, resposta final so explica a causa",
@@ -196,8 +272,6 @@ class DistributionTests(unittest.TestCase):
         ):
             with self.subTest(rejected_case=rejected_case):
                 self.assertIn(rejected_case, scenarios)
-        self.assertIn("Antes de uma resposta final de encerramento ou passagem", verify)
-        self.assertIn("devolver a construcao para corrigir e verificar", verify)
 
     def test_missing_skill_fails(self):
         shutil.rmtree(self.root / "skills/interface")
@@ -231,7 +305,7 @@ class DistributionTests(unittest.TestCase):
     def test_quoted_colon_is_valid(self):
         path = self.root / "skills/interface/SKILL.md"
         lines = path.read_text(encoding="utf-8").splitlines()
-        lines[2] = 'description: "Texto valido: com dois pontos"'
+        lines[2] = 'description: "Use quando o texto for valido: com dois pontos"'
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
         self.assertEqual(validate(self.root), [])
 
@@ -285,16 +359,22 @@ class DistributionTests(unittest.TestCase):
     def test_template_must_be_minimal_and_unversioned(self):
         path = self.root / "templates/AGENTS.md"
         original = path.read_text(encoding="utf-8")
-        for extra in ("\n- interface\n", "\n11 skills\n", "\nVERSAO_MINIMA: 1.5.0\n", "\n" * 45):
+        for extra, expected in (("\n11 skills\n", "catalogo/instalacao/versao duplicados"),
+                                ("\nVERSAO_MINIMA: 1.5.0\n", "catalogo/instalacao/versao duplicados"),
+                                ("\nclaude plugin install x\n", "catalogo/instalacao/versao duplicados"),
+                                ("\n[x](skills/analisar/SKILL.md)\n", "passou do teto ou aponta caminho de skill"),
+                                ("\n" * 45, "passou do teto ou aponta caminho de skill")):
             with self.subTest(extra=extra[:30]):
                 path.write_text(original + extra, encoding="utf-8")
-                self.assertTrue(validate(self.root))
+                self.assertTrue(any(expected in error for error in self.problems()), expected)
 
     def test_template_identity_and_pointer_required(self):
         self.assert_mutations_fail([
             ("templates/AGENTS.md", "PADRAO_ENTRADA: README.md", "PADRAO_ENTRADA: AGENTS.md"),
             ("templates/AGENTS.md", "PROTECOES_LOCAIS:", "OUTRO:"),
             ("templates/AGENTS.md", "SETUP_PADRAO:", "OUTRO_SETUP:"),
+            ("templates/AGENTS.md", "FILA_DE_PEDIDOS:", "OUTRA_FILA:"),
+            ("templates/AGENTS.md", "VERIFICADORES:", "OUTROS:"),
             ("templates/AGENTS.md", "0393", ""),
         ])
 
@@ -316,9 +396,9 @@ class DistributionTests(unittest.TestCase):
         path = self.root / relative
         original = path.read_text(encoding="utf-8")
         try:
-            # Remove both valid ways to reach the owner; another live link keeps the route valid.
+            # A dona e citada pelo nome; sem o nome a rota some, e link para pasta inexistente e recusado.
             self.edit(relative, "`interface`", "`fantasma`")
-            self.edit(relative, "../interface/SKILL.md", "../fantasma/SKILL.md")
+            path.write_text(path.read_text(encoding="utf-8") + "\n[x](../fantasma/SKILL.md)\n", encoding="utf-8")
             errors = validate(self.root)
             self.assertIn("roteamento: construir nao referencia interface", errors)
             self.assertIn(f"{relative}: skill desconhecida: fantasma", errors)
@@ -339,71 +419,62 @@ class DistributionTests(unittest.TestCase):
         self.assertTrue(any("skill desconhecida: fantasma" in error for error in validate(self.root)))
 
     def test_backup_route_required_at_entry_bootstrap_and_closure(self):
-        for name in ("analisar", "iniciar-projeto", "verificar"):
-            with self.subTest(owner=name):
-                path = self.root / "skills" / name / "SKILL.md"
-                original = path.read_text(encoding="utf-8")
-                self.assertIn("../backup-recuperacao/SKILL.md", original)
-                path.write_text(original.replace("../backup-recuperacao/SKILL.md", "../../README.md"), encoding="utf-8")
-                self.assertTrue(any(f"roteamento: {name}" in error for error in validate(self.root)))
-                path.write_text(original, encoding="utf-8")
+        self.assert_reports([
+            (f"skills/{name}/SKILL.md", "`backup-recuperacao`", "referencia retirada",
+             f"roteamento: {name} nao referencia backup-recuperacao")
+            for name in ("analisar", "iniciar-projeto", "verificar")
+        ])
 
     def test_direct_request_routes_keep_owners_connected(self):
-        # Structural routing only: removing the environment owner must not pass.
-        path = self.root / "skills/especificar/SKILL.md"
-        text = path.read_text(encoding="utf-8")
-        for target in ("analisar", "interface", "prototipo-real", "verificar"):
-            with self.subTest(target=target):
-                changed = text.replace(f"`{target}`", "referencia retirada").replace(
-                    f"../{target}/SKILL.md", "../../README.md")
-                path.write_text(changed, encoding="utf-8")
-                errors = validate(self.root)
-                self.assertTrue(any(f"roteamento: especificar nao referencia {target}" == e for e in errors))
-                path.write_text(text, encoding="utf-8")
-        self.assertEqual(validate(self.root), [])
+        # Structural routing only: removing the owner of the next step must not pass.
+        self.assert_reports([
+            ("skills/especificar/SKILL.md", f"`{target}`", "referencia retirada",
+             f"roteamento: especificar nao referencia {target}")
+            for target in ("tipos-de-tela", "fila-de-pedidos", "construir", "offline-app")
+        ])
+        self.assertEqual(self.problems(), [])
 
     def test_parity_and_concurrency_owners_are_required(self):
-        self.assert_mutations_fail([
-            ("skills/prototipo-real/SKILL.md", "## Instancia e fonte ativa verificaveis", "## Secao retirada"),
-            ("skills/construir/SKILL.md", "## Integracao de trabalhos concorrentes", "## Secao retirada"),
+        self.assert_reports([
+            ("skills/prototipo/references/detalhes.md", "## Instancia e fonte ativa verificaveis", "## Secao retirada",
+             "contrato local ausente: Instancia e fonte ativa verificaveis"),
+            ("skills/duas-ias/references/registro.md", "## Integracao de trabalhos concorrentes", "## Secao retirada",
+             "contrato local ausente: Integracao de trabalhos concorrentes"),
         ])
 
     def test_revision_stage_owner_and_consumer_links_are_required(self):
-        self.assert_mutations_fail([
-            ("skills/prototipo-real/SKILL.md", "### Preservacao por estagio e retirada apos aceite", "### Secao retirada"),
+        self.assert_reports([
+            ("skills/prototipo-real/references/detalhes.md", "## Preservacao por estagio e retirada apos aceite",
+             "## Secao retirada", "contrato local ausente: Preservacao por estagio e retirada apos aceite"),
+            ("skills/prototipo-real/SKILL.md", "`prototipo`", "o anterior", "roteamento: prototipo-real nao referencia prototipo"),
+            ("skills/prototipo/SKILL.md", "`prototipo-real`", "o seguinte", "roteamento: prototipo nao referencia prototipo-real"),
         ])
-        for consumer in ("construir", "verificar"):
-            with self.subTest(consumer=consumer):
-                path = self.root / "skills" / consumer / "SKILL.md"
-                original = path.read_text(encoding="utf-8")
-                path.write_text(original.replace(
-                    "../prototipo-real/SKILL.md#preservacao-por-estagio-e-retirada-apos-aceite",
-                    "../prototipo-real/SKILL.md#fonte-unica-ativa-da-tela-local"), encoding="utf-8")
-                self.assertTrue(any("ponte para preservacao por estagio ausente" in e for e in validate(self.root)))
-                path.write_text(original, encoding="utf-8")
 
     def test_data_ownership_owner_and_links_required(self):
-        self.assert_mutations_fail([
-            ("references/DADOS.md", "## Reutilizacao e propriedade de dados", "## Secao retirada"),
-            ("references/DADOS.md", "## Retirada segura de dados e modulos", "## Secao retirada"),
-            ("references/DADOS.md", "## Perfil de comunicacao e chat", "## Secao retirada"),
+        self.assert_reports([
+            ("references/DADOS.md", "## Reutilizacao e propriedade de dados", "## Secao retirada", "secao dona ausente"),
+            ("references/DADOS.md", "## Retirada segura de dados e modulos", "## Secao retirada", "secao dona ausente"),
+            ("references/DADOS.md", "## Perfil de comunicacao e chat", "## Secao retirada", "secao dona ausente"),
+        ] + [
+            (f"skills/{consumer}/SKILL.md", "../../references/DADOS.md", "../../references/ARQUITETURA.md",
+             f"{consumer}: ponte para propriedade de dados ausente")
+            for consumer in ("banco-de-dados", "auditar-projeto")
         ])
-        for consumer in ("analisar", "construir", "verificar", "auditar-projeto"):
-            with self.subTest(consumer=consumer):
-                p = self.root / "skills" / consumer / "SKILL.md"
-                original = p.read_text(encoding="utf-8")
-                p.write_text(original.replace("../../references/DADOS.md#re", "../../references/DADOS.md?re"), encoding="utf-8")
-                self.assertTrue(any("ponte para propriedade de dados ausente" in e for e in validate(self.root)))
-                p.write_text(original, encoding="utf-8")
 
     def test_parity_consumers_keep_owner_links(self):
-        for consumer in ("analisar", "interface", "verificar", "documentacao"):
-            with self.subTest(consumer=consumer):
-                p = self.root / "skills" / consumer / "SKILL.md"
-                original = p.read_text(encoding="utf-8")
-                p.write_text(original.replace("../prototipo-real/SKILL.md#", "../prototipo-real/SKILL.md?"), encoding="utf-8")
-                self.assertTrue(any("ponte para paridade ausente" in e for e in validate(self.root)))
-                p.write_text(original, encoding="utf-8")
+        # Outra skill e citada pelo nome: ancora para SKILL.md so vale dentro dos pacotes importados.
+        for relative, link in (("skills/analisar/SKILL.md", "../verificar/SKILL.md#passos"),
+                               ("skills/fiscal/references/lista.md", "../../verificar/SKILL.md#passos"),
+                               ("README.md", "skills/verificar/SKILL.md#passos"),
+                               ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md#passos"),
+                               ("references/DOCUMENTACAO.md", "../skills/analisar/SKILL.md#passos")):
+            with self.subTest(consumer=relative):
+                path = self.root / relative
+                original = path.read_text(encoding="utf-8")
+                path.write_text(original + f"\n[x]({link})\n", encoding="utf-8")
+                self.assertIn(f"{relative}: ancora para SKILL.md nao permitida", validate(self.root))
+                path.write_text(original, encoding="utf-8")
+        self.assertFalse([error for error in validate(self.root) if "ancora para SKILL.md" in error])
 
     def test_motion_package_resources_and_license_required(self):
         paths = ("LICENSE", "workflows/create.md", "workflows/audit.md",
@@ -439,22 +510,32 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(validate(self.root), [])
 
     def test_project_pattern_owner_sections_required(self):
-        self.assert_mutations_fail([
-            ("references/ARQUITETURA.md", "## Padrao tecnico local", "## Secao retirada"),
-            ("references/ARQUITETURA.md", "### Exemplos de modulo financeiro por stack", "### Secao retirada"),
-            ("references/DOCUMENTACAO.md", "## Padroes locais preenchiveis", "## Secao retirada"),
-            ("templates/PADRAO_TECNICO.md", "## Referencias por linguagem", "## Secao retirada"),
-            ("templates/PADRAO_VISUAL.md", "## Ficha de peca", "## Secao retirada"),
-            ("templates/PADRAO_VISUAL.md", "## Diferencas e excecoes", "## Secao retirada"),
-            ("skills/interface/SKILL.md", "### Desktop e mobile no mesmo padrao", "### Secao retirada"),
-            ("skills/interface/SKILL.md", "### Contrato de listas e carregamento", "### Secao retirada"),
-            ("skills/verificar/SKILL.md", "## Conferencia obrigatoria do fiscal", "## Secao retirada"),
+        self.assert_reports([
+            (relative, heading, "## Secao retirada", f"{relative}: contrato local ausente: {heading.lstrip('# ')}")
+            for relative, heading in (
+                ("references/ARQUITETURA.md", "## Padrao tecnico local"),
+                ("references/ARQUITETURA.md", "### Exemplos de modulo financeiro por stack"),
+                ("references/DOCUMENTACAO.md", "## Padroes locais preenchiveis"),
+                ("templates/PADRAO_TECNICO.md", "## Referencias por linguagem"),
+                ("templates/PADRAO_TECNICO.md", "## Molde de modulo"),
+                ("templates/PADRAO_TECNICO.md", "## Padrao de banco"),
+                ("templates/PADRAO_TECNICO.md", "## Desempenho (regra leve)"),
+                ("templates/PADRAO_TECNICO.md", "### Mapa do mobile"),
+                ("templates/PADRAO_TECNICO.md", "### Fila e registro entre IAs"),
+                ("templates/PADRAO_VISUAL.md", "## Ficha de peca"),
+                ("templates/PADRAO_VISUAL.md", "## Tipos de tela"),
+                ("templates/PADRAO_VISUAL.md", "## Diferencas e excecoes"),
+                ("skills/interface/references/detalhes.md", "## Desktop e mobile no mesmo padrao"),
+                ("skills/interface/references/detalhes.md", "## Contrato de listas e carregamento"),
+                ("skills/fiscal/references/lista.md", "## Conferencia obrigatoria do fiscal"),
+                ("skills/iniciar-projeto/references/detalhes.md", "## Setup verificavel pos-instalacao"),
+            )
         ])
 
     def test_project_pattern_entry_and_owner_routes_required(self):
-        for name, owner in (("PADRAO_TECNICO.md", "references/ARQUITETURA.md"),
-                            ("PADRAO_VISUAL.md", "skills/interface/SKILL.md")):
-            for consumer in ("skills/iniciar-projeto/SKILL.md", "references/DOCUMENTACAO.md", owner):
+        for name, owners in (("PADRAO_TECNICO.md", ("skills/molde-de-modulo/SKILL.md", "references/ARQUITETURA.md")),
+                             ("PADRAO_VISUAL.md", ("skills/tipos-de-tela/SKILL.md",))):
+            for consumer in ("skills/iniciar-projeto/SKILL.md", "references/DOCUMENTACAO.md") + owners:
                 with self.subTest(template=name, consumer=consumer):
                     path = self.root / consumer
                     original = path.read_text(encoding="utf-8")
@@ -463,7 +544,7 @@ class DistributionTests(unittest.TestCase):
                     path.write_text(original, encoding="utf-8")
 
     def test_project_patterns_required_for_creation_and_correction(self):
-        for consumer in ("analisar", "iniciar-projeto", "construir", "verificar"):
+        for consumer in ("analisar", "molde-de-modulo", "tipos-de-tela"):
             with self.subTest(consumer=consumer):
                 path = self.root / "skills" / consumer / "SKILL.md"
                 original = path.read_text(encoding="utf-8")
@@ -479,16 +560,20 @@ class DistributionTests(unittest.TestCase):
         self.assertTrue(any("templates/PADRAO_TECNICO.md: link local invalido" in e for e in validate(self.root)))
 
     def test_visual_contract_sections_report_the_missing_owner(self):
+        catalog = "skills/tipos-de-tela/references/detalhes.md"
+        measure = "skills/medir-tela/references/detalhes.md"
+        fiscal = "skills/fiscal/references/lista.md"
         cases = (
-            ("skills/interface/SKILL.md", "### Consulta unica dos padroes visuais"),
-            ("skills/interface/SKILL.md", "### Conferencia integral em cada passagem"),
-            ("skills/interface/SKILL.md", "### Proposta estrutural quando falta referencia"),
-            ("skills/interface/SKILL.md", "### Setup visual por referencia"),
-            ("skills/interface/SKILL.md", "### Registro progressivo das decisoes visuais"),
-            ("skills/interface/SKILL.md", "### Matriz de composicao e medidas verificaveis"),
-            ("skills/interface/SKILL.md", "### Trava de encerramento da revisao visual"),
-            ("skills/interface/SKILL.md", "### Mapa visual documentado da tela"),
-            ("skills/interface/SKILL.md", "### Consulta e justificativa antes da escrita"),
+            (catalog, "## Consulta unica dos padroes visuais"),
+            (catalog, "## Catalogo local e promocao de uma peca"),
+            (catalog, "## Ciclo de vida de uma peca"),
+            (catalog, "## Proposta estrutural quando falta referencia"),
+            (catalog, "## Setup visual por referencia"),
+            (catalog, "## Registro progressivo das decisoes visuais"),
+            (catalog, "## Consulta e justificativa antes da escrita"),
+            (measure, "## Matriz de composicao e medidas verificaveis"),
+            (measure, "## Mapa visual documentado da tela"),
+            (measure, "## Conferencia integral em cada passagem"),
             ("templates/PADRAO_VISUAL.md", "## Setup e decisoes vigentes"),
             ("templates/PADRAO_VISUAL.md", "## Entrada unica e indice de consulta"),
             ("templates/PADRAO_VISUAL.md", "### Aplicacao em botoes, campos e colunas"),
@@ -496,70 +581,37 @@ class DistributionTests(unittest.TestCase):
             ("templates/PADRAO_VISUAL.md", "## Mapa visual da tela"),
             ("templates/PADRAO_VISUAL.md", "## Medidas e evidencia"),
             ("templates/PADRAO_VISUAL.md", "### Densidade de listas e tabelas"),
-            ("skills/verificar/SKILL.md", "### Conferencia da composicao e das medidas"),
-            ("skills/verificar/SKILL.md", "### Cobertura do mapa visual e dos estados"),
-            ("skills/verificar/SKILL.md", "### Cobertura do inventario de desempenho"),
+            (fiscal, "## Conferencia da composicao e das medidas"),
+            (fiscal, "## Cobertura do mapa visual e dos estados"),
+            (fiscal, "## Cobertura do inventario de desempenho"),
         )
         for relative, heading in cases:
             with self.subTest(owner=relative, heading=heading):
                 path = self.root / relative
                 original = path.read_text(encoding="utf-8")
                 try:
-                    self.edit(relative, heading, "## Secao retirada")
+                    path.write_text("\n".join("## Secao retirada" if line == heading else line
+                                              for line in original.splitlines()) + "\n", encoding="utf-8")
                     self.assertIn(f"{relative}: contrato local ausente: {heading.lstrip('# ')}",
                                   validate(self.root))
                 finally:
                     path.write_text(original, encoding="utf-8")
-        self.assertEqual(validate(self.root), [])
+        self.assertEqual(self.problems(), [])
 
     def test_visual_contract_routes_cannot_degrade_to_a_generic_skill_link(self):
-        cases = (
-            ("skills/interface/SKILL.md", "../../templates/PADRAO_VISUAL.md", "entrada-unica-e-indice-de-consulta"),
-            ("skills/interface/SKILL.md", "../../templates/PADRAO_VISUAL.md", "matriz-de-cobertura"),
-            ("skills/interface/SKILL.md", "../../templates/PADRAO_VISUAL.md", "aplicacao-em-botoes-campos-e-colunas"),
-            ("skills/interface/SKILL.md", "../../templates/PADRAO_VISUAL.md", "mapa-visual-da-tela"),
-            ("skills/analisar/SKILL.md", "../interface/SKILL.md", "consulta-unica-dos-padroes-visuais"),
-            ("skills/analisar/SKILL.md", "../interface/SKILL.md", "conferencia-integral-em-cada-passagem"),
-            ("skills/analisar/SKILL.md", "../interface/SKILL.md", "proposta-estrutural-quando-falta-referencia"),
-            ("skills/iniciar-projeto/SKILL.md", "../interface/SKILL.md", "setup-visual-por-referencia"),
-            ("skills/construir/SKILL.md", "../interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
-            ("skills/construir/SKILL.md", "../interface/SKILL.md", "mapa-visual-documentado-da-tela"),
-            ("skills/construir/SKILL.md", "../interface/SKILL.md", "consulta-e-justificativa-antes-da-escrita"),
-            ("skills/construir/SKILL.md", "../interface/SKILL.md", "consulta-unica-dos-padroes-visuais"),
-            ("skills/construir/SKILL.md", "../interface/SKILL.md", "conferencia-integral-em-cada-passagem"),
-            ("skills/construir/SKILL.md", "../interface/SKILL.md", "proposta-estrutural-quando-falta-referencia"),
-            ("skills/documentacao/SKILL.md", "../interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
-            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "matriz-de-composicao-e-medidas-verificaveis"),
-            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
-            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "trava-de-encerramento-da-revisao-visual"),
-            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "mapa-visual-documentado-da-tela"),
-            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "consulta-e-justificativa-antes-da-escrita"),
-            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "consulta-unica-dos-padroes-visuais"),
-            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "conferencia-integral-em-cada-passagem"),
-            ("skills/verificar/SKILL.md", "../interface/SKILL.md", "proposta-estrutural-quando-falta-referencia"),
-            ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
-            ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "matriz-de-composicao-e-medidas-verificaveis"),
-            ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "mapa-visual-documentado-da-tela"),
-            ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "consulta-unica-dos-padroes-visuais"),
-            ("references/DOCUMENTACAO.md", "../skills/interface/SKILL.md", "conferencia-integral-em-cada-passagem"),
-            ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "setup-visual-por-referencia"),
-            ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "registro-progressivo-das-decisoes-visuais"),
-            ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "mapa-visual-documentado-da-tela"),
-            ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "consulta-e-justificativa-antes-da-escrita"),
-            ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "consulta-unica-dos-padroes-visuais"),
-            ("templates/PADRAO_VISUAL.md", "../skills/interface/SKILL.md", "conferencia-integral-em-cada-passagem"),
-        )
-        for relative, owner, anchor in cases:
-            with self.subTest(consumer=relative, contract=anchor):
-                path = self.root / relative
-                original = path.read_text(encoding="utf-8")
-                try:
-                    self.edit(relative, f"]({owner}#{anchor})", f"]({owner})")
-                    self.assertIn(f"{relative}: ponte para contrato visual ausente: {anchor}",
-                                  validate(self.root))
-                finally:
-                    path.write_text(original, encoding="utf-8")
-        self.assertEqual(validate(self.root), [])
+        owners = ("skills/tipos-de-tela/references/detalhes.md", "skills/medir-tela/references/detalhes.md")
+        for relative in ("templates/PADRAO_VISUAL.md", "references/DOCUMENTACAO.md"):
+            for owner in owners:
+                with self.subTest(consumer=relative, owner=owner):
+                    path = self.root / relative
+                    original = path.read_text(encoding="utf-8")
+                    try:
+                        self.edit(relative, f"](../{owner}", "](../skills/interface/SKILL.md")
+                        self.assertIn(f"{relative}: ponte para contrato visual ausente: {owner}",
+                                      validate(self.root))
+                    finally:
+                        path.write_text(original, encoding="utf-8")
+        self.assertEqual(self.problems(), [])
 
     def test_visual_groups_are_complete_unique_and_inside_the_index(self):
         path = self.root / "templates/PADRAO_VISUAL.md"
@@ -653,13 +705,13 @@ class DistributionTests(unittest.TestCase):
         ])
 
     def test_mobile_route_cannot_be_replaced_by_generic_link(self):
-        self.assert_mutations_fail([
-            ("skills/verificar/SKILL.md",
-             "../desempenho-mobile/references/medicao-aceite.md#cenarios-de-aceite",
-             "../desempenho-mobile/SKILL.md"),
+        self.assert_reports([
             ("references/DADOS.md",
              "../skills/desempenho-mobile/references/offline-atualizacao.md#persistencia-e-sessao-local",
-             "../skills/desempenho-mobile/SKILL.md"),
+             "../skills/desempenho-mobile/SKILL.md", "references/DADOS.md: ponte para contrato mobile ausente"),
+            ("references/ARQUITETURA.md",
+             "../skills/desempenho-mobile/references/construcao.md#perfil-e-estrutura",
+             "../skills/desempenho-mobile/SKILL.md", "references/ARQUITETURA.md: ponte para contrato mobile ausente"),
         ])
 
     def test_performance_inventory_criteria_coverage_is_complete_and_unique(self):
@@ -713,10 +765,6 @@ class DistributionTests(unittest.TestCase):
             ("templates/PADRAO_TECNICO.md", "../skills/desempenho-mobile/references/construcao.md", inventory),
             ("references/DOCUMENTACAO.md", "../skills/desempenho-mobile/references/construcao.md", inventory),
             ("references/DADOS.md", "../skills/desempenho-mobile/references/construcao.md", inventory),
-            ("skills/analisar/SKILL.md", "../desempenho-mobile/references/construcao.md", inventory),
-            ("skills/construir/SKILL.md", "../desempenho-mobile/references/construcao.md", inventory),
-            ("skills/interface/SKILL.md", "../desempenho-mobile/references/construcao.md", inventory),
-            ("skills/verificar/SKILL.md", "../desempenho-mobile/references/medicao-aceite.md", review),
         ]
         for owner, target, anchor in cases:
             with self.subTest(owner=owner, anchor=anchor):
@@ -731,48 +779,26 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(validate(self.root), [])
 
     def test_screen_coverage_owners_are_required(self):
-        cases = [
-            ("skills/analisar/SKILL.md", "## Cobertura integral da tela por dominio"),
-            ("references/DOCUMENTACAO.md", "### Cobertura da tela por dominio"),
-            ("skills/seguranca/SKILL.md", "## Triagem de seguranca da tela inteira"),
-            ("skills/verificar/SKILL.md", "### Cobertura integral da tela por dominio"),
-            ("skills/prototipo-real/SKILL.md", "## Conferencia antes do fechamento do prototipo"),
-        ]
-        for owner, heading in cases:
-            with self.subTest(owner=owner):
-                path = self.root / owner
-                original = path.read_text(encoding="utf-8")
-                try:
-                    self.edit(owner, heading, "## Contrato removido")
-                    self.assertIn(f"{owner}: contrato de cobertura ausente: {heading.lstrip('# ')}",
-                                  validate(self.root))
-                finally:
-                    path.write_text(original, encoding="utf-8")
+        self.assert_reports([
+            ("references/DOCUMENTACAO.md", "### Cobertura da tela por dominio", "### Contrato removido",
+             "references/DOCUMENTACAO.md: contrato de cobertura ausente"),
+            ("skills/analisar/references/detalhes.md", "## Cobertura integral da tela por dominio",
+             "## Contrato removido", "contrato local ausente: Cobertura integral da tela por dominio"),
+            ("skills/analisar/SKILL.md", "cobertura integral da tela por dominio", "outra coisa",
+             "analisar: regra operacional ausente"),
+            ("references/SEGURANCA.md", "`seguranca`", "seguranca", "ponte para a skill seguranca ausente"),
+            ("skills/prototipo/references/detalhes.md", "## Conferencia antes do fechamento do prototipo",
+             "## Contrato removido", "contrato local ausente: Conferencia antes do fechamento do prototipo"),
+        ])
 
     def test_screen_coverage_routes_cannot_degrade_to_generic_links(self):
         anchor = "#cobertura-integral-da-tela-por-dominio"
-        record = "#cobertura-da-tela-por-dominio"
         cases = [
-            ("README.md", "skills/analisar/SKILL.md", anchor),
-            ("README.md", "skills/verificar/SKILL.md", anchor),
-            ("README.md", "skills/prototipo-real/SKILL.md", "#conferencia-antes-do-fechamento-do-prototipo"),
-            ("skills/analisar/SKILL.md", "../../references/DOCUMENTACAO.md", record),
-            ("skills/analisar/SKILL.md", "../verificar/SKILL.md", anchor),
-            ("references/DOCUMENTACAO.md", "../skills/analisar/SKILL.md", anchor),
-            ("references/DOCUMENTACAO.md", "../skills/verificar/SKILL.md", anchor),
-            ("templates/PADRAO_TECNICO.md", "../skills/analisar/SKILL.md", anchor),
-            ("skills/construir/SKILL.md", "../analisar/SKILL.md", anchor),
-            ("skills/interface/SKILL.md", "../analisar/SKILL.md", anchor),
-            ("skills/seguranca/SKILL.md", "../analisar/SKILL.md", anchor),
+            ("references/DOCUMENTACAO.md", "../skills/analisar/references/detalhes.md", anchor),
+            ("templates/PADRAO_TECNICO.md", "../skills/analisar/references/detalhes.md", anchor),
             ("skills/desempenho-mobile/SKILL.md", "../analisar/SKILL.md", anchor),
             ("skills/desempenho-mobile/references/construcao.md", "../../analisar/SKILL.md", anchor),
             ("skills/desempenho-mobile/references/medicao-aceite.md", "../../analisar/SKILL.md", anchor),
-            ("references/SEGURANCA.md", "../skills/seguranca/SKILL.md", "#triagem-de-seguranca-da-tela-inteira"),
-            ("skills/verificar/SKILL.md", "../analisar/SKILL.md", anchor),
-            ("skills/verificar/SKILL.md", "../../references/DOCUMENTACAO.md", record),
-            ("skills/verificar/SKILL.md", "../seguranca/SKILL.md", "#triagem-de-seguranca-da-tela-inteira"),
-            ("skills/prototipo-real/SKILL.md", "../analisar/SKILL.md", anchor),
-            ("skills/prototipo-real/SKILL.md", "../verificar/SKILL.md", anchor),
         ]
         for owner, target, section in cases:
             with self.subTest(owner=owner, target=target, section=section):
@@ -810,14 +836,14 @@ class DistributionTests(unittest.TestCase):
 
     def test_system_theme_contract_requires_reuse_and_scoped_exception_review(self):
         for path, signals in {
-            "skills/interface/SKILL.md": (
+            "skills/interface/references/detalhes.md": (
+                "## Tema sistemico como fonte de codigo",
                 "do campo simples a tela inteira", "Consumir a mesma implementacao",
                 "e na implementacao comum", "papel semantico",
                 "validacao oficial e gravacao continuam no contrato do dado", "herdando o restante",
             ),
-            "skills/verificar/SKILL.md": (
-                "#tema-sistemico-como-fonte-de-codigo", "Aparencia igual obtida por copia",
-                "instrucao original do responsavel", "desvio legado fora do alcance",
+            "skills/fiscal/references/lista.md": (
+                "Aparencia igual obtida por copia", "instrucao original do responsavel",
             ),
             "templates/PADRAO_VISUAL.md": ("Fonte canonica do tema em codigo",),
         }.items():
@@ -832,15 +858,14 @@ class DistributionTests(unittest.TestCase):
             self.assertIn(f"## {heading}\n", source)
             return source.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
 
-        local = section("skills/prototipo-real/SKILL.md", "Construcao funcional local apos o aceite visual")
-        fiscal = section("skills/verificar/SKILL.md", "Ensaio funcional local e fiscal")
-        release = section("skills/construir/SKILL.md", "Modo manutencao ao mexer no real")
+        local = section("skills/prototipo/references/detalhes.md", "Construcao funcional local apos o aceite visual")
+        fiscal = section("skills/verificar/references/detalhes.md", "Ensaio funcional local e fiscal")
+        release = section("skills/prototipo-real/references/detalhes.md", "Modo manutencao ao mexer no real")
         data = section("references/DADOS.md", "Prototipo x real nos dados")
         for part, signals in (
             (local, ("revisao visual aceita", "ambiente de ensaio isolado",
-                     "PROTOTIPO_APROVADO_TESTADO", "aguardando ordem para o real", "#ensaio-funcional-local-e-fiscal")),
-            (fiscal, ("provoque X e prove Y", "releia depois de reabrir", "dados sinteticos proprios",
-                      "ate tres exemplos", "sem alterar por conta propria", "Teste local nunca certifica producao")),
+                     "PROTOTIPO_APROVADO_TESTADO", "aguardando ordem para o real")),
+            (fiscal, ("dados sinteticos proprios", "ate tres exemplos", "sem alterar por conta propria")),
             (release, ("ordem explicita para o real", "push com deploy automatico", "APIs recebem 503",
                        "nunca para reabrir automaticamente", "revisao efetivamente servida", "compatibilidade do banco")),
             (data, ("PROTOTIPO VISUAL:", "PROTOTIPO FUNCIONAL:", "REAL: ordem separada")),

@@ -1,44 +1,54 @@
 ---
 name: seguranca
-description: Use na triagem das superficies de toda tela criada, alterada ou revisada, inclusive funcoes preservadas; tambem quando a tarefa toca autenticacao, autorizacao, sessao, entrada, banco, upload, segredo, integracao, permissao, escopo, dados sensiveis ou efeitos financeiros/criticos.
+description: "Use quando a tarefa tocar permissao, login, sessao, entrada de dados, upload, segredo, integracao, log ou qualquer tela trabalhada: conferir que o servidor autoriza e que nada vaza."
 ---
 
 # Seguranca
 
-Seguranca deve existir no runtime, nao apenas na documentacao.
+## Quando usar
+- "Quem pode ver isto?", "da acesso a fulano", "so o financeiro entra".
+- Botao, aba, engrenagem, tela ou API nova; campo enviado pelo cliente; upload; chave ou token; integracao externa; log ou telemetria.
+- Toda passagem por tela, inclusive pedido so visual e funcoes preservadas fora do diff.
+- "Audite a seguranca de X".
 
-Conforme o caso, verifique: autenticacao central; autorizacao no servidor; permissao especifica; escopo por objeto/tenant/empresa; negacao por padrao; validacao de entrada; SQL parametrizado; saida contextual; CSRF quando pertinente; segredo fora do codigo; upload restrito; integracao com privilegio minimo; auditoria sem vazamento; transacao, unicidade, idempotencia e concorrencia.
+## Consulte antes
+- `../../references/SEGURANCA.md`: os oito riscos, evidencia e fontes OWASP.
+- Manifesto de permissoes do modulo (o projeto declara o caminho) e PROTECOES_LOCAIS do AGENTS.
+- `molde-de-modulo` (cadeia com travas) e `banco-de-dados` (dados, RLS; frontend nao decide autoridade).
+- Cobertura por dominio da tela: secao "Cobertura integral da tela por dominio" de `analisar`.
 
-Ocultar interface nao protege endpoint. Identificador vindo do cliente nao comprova propriedade. Cache nao cria autorizacao. Nao desligue RLS, autenticacao, constraints, hooks ou protecoes legitimas para fazer teste passar.
+## Passos
+1. Passou por tela (mesmo pedido so visual: ele nao dispensa a triagem): listar as superficies da TELA INTEIRA por capacidade (entradas, saidas, dados, identidades/empresas, acoes, contratos), inclusive as preexistentes fora do diff. Agrupar so condicoes equivalentes e nomear os locais. Gravar no documento da tela: aplicabilidade/motivo, controle achado ou faltante, fonte e limite. No prototipo, separar protecao local exercitada de obrigacao real pendente: ausencia de backend nao torna o requisito nao aplicavel e simulacao nao prova servidor seguro. A triagem nao autoriza teste invasivo, leitura de segredo, mudanca de permissao/dados nem ampliar a escrita.
+2. Tela, aba, engrenagem ou botao novo: permissao propria para cada um. Autenticacao validada no servidor; sem permissao explicita, negar. Esconder o botao nao protege: a action recusa no servidor.
+3. Entrada de dados: validar no servidor; reler a empresa do registro no banco e ignorar a do POST; preco, credito, saldo, MFA e propriedade vindos do cliente nao valem. SQL parametrizado (identificador dinamico so por allowlist); saida codificada conforme o contexto; CSRF onde houver sessao; transacao, unicidade e idempotencia onde houver concorrencia. Cache e conta de servico privilegiada nao dispensam a verificacao no backend. Dado compartilhado nao amplia acesso entre empresas, papeis ou finalidades.
+4. Segredo, chave ou token: nunca em codigo, log, prompt, resposta, documento ou Git; nunca abrir `.env` nem backup privado. Suspeita: registrar so local e tipo.
+5. Upload: tipo, tamanho e destino restritos. Integracao: privilegio minimo, credencial no backend ou gestor seguro. Nao desligar RLS, autenticacao, constraints ou hooks para o teste passar.
+6. Permissao nova ou pedido de acesso: nao conceder sozinho; fazer a pergunta abaixo. Mudanca destrutiva exige conjunto afetado, dependencias, recuperacao e autorizacao especifica; retirada, anonimizacao ou expurgo exige politica, auditoria e teste de concorrencia (`../../references/DADOS.md`, "Retirada segura de dados e modulos").
+7. Operacao oficial: log com resultado/erro sanitizado, `correlation_id` e identidade de modulo/entidade/usuario/empresa, sem payload, conversa, token ou dado pessoal; ligar navegador, action, service e repository/API quando o fluxo justificar; reutilizar a auditoria existente (auditoria de negocio e telemetria de diagnostico tem finalidade e retencao distintas). Telemetria nova (OpenTelemetry, Sentry etc.) so com alcance, conta, gasto, envio/retencao de dados e ambiente aprovados, a menor que localize a falha; citar a ferramenta nao a instala, e nao instalar varias. Sem alerta que ninguem recebe nem indicador ficticio; falha do exportador nao derruba a operacao nem leva segredo ao log. So declarar observabilidade ativa depois de provar sucesso, falha, sanitizacao e custo/limites.
+8. Fechamento: provar um caso permitido e um negado (URL direta, troca de ID, troca de empresa), sempre; reutilizar prova valida em vez de rodar todas as suites; fechar por `verificar`.
+9. Auditoria pedida (ex.: "Audite o recorte X em Y, sem alterar codigo, dados ou permissoes"): e pedido ao agente, nao comando de scanner nem prova de plugin ativo; nao presumir auditoria global nem pentest; preservar escopo PROTOTIPO/REAL e os fiscais de `verificar`. So leitura, ambiente local ou fixture; aplicar os oito riscos de `../../references/SEGURANCA.md`. Sem recorte claro, resolver so a lacuna indispensavel. Nunca atacar producao, forcar senha, usar token achado, rodar SQL mutante nem instalar ferramenta. Saida: achados COMPROVADO, SUSPEITA, NAO_VERIFICADO ou NAO_SE_APLICA com local, efeito, evidencia sanitizada e ajuste minimo; separar fonte, runtime e aplicacao ativa. Corrigir fora do alcance pede autorizacao.
 
-Permissao nova nao implica concessao automatica. Mudanca destrutiva exige identificacao do conjunto, dependencias, recuperacao e autorizacao especifica.
+## Perguntas ao responsavel
+"[Pessoa/perfil] passa a poder [acao] em [tela]. Confirmo?"
+1. Nao conceder agora (Recomendado): a permissao fica criada e ninguem a recebe.
+2. Conceder a [perfil]: o perfil passa a ter o acesso, com registro.
+3. Outra: descreva.
 
-Teste proporcionalmente tanto o caminho permitido quanto a recusa relevante quando a garantia de acesso mudou.
+## Onde documentar
+- Permissao: manifesto de permissoes do modulo e documento da tela.
+- Triagem, achados e controles: documento de seguranca do modulo, no dono existente (`documentacao`).
+- Perfil de observabilidade: documento ou processo dono do modulo.
 
-Nunca exponha segredos em resposta, commit, log ou documentacao.
+## O fiscal confere
+- Botao, aba ou engrenagem novo tem codigo proprio e a action recusa no servidor. [leitura]
+- Contrato novo consta no manifesto de permissoes. (guarda do projeto; sem ela, leitura) [maquina*]
+- Caso permitido e caso negado exercitados. [leitura]
+- Entrada validada no servidor, SQL parametrizado, empresa relida do banco. [leitura]
+- Nenhum segredo no diff, no log ou no documento. [leitura]
+- Triagem da tela inteira registrada. [leitura]
+- Observabilidade so declarada ativa com prova. [leitura]
 
-Reutilizar controles centrais por referencia; nao repetir politica generica em cada modulo. Campo do cliente nao comprova permissao, empresa, preco, credito, saldo ou MFA.
-
-Dados compartilhados nao ampliam acesso entre empresas, papeis ou finalidades. Validar escopo na leitura/escrita pelo contrato; avaliar constraints de identidade/empresa e RLS/grants pertinentes. Conta de servico privilegiada nao dispensa verificacao no backend. Retirada/anonimizacao/expurgo exige politica, autorizacao, auditoria e corrida concorrente verificadas; nao registrar telefones, mensagens ou segredos em evidencias publicas. Fonte: [retirada segura](../../references/DADOS.md#retirada-segura-de-dados-e-modulos).
-
-## Triagem de seguranca da tela inteira
-
-Em cada passagem por tela/funcao, aplicar a [cobertura integral por dominio](../analisar/SKILL.md#cobertura-integral-da-tela-por-dominio) a todas as capacidades inventariadas, inclusive preexistentes fora do diff. Identificar entradas/saidas, dados, identidades/empresas, acoes e contratos reais ou previstos; triar os controles pertinentes e os [oito riscos](../../references/SEGURANCA.md#auditoria-dirigida--oito-riscos), agrupando somente condicoes equivalentes e nomeando os locais. Pedido visual nao dispensa essa triagem.
-
-Registrar aplicabilidade/motivo, controle encontrado ou faltante, fonte/revisao e evidencia/limite no dono existente. No prototipo, distinguir protecao local exercitada e obrigacao real pendente: simulacao nao comprova servidor seguro; ausencia de backend/acesso nao torna o requisito nao aplicavel. Reutilizar prova valida; aprofundar e testar conforme efeito, risco ou lacuna, sem executar todas as suites novamente por rotina. Achados e propostas seguem a cobertura central; consulta/triagem nao autoriza teste invasivo, leitura de segredo, alteracao de permissao/dados ou ampliacao da escrita.
-
-## Observabilidade compatível e sem vazamento
-
-Operacoes oficiais precisam de evidencia operacional proporcional ao risco: resultado/erro sanitizado, duracao quando pertinente, correlation_id e identidade autorizada de modulo/entidade/usuario/tenant. Reutilizar logs/auditoria existentes; conectar navegador -> action -> service -> repository/API quando o fluxo justificar, sem gravar automaticamente payload, conversa, token ou dado pessoal. Auditoria de negocio e telemetria de diagnostico tem finalidades e retencoes distintas.
-
-Definir no perfil local como coletar, consultar e alertar falhas relevantes; OpenTelemetry e uma opcao de instrumentacao/exportacao, nao armazena nem visualiza os dados sozinho. Sentry, Datadog e New Relic sao alternativas a avaliar por necessidade, suporte da stack, custo, privacidade e infraestrutura; nao instalar os tres nem duplicar instrumentacao por rotina. Usar apenas SDKs/endpoints e configuracoes autorizados e compativeis, credenciais no backend/gestor seguro. Disponibilidade, erros, latencia e falhas de integracao entram conforme o escopo real; sem alertas que ninguem recebe ou indicadores ficticios.
-
-Configuracao exige alcance/aprovacao pertinentes para conta, gasto, envio/retencao de dados e ambiente; citar ferramenta na skill nao a instala. Preferir a menor instrumentacao que permita reproduzir/localizar a falha. Falha do exportador nao pode derrubar operacao nem levar segredo ao log; verificar sucesso, falha, sanitizacao e custo/limites pertinentes antes de declarar observabilidade ativa. Perfil e estado ficam no documento/processo dono segundo `documentacao`.
-
-## Auditoria solicitada
-
-Invocacao de conversa: `$seguranca Audite o recorte <modulo/cadeia> em <ambiente autorizado>, sem alterar codigo, dados ou permissoes.` E pedido ao agente, nao comando de terminal/scanner nem prova de plugin ativo. Sem recorte claro, localizar entradas/donos e resolver somente a lacuna indispensavel; nao presumir auditoria global ou pentest.
-
-Aplicar [oito riscos e evidencias](../../references/SEGURANCA.md#auditoria-dirigida--oito-riscos): XSS, API exposta, segredos, banco/RLS/grants, SQL injection, rate limit, prompt injection e supply chain/pacote inventado. A referencia e fonte dona; seguir os riscos do efeito real, com controles reutilizados e testes proporcionais. Nenhuma auditoria abre .env/backup/chaves ou autoriza ataque de producao, brute force, SQL mutante ou instalacao.
-
-Entregar achados COMPROVADO/SUSPEITA/NAO_VERIFICADO/NAO_SE_APLICA com local/DNA, efeito, evidencia sanitizada e ajuste minimo proposto. Separar fonte, runtime e aplicacao ativa; codigo ou declaracao nao certifica protecao aplicada. Registrar no dono existente conforme documentacao, preservar escopo PROTOTIPO/REAL e fiscal/guardas de verificar. Correcao fora do alcance continua dependente de autorizacao.
+## Sem recurso
+- Sem hook ou verificador: o fiscal le o diff contra a lista acima e registra o resultado.
+- Sem subagente: o fiscal independente fica NAO_EXECUTADO no laudo; nao contar a releitura da mesma sessao como fiscal.
+- Sem menu de opcoes: apresentar a pergunta numerada (1, 2, "Outra: descreva") e esperar a resposta.

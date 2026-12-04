@@ -48,6 +48,49 @@ Para cada tipo adotado, apontar arquivo/simbolo e revisao exemplares, por que se
 
 Quando ainda nao houver referencia real, documentar a convencao necessaria, construir a primeira capacidade e conferir antes de aponta-la como exemplo. Atualizar a referencia se o arquivo mudar; historico nao e contrato vigente automaticamente.
 
+## Molde de modulo
+
+Preenchido pelo projeto; o metodo e de `molde-de-modulo` ([detalhe por linguagem](../skills/molde-de-modulo/references/detalhes.md)). Um molde por linguagem liberada em "Stack por escopo"; tela, modulo ou arquivo novo copia a referencia real e muda so o conteudo.
+
+| Tipo de arquivo | Pode conter | Nao pode conter | Referencia real |
+|---|---|---|---|
+| <tela, acao, servico, repositorio, teste, script de tela, estilo> | <responsabilidade unica> | <o que pertence a outro elo> | <arquivo real conferido; SEM_REFERENCIA ate existir> |
+
+Cadeia e travas: `<tela -> acao -> servico -> repositorio -> banco>`, com a trava de cada elo (sessao, permissao, entrada validada, escopo de empresa, transacao).
+
+| Decisao de molde | Valor do projeto | Fonte |
+|---|---|---|
+| <arvore do modulo; nomes; cabecalho e identificacao; onde fica o SQL; teste por mudanca; documentacao por mudanca> | <valor> | <documento dono> |
+
+## Padrao de banco
+
+Preenchido pelo projeto; o metodo e de `banco-de-dados` e de [DADOS](../references/DADOS.md).
+
+| Item | Valor do projeto |
+|---|---|
+| Pasta e nome da migration e do rollback | <ex.: `database/schema/NNN_<modulo>_<assunto>.sql` e `database/rollback/NNN_<mesmo nome>.sql`> |
+| Cabecalho e linha de conferencia | <formato> |
+| Nomes de tabela, coluna, indice, funcao e policy | <regra> |
+| Aplicador e check de formato | <comandos reais> |
+| Banco local de ensaio e banco oficial | <onde fica cada um; quem pode aplicar no oficial> |
+
+## Desempenho (regra leve)
+
+Limites do projeto para codigo novo ou alterado; o metodo e de `leveza`. Sem valor proprio, valem os iniciais da skill.
+
+| Regra | Limite do projeto |
+|---|---|
+| Linhas por pagina de lista (padrao e maximo) | <50 e 150> |
+| Leitura de banco dentro de laco | <proibida> |
+| Colunas da consulta | <so as usadas; sem select *> |
+| Consultas por abertura (nucleo e tela) | <4 e 12> |
+| Aba e modal | <carregam ao abrir> |
+| Filtro e ordenacao | <usam indice; filtro novo cita o indice> |
+| Contagem por linha (badge) | <fora da lista, carrega depois> |
+| Script ou estilo novo; tela alem do global | <60 KB; 300 KB> |
+| Imagem e icone | <200 KB; 50 KB> |
+| Abertura (servidor, conteudo principal, toque) | <0,6 s; 2,5 s; 200 ms; condicao de medicao> |
+
 ## Execucao web mobile e desempenho
 
 Preencher desde a primeira capacidade de app, usando [desempenho-mobile](../skills/desempenho-mobile/SKILL.md). Em legado, aplicar ao recorte autorizado e preservar decisoes/guardas. O perfil pertence a este dono; TELA/contratos/reconstrucao referenciam os trechos correspondentes. Exemplos de budget sao propostas ate adaptacao e decisao registradas.
@@ -82,7 +125,7 @@ contratos em cada documento nem criar arquivos vazios para completar campos.
 | Limite | O que falta e por que; acompanhamento temporario usa o mecanismo existente por referencia. |
 
 Triar a lista completa inicialmente. Em toda passagem, reconciliar a cobertura
-da tela inteira pela [cobertura por dominio](../skills/analisar/SKILL.md#cobertura-integral-da-tela-por-dominio),
+da tela inteira pela [cobertura por dominio](../skills/analisar/references/detalhes.md#cobertura-integral-da-tela-por-dominio),
 inclusive usos preservados; reaproveitar o inventario e provas validas.
 Reexecutar somente testes afetados ou necessarios a risco/lacuna concreta.
 Configurado nao equivale a ativo/medido; pendencia independente nao vira
@@ -112,6 +155,16 @@ NAO_SE_APLICA nem autoriza alegacao integral.
 | Build e distribuicao | Toolchain/lockfile/wrapper, assets locais, appId/versionCode, comandos, assinatura por referencia segura, artefato/hash e pipeline autorizado. |
 | Prova e alcance | CODIGO_CONSTRUIDO, BUILD_GERADO, OFFLINE_VERIFICADO, DESEMPENHO_MEDIDO, ATUALIZACAO_VERIFICADA e PUBLICADO, cada qual com estado/revisao/evidencia. |
 
+### Mapa do mobile
+
+Uma linha por campo ou regra que vive em mais de um lugar (servidor, tela online, copia sem rede, outra linguagem); o metodo e de `offline-app`. Coluna sem conteudo recebe "nao existe". Projeto sem app ou offline: NAO_SE_APLICA, com o documento dono de offline AUSENTE.
+
+Documento dono de offline: `<caminho>`.
+
+| Item | Campos (nome exato no banco/JSON) | Tabela e migration | Fonte oficial (servidor) | Tela online | Copia que roda sem rede | Outra linguagem | Banco local: chave, escopo, quando apaga | Formato na fila | Teste | Estado |
+|---|---|---|---|---|---|---|---|---|---|---|
+| <campo ou regra> | <nomes> | <tabela; migration> | <arquivo> | <arquivo> | <arquivo ou "nao existe"> | <arquivo ou "nao existe"> | <chave; usuario e empresa; quando apaga> | <formato> | <arquivo de exemplos> | <estado> |
+
 ## Decisoes e excecoes
 
 Cada decisao implementada guarda escopo, propriedades, justificativa conhecida, fonte/data, revisao e consumidores. Excecao nomeia exatamente arquivos/modulos e aspectos diferentes; o restante herda o padrao. Mudanca de stack/convencao nao e correcao cosmetica. Observacao sem origem comprovada nao vira "aprovado pelo responsavel".
@@ -123,3 +176,19 @@ Perguntas e respostas a construir seguem a pasta temp prevista em construir, sem
 Registrar comandos reais por linguagem/efeito, runner/ambiente, referencia do candidato e limites. O fiscal compara TODO arquivo criado/modificado do lote com o perfil aplicavel, documentos e consumidores; ausencia de check/evidencia nao e PASSOU. Desvio corrigivel retorna a construcao e exige nova conferencia. Resultado de interface inclui suas variantes e estados.
 
 Manter evidencias no registro existente. Nao criar certificado paralelo nem afirmar que um documento instala ferramentas ou garante obediencia do executor.
+
+Verificadores que o projeto declara (os mesmos do campo VERIFICADORES do AGENTS); o `fiscal` so marca `[maquina]` no que tem linha aqui.
+
+| Verificador | Comando | O que recusa | Modo (aviso ou bloqueio) |
+|---|---|---|---|
+| <conferencia de commit; mapa de linhas; cor solta; sintaxe; formato de migration; mapa do mobile> | <comando real> | <condicao> | <aviso ou bloqueio> |
+
+### Fila e registro entre IAs
+
+| Item | Valor do projeto |
+|---|---|
+| Arquivo unico da fila (campo FILA_DE_PEDIDOS) | <caminho> |
+| Registro por arquivo entre IAs (`duas-ias`) | <comando para consultar, reservar, ensaiar e liberar; AUSENTE se nao houver> |
+| Ambiente local para mostrar a tela (campo AMBIENTE_LOCAL) | <endereco e como subir> |
+
+Ficha da fila, campos fixos e nesta ordem (metodo e estados em `fila-de-pedidos`): `### Pedido N — titulo curto`, `- Modulo:`, `- Tela/aba:`, `- Plano: PROTOTIPO | REAL`, `- Pedido do dono:`, `- Alcance e autorizacao:`, `- Dependencias:`, `- Estado:`, `- Evidencia:`, `- Resposta do dono:`, `- Documento dono:`, `- O que falta:`. Primeira linha do arquivo: `Ultimo numero usado: N`.

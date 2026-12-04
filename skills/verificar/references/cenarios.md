@@ -64,7 +64,7 @@ Conferir os encaminhamentos de `especificar`, `interface` e `prototipo-real`, in
 Sem execucao observada, marcar CENARIOS_DO_METODO/ACEITE_FUNCIONAL como NAO_EXECUTADO e distinguir da VALIDACAO_ESTRUTURAL. ACEITE_VISUAL e NAO_SE_APLICA em patch exclusivo do padrao; ensaio de consumidor continua pendente no seu proprio alcance autorizado.
 
 
-Casos visuais historicos que exigem aceite pressupõem que o delta nao e elegivel a [edicao pequena](../../interface/SKILL.md#edicao-pontual-e-previa-quando-necessaria).
+Casos visuais historicos que exigem aceite pressupõem que o delta nao e elegivel a [edicao pequena](../../medir-tela/references/detalhes.md).
 
 ## Primeira adocao, prototipo e passagem de vez
 

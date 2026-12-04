@@ -1,6 +1,6 @@
 # Modelo de padrao visual e de comportamento do projeto
 
-Usar para completar catalogo/briefing equivalente, conforme [DOCUMENTACAO](../references/DOCUMENTACAO.md#padroes-locais-preenchiveis) e [interface](../skills/interface/SKILL.md#catalogo-local-e-promocao-de-uma-peca). Sem equivalente, destino: `docs/architecture/componentes/sistema.padrao_visual.md`. Resolver links no destino; perfil de outro projeto so mediante adocao expressa conforme a consulta abaixo, sem importar valores automaticamente nem salvar placeholders como fatos.
+Usar para completar catalogo/briefing equivalente, conforme [DOCUMENTACAO](../references/DOCUMENTACAO.md#padroes-locais-preenchiveis) e [interface](../skills/tipos-de-tela/references/detalhes.md#catalogo-local-e-promocao-de-uma-peca). Sem equivalente, destino: `docs/architecture/componentes/sistema.padrao_visual.md`. Resolver links no destino; perfil de outro projeto so mediante adocao expressa conforme a consulta abaixo, sem importar valores automaticamente nem salvar placeholders como fatos.
 
 ## Identidade e fontes
 
@@ -23,7 +23,7 @@ Guardar configuracao/autenticacao/consulta do MCP por cliente no perfil de ferra
 
 ## Entrada unica e indice de consulta
 
-O sumario do projeto aponta para UM catalogo visual vigente, com caminho e ancora exatos. Esse e o ponto de entrada de qualquer decisao de aparencia/comportamento, inclusive borda, titulo, barra de titulo, coluna, campo ou botao. Aplicar a [consulta unica dos padroes](../skills/interface/SKILL.md#consulta-unica-dos-padroes-visuais): primeiro procurar tela/composicao aprovada compativel; depois resolver suas pecas. TELA.md registra a aplicacao, sem outro cardapio nem copia de valores.
+O sumario do projeto aponta para UM catalogo visual vigente, com caminho e ancora exatos. Esse e o ponto de entrada de qualquer decisao de aparencia/comportamento, inclusive borda, titulo, barra de titulo, coluna, campo ou botao. Aplicar a [consulta unica dos padroes](../skills/tipos-de-tela/references/detalhes.md#consulta-unica-dos-padroes-visuais): primeiro procurar tela/composicao aprovada compativel; depois resolver suas pecas. TELA.md registra a aplicacao, sem outro cardapio nem copia de valores.
 
 Usar a matriz abaixo como indice: ligar grupo, papel/termos de busca e contexto aos IDs/revisoes e ancoras das fichas adotadas. A ficha informa selecao padrao, variantes e fonte implementada; seu nome sozinho nao decide a escolha. Acrescentar sinonimos locais quando facilitarem localizar a mesma peca, sem criar outro ID por rotulo. Distinguir barra de titulo, titulo textual e acao do cabecalho quando tiverem contratos diferentes.
 
@@ -31,7 +31,7 @@ Registrar na identidade o perfil adotado, origem/revisao e alcance, se houver bi
 
 ## Setup e decisoes vigentes
 
-Aplicar o [setup por referencia](../skills/interface/SKILL.md#setup-visual-por-referencia): primeiro recuperar decisoes e exemplos aprovados; perguntar somente o que falta ao recorte, uma decisao por vez, com opcoes concretas, recomendacao e motivo. A ordem abaixo orienta a descoberta, nao e um questionario a copiar no documento do projeto nem exige decidir todas as familias antes de trabalhar.
+Aplicar o [setup por referencia](../skills/tipos-de-tela/references/detalhes.md#setup-visual-por-referencia): primeiro recuperar decisoes e exemplos aprovados; perguntar somente o que falta ao recorte, uma decisao por vez, com opcoes concretas, recomendacao e motivo. A ordem abaixo orienta a descoberta, nao e um questionario a copiar no documento do projeto nem exige decidir todas as familias antes de trabalhar.
 
 | Descobrir quando pertinente | Por que decidir ou recuperar essa referencia |
 |---|---|
@@ -44,7 +44,7 @@ Aplicar o [setup por referencia](../skills/interface/SKILL.md#setup-visual-por-r
 | Abertura, fechamento e retorno | Preservar contexto, foco, selecao e entradas em menus, modais e paineis. |
 | Espaco insuficiente, zoom e estados | Definir quebra, rolagem e prioridades sem reduzir arbitrariamente fontes/alvos ou ocultar tarefa essencial. |
 
-Salvar cada definicao expressamente escolhida de imediato conforme [registro progressivo](../skills/interface/SKILL.md#registro-progressivo-das-decisoes-visuais). Usar a ficha da peca/matriz como dono, sem manter uma segunda tabela com os mesmos valores. Perguntas abertas e tarefas/aceites pendentes ficam na fila temporaria, por link. Campos minimos da decisao:
+Salvar cada definicao expressamente escolhida de imediato conforme [registro progressivo](../skills/tipos-de-tela/references/detalhes.md#registro-progressivo-das-decisoes-visuais). Usar a ficha da peca/matriz como dono, sem manter uma segunda tabela com os mesmos valores. Perguntas abertas e tarefas/aceites pendentes ficam na fila temporaria, por link. Campos minimos da decisao:
 
 | Campo | Como preencher |
 |---|---|
@@ -80,6 +80,14 @@ Preencher progressivamente IDs/revisoes e links para as fichas donas, estado da 
 | GV-16 | Estados e mensagens | skeleton, loading, vazio, erro, alerta, toast, notificacao | Inicial/atualizacao/sem registros/sem resultados/falha/sucesso, aviso local/rapido; foco, selecionado, desabilitado, somente leitura e motivo; permissao/sem acesso e o que fica visivel, offline com indicacao/funcionalidades disponiveis/sync, notificacoes/contagem/leitura/destino; movimento com finalidade/duracao/reducao e preservacao da operacao. |
 
 Em todos os grupos pertinentes, registrar desktop/mobile, condicao de troca, larguras intermediarias/zoom, toque/teclado, reflow/overflow/rolagem e preservacao das tarefas/contexto; tabela/cartoes podem ser variantes da mesma peca. Nao limitar a quantidade de pecas a esta matriz: incluir responsabilidades novas e extensoes especializadas no mesmo indice, sem perder contratos anteriores. Familia ausente na tela nao exige criar um controle nem implementar algo futuro.
+
+## Tipos de tela
+
+Catalogo de tipos de tela com molde aprovado; o metodo e de `tipos-de-tela` ([detalhe](../skills/tipos-de-tela/references/detalhes.md)). Tela nova copia os arquivos do molde e muda so os dados; tipo sem molde: construir, mostrar e perguntar se grava como padrao.
+
+| Tipo | Tela de referencia | Arquivos do molde | O que muda | Estado |
+|---|---|---|---|---|
+| <lista, ficha, modal de cadastro, aba, relatorio, configuracao> | <tela aprovada e rota no ambiente local> | <view, script, estilo> | <so os dados: colunas, campos, acoes> | <APROVADO, CANDIDATO ou SEM_MOLDE> |
 
 ## Ficha de peca
 
@@ -153,7 +161,7 @@ Se a distancia resultar da soma de padding, margin, gap e borda, registrar essa 
 
 ## Mapa visual da tela
 
-Preencher no TELA.md/dono de cada tela, conforme [mapa documentado](../skills/interface/SKILL.md#mapa-visual-documentado-da-tela). O catalogo e dono de fundamentos, pecas e composicoes; a tela apenas referencia esses contratos e registra sua configuracao. Usar tabela/arvore equivalente existente, sem outro catalogo nem copia manual de cores/medidas.
+Preencher no TELA.md/dono de cada tela, conforme [mapa documentado](../skills/medir-tela/references/detalhes.md#mapa-visual-documentado-da-tela). O catalogo e dono de fundamentos, pecas e composicoes; a tela apenas referencia esses contratos e registra sua configuracao. Usar tabela/arvore equivalente existente, sem outro catalogo nem copia manual de cores/medidas.
 
 | Campo do mapa | Registro necessario |
 |---|---|
@@ -168,9 +176,9 @@ Preencher no TELA.md/dono de cada tela, conforme [mapa documentado](../skills/in
 | Diferenca autorizada | Variante ou excecao com propriedades/modos/locais delimitados; o restante herda o comum. |
 | Conformidade e evidencia | Por local/estado, referencia esperada, classificacao da diferenca e resultado/evidencia da revisao; prova nova ou reutilizada com fonte/revisao/condicoes e validade conferidas. Grupo presente nao equivale a conforme. |
 
-Em cada criacao, edicao, revisao ou padronizacao, aplicar a [conferencia integral da tela](../skills/interface/SKILL.md#conferencia-integral-em-cada-passagem): reconciliar todos os grupos e locais da tela solicitada antes/depois do trabalho, inclusive estados abertos/condicionais e partes fora do diff. A linha repetida usa a mesma peca e cenarios de dados pertinentes; nao cadastrar cada registro. Reutilizar o mapa e prova validos, atualizando os vinculos/deltas necessarios, sem reconstruir o restante nem copiar valores. Ausencia de mapa/ID exige descoberta do existente; nao autoriza presumir aprovacao nem criar uma versao visual concorrente.
+Em cada criacao, edicao, revisao ou padronizacao, aplicar a [conferencia integral da tela](../skills/medir-tela/references/detalhes.md#conferencia-integral-em-cada-passagem): reconciliar todos os grupos e locais da tela solicitada antes/depois do trabalho, inclusive estados abertos/condicionais e partes fora do diff. A linha repetida usa a mesma peca e cenarios de dados pertinentes; nao cadastrar cada registro. Reutilizar o mapa e prova validos, atualizando os vinculos/deltas necessarios, sem reconstruir o restante nem copiar valores. Ausencia de mapa/ID exige descoberta do existente; nao autoriza presumir aprovacao nem criar uma versao visual concorrente.
 
-Registrar consulta e justificativa anteriores a escrita no plano/andamento temporario previsto em [interface](../skills/interface/SKILL.md#consulta-e-justificativa-antes-da-escrita), por referencia ao mapa. O dono permanente guarda a decisao vigente, e o mecanismo de revisao guarda a evidencia do lote; nao publicar historico de perguntas pendentes nesta ficha.
+Registrar consulta e justificativa anteriores a escrita no plano/andamento temporario previsto em [interface](../skills/tipos-de-tela/references/detalhes.md#consulta-e-justificativa-antes-da-escrita), por referencia ao mapa. O dono permanente guarda a decisao vigente, e o mecanismo de revisao guarda a evidencia do lote; nao publicar historico de perguntas pendentes nesta ficha.
 
 ## Medidas e evidencia
 
@@ -233,7 +241,7 @@ Exemplo de estrutura, sem escolher valores ou declarar aprovacao por antecipacao
 
 Variante responsiva aprovada pertence ao padrao. Sem origem nao escrever "a pedido". Uma solicitacao local nao muda todos os consumidores nem autoriza alterar propriedades adicionais.
 
-Tabelas do dono, conforme o [ciclo de vida](../skills/interface/SKILL.md#ciclo-de-vida-de-uma-peca). Numeros `E##`, `V##` e `D##` nunca sao reaproveitados.
+Tabelas do dono, conforme o [ciclo de vida](../skills/tipos-de-tela/references/detalhes.md#ciclo-de-vida-de-uma-peca). Numeros `E##`, `V##` e `D##` nunca sao reaproveitados.
 
 ### Excecoes registradas
 
