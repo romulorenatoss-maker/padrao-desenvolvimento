@@ -15,7 +15,7 @@ description: "Use quando for fazer commit, push ou PR: levar so o que foi aprova
 - Laudo do `fiscal` sem falha.
 - Registro dos arquivos em `duas-ias` (trabalho de outra IA no mesmo arquivo).
 - Ficha(s) do pedido em `fila-de-pedidos`.
-- [references/detalhes.md](references/detalhes.md): utilidade de diff/commit/PR, commit seletivo, marcos, rastreabilidade e historico.
+- Consulte apenas a secao necessaria de [detalhes](references/detalhes.md): [commit](references/detalhes.md#commit-seletivo), [PR](references/detalhes.md#issue-pr-e-publicacao-sem-atrasar-o-prototipo), [marcos](references/detalhes.md#conferencia-por-etapa) ou [rastreabilidade](references/detalhes.md#rastreabilidade-de-entrega).
 
 ## Passos
 1. Durante o trabalho, salvar no disco. Commit so do que tem ok do responsavel. Se o AGENTS declara "commit antes do ok, sem publicar", o commit sai antes e a ficha fica FEITO_AGUARDA_OK. Ficha APROVADO_AUTO nao tem o ok: sem commit nem push, mesmo com essa regra (`fila-de-pedidos`, passo 14).
