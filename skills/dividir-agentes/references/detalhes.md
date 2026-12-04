@@ -40,6 +40,9 @@ Consulta: `molde-de-modulo`; `seguranca`
 Contrato: rota e permissao da acao listar_devolucoes
 Devolve: usuario sem a permissao = recusa; com a permissao = tela abre.
 
+Integrador | coordenador | depois de P3
+Teste do encaixe: filtrar por cliente na tela chama listar_devolucoes, le do banco e a lista continua depois de recarregar.
+
 Fiscal | modelo barato | depois da integracao
 Papel: fiscal
 Escreve:

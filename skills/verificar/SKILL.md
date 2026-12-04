@@ -25,7 +25,7 @@ Estados: PASSOU, FALHOU, NAO_EXECUTADO, NAO_SE_APLICA. Item sem evidencia e NAO_
 5. Falhou e e corrigivel no alcance: voltar a `construir`, corrigir e retestar so o que foi atingido, sem repeticao sem motivo. Bloqueio externo: registrar o impedimento concreto e o que falta. Antes de resposta final de encerramento ou passagem, reconferir as fichas do alcance: item pronto e autorizado abandonado por entrega parcial reprova e volta a `construir` para corrigir e verificar.
 6. Aceite por efeito (tabela em detalhes): visual `interface`, funcional `especificar`, dados e backup `backup-recuperacao`, seguranca por risco (`seguranca`), desempenho `desempenho-mobile`, documentacao `documentacao`.
 7. Limpar os dados de ensaio criados pela IA (so os proprios, poucos exemplos); sem limpeza segura, registrar e bloquear o fechamento afetado.
-8. Gravar a evidencia na ficha, seguir para `fiscal` e depois para `fila-de-pedidos`: abrir a tela no ambiente local, mostrar e fazer a pergunta de aceite dela antes do aviso final e do commit. Ensaio local nunca certifica producao.
+8. Gravar a evidencia na ficha, seguir para `fiscal` e depois para `fila-de-pedidos`: abrir a tela no ambiente local, mostrar e fazer a pergunta de aceite dela antes do aviso final e do commit (aprovacao automatica LIGADA: passo 14 dela, sem pergunta). Ensaio local nunca certifica producao.
 
 ## Perguntas ao responsavel
 Nenhuma (o aceite e da fila de pedidos).

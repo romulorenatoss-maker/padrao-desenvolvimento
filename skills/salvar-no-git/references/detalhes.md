@@ -2,7 +2,7 @@
 
 ## Salvamento frequente
 - Salvar arquivos no disco durante o trabalho, inclusive revisoes pendentes. Salvar nao e aprovar.
-- Gatilho do commit e push: a cada pedido aprovado e verificado, dentro do salvamento automatico autorizado e do destino de entrega permitido. Nao pedir de novo a mesma autorizacao.
+- Gatilho do commit e push: a cada pedido aprovado e verificado, dentro do salvamento automatico autorizado e do destino de entrega permitido. Nao pedir de novo a mesma autorizacao. Ficha APROVADO_AUTO nao e pedido aprovado: fica fora do commit e do push, inclusive em "salvar aprovados", ate o ok do responsavel.
 - Antes disso, salvar o lote aprovado quando o responsavel disser "salvar tudo", "salvar aprovados" ou encerrar o lote. Pendencias ficam no disco e na fila, fora do commit.
 - "Salvar tudo" nao aprova pendencia. Pedido com varias telas fecha uma vez, depois do fechamento valido de todos os itens. EDICAO_PEQUENA comprovada fecha sem aceite humano (ver `interface`). Sem efeito visual: registrar NAO_SE_APLICA ao aceite visual com justificativa, sem fabricar screenshot.
 - Reabrir pedido ainda nao enviado tira a elegibilidade ate novo aceite. Rejeitado, cancelado, substituido ou sem confirmacao nao entra. Nunca reaproveitar aprovacao anterior para codigo posterior.

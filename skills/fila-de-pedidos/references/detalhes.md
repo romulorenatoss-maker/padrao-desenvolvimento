@@ -8,6 +8,7 @@ O projeto declara o caminho no campo `FILA_DE_PEDIDOS` do AGENTS. Um arquivo so,
 
 ```
 Ultimo numero usado: 312
+Aprovacao automatica: DESLIGADA
 
 ## Sistema
 
@@ -51,6 +52,7 @@ Ultimo numero usado: 312
 | ABERTO | Nao feito, ou feito em parte e ainda nao mostrado | FEITO_AGUARDA_OK ao terminar e mostrar |
 | FEITO_AGUARDA_OK | Construido e conferido; falta o ok do responsavel | APROVADO_FALTA_DOCUMENTAR com o ok; ABERTO com "precisa de alteracao" ou se o mesmo local mudar |
 | APROVADO_FALTA_DOCUMENTAR | Ok dado; falta a regra no documento dono, o commit ou o push | Sai da fila (linha em Encerrados) depois do commit |
+| APROVADO_AUTO | Verificado e sem reprovacao do fiscal com a aprovacao automatica ligada; o responsavel nao viu; so no disco | APROVADO_FALTA_DOCUMENTAR com o ok na revisao (marca MANUAL); ABERTO com ajuste ou falha |
 | A_CONFIRMAR | Nao ha prova do estado | Qualquer um dos tres, pela prova ou pela resposta |
 
 Marcas de pedido parado (inicio de `O que falta`, com Estado ABERTO): `PAUSADO pelo dono em <data>`, `BLOQUEADO por <impedimento>`, `RESPOSTA DO DONO a <pergunta>`. Cancelado pelo responsavel sai da fila com linha em Encerrados: "cancelado pelo dono em <data>".
@@ -61,7 +63,7 @@ Marcas de pedido parado (inicio de `O que falta`, com Estado ABERTO): `PAUSADO p
 2. **Ja existe ou nao.** Existe na fila: dizer "Pedido N: voce pediu [frase], esta [estado]" e acrescentar o ponto novo na mesma ficha, corrigir o que mudou ou remover se o responsavel desistiu. Existe na documentacao como decisao aprovada: citar o documento e a regra, nao perguntar de novo; se a mensagem contradiz a decisao, ir ao passo 13. Acrescimo a pedido ou decisao que ja existe atualiza essa ficha, nunca cria outra. Nao existe: pedido cria a ficha antes de ler codigo ou escrever; pergunta de estado ("como ficou?") recebe "nao esta registrado", sem ficha nova e sem resposta pela memoria. Receber outro pedido nunca cancela, aprova nem apaga o que estava aberto.
 3. **Numero e arquivo.** Regra unica: ficha nova = 1 + o maior entre a primeira linha (`Ultimo numero usado: N`, acima das fichas) e o maior `### Pedido N` do arquivo (ficha encerrada sai do arquivo, por isso a linha tambem conta), gravado na ficha e na linha na mesma edicao. Sem a linha, linha menor ou cabecalho em formato antigo: criar ou corrigir no mesmo ato, sem pedir ok, e avisar. `Modulo` = nome da pasta do modulo na documentacao; pedido que atravessa modulos grava `a definir` ate a resposta da tela. Numero de ficha removida ou cancelada nao volta. Correcao mantem o numero. Ao abrir a passada seguinte (primeiro pedido do dia seguinte), apagar a lista de Encerrados anterior: o commit com os numeros e o registro permanente.
 4. **Ficha.** Os doze campos, nessa ordem, sempre presentes (vazio quando nao ha o que dizer). `Pedido do dono` e a frase dele, sem reescrever. `Tela/aba` usa o rotulo que ele ve no menu e a rota do ambiente local; pedido que vale para varias telas lista cada local, e cada local recebe o seu ok (anotar em Evidencia "ok em <local> DD/MM"). `Evidencia` e o que foi executado e o resultado (comando rodado, ou rota e clique = resultado); com os testes executados e os nao executados e os arquivos tocados; item sem Evidencia nao esta feito. `Plano` diz se o pedido vale para o prototipo ou para o real; sem ordem expressa para o real, PROTOTIPO. Tela nomeada no pedido: usar essa, sem perguntar. `Alcance e autorizacao`: locais liberados e onde o responsavel liberou. `Dependencias`: pedidos ou itens de que este depende. `Resposta do dono`: texto literal e data, ou "pendente". `Documento dono`: caminho, ou "a definir" (resolver pela `documentacao`; sem destino, perguntar). A ficha aponta para a regra; nao a copia.
-5. **Estados.** Somente os quatro da tabela. Quem esta trabalhando no pedido nao e dito pela ficha: e dito pelo registro por arquivo da `duas-ias`. A_CONFIRMAR e ficha em formato antigo: provar pelo git log, pela tela no ambiente local ou pelo documento dono, e regravar; sem prova, fazer a pergunta "Ja foi feito?" (Ja foi feito: pedir o ok e seguir o passo 11 / Ainda falta: volta a ABERTO / Cancelar: sai da fila com o motivo em Encerrados).
+5. **Estados.** Somente os cinco da tabela. Quem esta trabalhando no pedido nao e dito pela ficha: e dito pelo registro por arquivo da `duas-ias`. A_CONFIRMAR e ficha em formato antigo: provar pelo git log, pela tela no ambiente local ou pelo documento dono, e regravar; sem prova, fazer a pergunta "Ja foi feito?" (Ja foi feito: pedir o ok e seguir o passo 11 / Ainda falta: volta a ABERTO / Cancelar: sai da fila com o motivo em Encerrados).
 6. **Afirmar o que fez na fila.** Uma linha `Fila:` em toda resposta a mensagem do responsavel, com o numero e o que mudou. Varias fichas: uma linha por ficha. Pergunta informativa: `Fila: nada a registrar (so pergunta)`.
 7. **Mensagem no meio da tarefa.** Classificar antes de agir, sem reiniciar o trabalho. (a) responde em ate duas frases e diz qual pedido retoma; (b) entra na ficha ativa, com teste e reapresentacao do trecho; (c) ficha nova pelo passo 3, aviso `Fila: Pedido N criado`, e segue a tarefa atual; (d) parar so o trecho atingido em ponto seguro (nada pela metade no disco), liberar os registros de arquivo, gravar `PAUSADO pelo dono em <data>` ou o novo pedido e confirmar. Ordem de pausa vale ate retomada expressa.
 8. **Antes de toda tarefa.** Juntar no mesmo lote as fichas ABERTO e APROVADO_FALTA_DOCUMENTAR da mesma tela e as de Sistema que a atingem; cada uma mantem numero, evidencia e aceite proprios. Fichas relacionadas por componente, causa ou dependencia, cuja correcao conjunta evita retrabalho, tambem entram no mesmo lote, com IDs, alcances e aceites identificaveis. Nao juntar assuntos de telas diferentes so para perguntar menos. Prioridade dita pelo responsavel prevalece; sem ela, terminar o lote em curso e depois as fichas prontas mais antigas. Citar no aviso final as que ficaram e por que.
@@ -76,13 +78,23 @@ Marcas de pedido parado (inicio de `O que falta`, com Estado ABERTO): `PAUSADO p
 - Pedido sem tela identificada (passo 4): "Pedido N: [frase]. Em qual tela?" Opcoes: as telas candidatas achadas, a mais provavel primeiro com (Recomendado); "Sistema: vale para todas as telas"; "Outra: descreva".
 - Mudanca de ideia (passo 13): "Voce havia pedido [anterior] em [locais]. Agora pediu [novo]. O que faco com [locais]?" Opcoes: "Remover de la (Recomendado): fica so a decisao nova"; "Transferir: levo para [novo local]"; "Manter: os dois ficam valendo"; "Outra: descreva".
 
+## Aprovacao automatica (passo 14)
+
+- Ligar e desligar: so por fala do responsavel; regravar a segunda linha da fila na mesma hora. Fora do alcance vale o rito de aceite normal.
+- Fiscal sem reprovacao: nenhum item FALHOU, e o cenario do pedido executado (NAO_EXECUTADO nele nao aprova: fica ABERTO com o motivo). Sem fiscal separado, dizer isso na Evidencia.
+- A ficha APROVADO_AUTO fica na fila: nao vai a Encerrados, nao se documenta a decisao e nao entra em commit, inclusive onde o AGENTS declara "commit antes do ok". Pedido local que depende dela pode seguir.
+- O que esta na lista do "nunca automatico" continua pedindo a ordem ou o ok proprios.
+- Mexeu no mesmo local depois da marca: a evidencia vence; `verificar` e `fiscal` de novo; falhou, volta a ABERTO.
+- Aviso final: "Aprovados automaticamente, sem voce ver: Pedidos N, M".
+- Revisao (modo desligado): uma ficha por vez, com a tela aberta e a pergunta de aceite. Com o ok, `Resposta do dono` troca AUTO por `MANUAL (vista por ele)` mais a fala e a data.
+
 ## Rito de aceite (passos 9 e 10)
 
 - Uma tela ou modal por vez, uma pergunta por vez. Abrir a rota, a aba e o modal certos no ambiente local, com o elemento alterado visivel, e conferir que a versao servida e a atual. Endereco enviado ou navegador oculto nao provam que ele viu.
 - A pergunta e a do SKILL.md, feita de fato na conversa ou no menu de opcoes do cliente; nunca criar modal dentro do produto para colher aceite.
 - Resposta antes da proxima tela: nao mostrar outro pedido sem resposta sobre o atual. Se ele mandar ir para outra tela sem responder, a ficha fica FEITO_AGUARDA_OK e entra na linha "Aguardam seu ok: Pedidos N, M" do aviso final; reapresentar um por vez quando ele pedir. Nao repetir a pergunta sem nova interacao.
 - Enquanto espera: construir o que nao depende da resposta, sem trocar a tela nem a fonte que ele esta conferindo. Se o mesmo local mudar (por esta ou por outra IA), o aceite reabre: testar de novo e reapresentar se algo visivel mudou.
-- Trava de encerramento: antes de dizer "concluido" ou tirar a ficha, conferir na ficha e na conversa a cadeia completa: mesmo pedido e local; tela certa aberta na versao atual; resultado visto renderizado (codigo salvo nao basta); pergunta efetivamente enviada (`perguntado em`); resposta explicita dele sobre aquela versao. Faltou um elo: reabrir o local, mostrar e perguntar de fato. Estado escrito pela propria IA nao substitui a resposta.
+- Trava de encerramento: antes de dizer "concluido" ou tirar a ficha, conferir na ficha e na conversa a cadeia completa: mesmo pedido e local; tela certa aberta na versao atual; resultado visto renderizado (codigo salvo nao basta); pergunta efetivamente enviada (`perguntado em`); resposta explicita dele sobre aquela versao. Faltou um elo: reabrir o local, mostrar e perguntar de fato. Estado escrito pela propria IA nao substitui a resposta. APROVADO_AUTO nao reabre para perguntar com o modo ligado, mas nao conta como concluido com ok nem tira a ficha.
 - Sem como mostrar a tela: dizer o limite e manter FEITO_AGUARDA_OK sem `perguntado em`; nunca inventar apresentacao ou aceite.
 - Trabalho existente sem prova de aprovacao nao e aprovado para tras: vira ficha A_CONFIRMAR.
 

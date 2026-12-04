@@ -8,7 +8,7 @@ description: "Use quando mudar comportamento, tela, regra, contrato, dado, acess
 ## Quando usar
 - Depois de qualquer mudanca aprovada (codigo, tela, regra, dado, permissao, contrato).
 - "Documenta isso", "onde esta escrito isso?", regra dita so no chat.
-- Pedido da fila no estado APROVADO_FALTA_DOCUMENTAR.
+- Pedido da fila no estado APROVADO_FALTA_DOCUMENTAR (APROVADO_AUTO ainda nao: esperar o ok do responsavel).
 
 ## Consulte antes
 - `DOCUMENTACAO_LOCAL` do AGENTS (sumario do projeto) e o sumario do modulo.

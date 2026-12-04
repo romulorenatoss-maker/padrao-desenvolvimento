@@ -50,7 +50,7 @@ ROUTES = {
 # Texto que cada skill dona precisa manter no SKILL.md (comparacao sem diferenciar maiusculas).
 FRAGMENTS = {
     "fila-de-pedidos": ("Ultimo numero usado", "ABERTO", "FEITO_AGUARDA_OK", "APROVADO_FALTA_DOCUMENTAR",
-                        "A_CONFIRMAR", "voce pediu", "Fila:", "references/detalhes.md"),
+                        "A_CONFIRMAR", "APROVADO_AUTO", "voce pediu", "Fila:", "references/detalhes.md"),
     "especificar": ("precisa existir agora", "Vou construir", "NAO vou construir",
                     "references/banco-de-perguntas.md"),
     "tipos-de-tela": ("Gravo como padrao", "references/detalhes.md"),
