@@ -84,6 +84,16 @@ AGENTS = identidade + comportamentos essenciais de entrada/fechamento + indice.
 - Conferir os tres juntos: CLAUDE.md so com `@AGENTS.md`; AGENTS com identidade e indice; README apresentando o projeto e apontando as entradas.
 - Atualizar o plugin nao reescreve esses arquivos: so a troca aprovada pela pergunta 1.
 
+## Roteamento e cobertura verificavel na biblioteca externa
+
+- O AGENTS do consumidor e o roteador minimo: identidade, origem/ref/versao central, indice tarefa -> skill -> destino documental -> verificador -> proximo passo. Nao duplicar procedimentos de skills, nem colocar biblioteca universal dentro do repositorio do produto.
+- Cada tarefa consulta apenas as skills da linha correspondente e os documentos donos encontrados no sumario local. IDs estaveis e links bidirecionais unem tela, componente, evento, codigo/simbolo/linha na revisao Git, API, contrato, banco, permissao, teste, configuracao, decisao, issue, PR e commit, conforme aplicavel.
+- A rastreabilidade de linha usa caminho, simbolo, intervalo e commit; nao cria um documento para cada linha. Alteracao exige atualizar o mapa e os consumidores afetados, com evidencias reais.
+- O fiscal mede cobertura como itens obrigatorios identificados e comprovados / itens obrigatorios identificados; NAO_VERIFICADO e lacuna, NAO_SE_APLICA exige motivo. Nao anunciar 100% quando houver itens nao inventariados, links quebrados, validadores nao executados ou marcos pendentes.
+- Setup: comparar origem, ref, versao, manifesto, indices, caminhos e mecanismo de carga do cliente. Acesso ao Git nao prova plugin instalado nem ativo. Sem instalador, documentar a leitura manual e o estado NAO_VERIFICADO.
+- Migracao de skills locais: inventariar regras e referencias; levar so o universal ao central; regras especificas continuam nos documentos do projeto. Validar nova origem e consumidores em ensaio antes de remover a origem antiga; preservar rollback e nao mudar refs para repositorio inexistente.
+- Verificacao mecanica e revisao humana sao distintas: CI em PR e protecao de branch precisam de configuracao e evidencia. Markdown nao cria protecao. A equipe fiscal registra PASSOU, FALHOU, NAO_EXECUTADO ou NAO_SE_APLICA por criterio.
+
 ## Migracao de contrato existente
 
 1. Classificar cada trecho do AGENTS e do CLAUDE atuais:
