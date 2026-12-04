@@ -25,7 +25,7 @@ Um arquivo e uma camada so: nao ha bilhete; seguir o fluxo normal. Duas ou mais 
 ## Passos
 
 1. **Autorizacao.** Delegar so com os papeis liberados no AGENTS do projeto; sem liberacao, modo reduzido (passo 11).
-2. **Papeis.** O coordenador e quem recebeu o pedido: define papeis e arquivos, integra e e o unico que fala com o responsavel. O plano mostrado antes de construir traz a divisao por camada (tela, regra, banco, relatorio), o bilhete de cada agente (passo 5), o integrador (passo 9) e a entrega unica (passo 10).
+2. **Papeis.** O coordenador e quem recebeu o pedido: define papeis e arquivos, integra e e o unico que fala com o responsavel. O plano mostrado antes de construir traz a divisao por camada (tela, regra, banco, relatorio), o bilhete de cada agente (passo 5), o integrador com o teste de encaixe entre as camadas (qual acao atravessa tela, regra e banco e o que aparece depois de recarregar; passo 9) e a entrega unica (passo 10).
    - arquiteto: entende, planeja e responde ao responsavel; nao escreve codigo.
    - construtor: escreve; um escritor por arquivo.
    - fiscal independente: confere o resultado contra o pedido; e outro agente, nunca quem escreveu; nao escreve.
@@ -43,7 +43,7 @@ Um arquivo e uma camada so: nao ha bilhete; seguir o fluxo normal. Duas ou mais 
 6. **Ultima parte.** Arquivos de registro do modulo (menu, rotas, manifesto) e arquivo comum sao UMA parte so, a ultima. Fatiar pelas camadas que o modulo ja tem; nao criar pasta para caber na divisao.
 7. **Dependencia.** Parte dependente so comeca quando a anterior aparece testada (Devolve com resultado, registrado conforme `duas-ias`).
 8. **Limites do subagente.** Recebe o bilhete e os links, nao a conversa inteira. Nunca libera registro alheio, nunca fala com o responsavel, nunca escreve fora de Escreve. Faltou campo ou detalhe: devolve como pergunta ao coordenador. Terminou: avisa o coordenador, que entrega o proximo item pronto sem esperar novo "continue" do responsavel.
-9. **Integrador (o coordenador).** Conferir que cada campo trocado existe nos dois lados; reler o diff inteiro; rodar de novo os testes das partes; executar o fluxo ate o resultado aparecer depois de recarregar; registrar o comando e o resultado do encaixe no registro de arquivos (`duas-ias`). Mexeu depois disso: integrar de novo.
+9. **Integrador (o coordenador): testa o encaixe entre as camadas, mesmo com cada parte ja testada.** Conferir que cada campo trocado existe nos dois lados; reler o diff inteiro; rodar de novo os testes das partes; executar o fluxo ate o resultado aparecer depois de recarregar; registrar o comando e o resultado do encaixe no registro de arquivos (`duas-ias`). Mexeu depois disso: integrar de novo.
 10. **Entrega unica.** Chamar o `fiscal`, depois UM aviso e UMA pergunta de aceite ao responsavel (`fila-de-pedidos`). Os bilhetes saem junto com a ficha; nenhum arquivo por parte.
 11. **Modo reduzido** (sem subagentes ou sem liberacao): a mesma IA cumpre os papeis em sequencia, em passadas separadas, com os mesmos bilhetes e um escritor por arquivo, e o aviso final diz "sem fiscal separado".
 

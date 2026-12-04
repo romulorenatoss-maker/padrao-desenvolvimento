@@ -161,7 +161,7 @@ RESULTADO: PODE COMMITAR, ou VOLTA PARA CORRECAO: <o que falta>. Maquina: <verif
 
 - Ler o diff completo, os arquivos novos nao rastreados e os donos e consumidores atingidos. Confrontar o pedido e todas as exigencias das skills usadas com o candidato real; nao parar em "funciona" nem confiar no resumo do construtor.
 - Tela ou regra substituida: conferir a revisao de fato servida, a continuidade depois de reabrir e reiniciar, o de-para e os restos; confirmar o estagio autorizado antes de retirar a anterior (`prototipo-real`).
-- Aceite visual: conferir a pergunta de fato enviada, a resposta original do responsavel e a evidencia da mesma revisao. Status ou resumo do executor nao bastam. Alegacao de aceite sem essa cadeia e FALHOU. Espera registrada com honestidade nao e falha nem aceite: a pendencia fica.
+- Aceite visual: conferir a pergunta de fato enviada, a resposta original do responsavel e a evidencia da mesma revisao. Status ou resumo do executor nao bastam. Alegacao de aceite sem essa cadeia e FALHOU. Espera registrada com honestidade nao e falha nem aceite: a pendencia fica. APROVADO_AUTO (`fila-de-pedidos`, passo 14) tambem nao e aceite nem falha de 7.5 e 8.3: conferir modo ligado no alcance, evidencia e nada commitado, publicado ou retirado da fila.
 - EDICAO_PEQUENA (`medir-tela`): conferir primeiro se cumpre todas as condicoes e tem prova; dispensa de pergunta previa nao e aceite.
 - Recorte visual, mesmo de um campo: seguir do identificador ate o token ou componente de fato carregado. Aparencia igual obtida por copia, cor ou medida local, ou override sem pedido, e FALHOU. Cada suposta excecao e comparada com a instrucao original do responsavel.
 

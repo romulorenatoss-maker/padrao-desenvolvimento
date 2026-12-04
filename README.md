@@ -1,6 +1,6 @@
 # Padrao de Desenvolvimento
 
-Versao: 2.0.0
+Versao: 2.1.0
 Repositorio oficial: `romulorenatoss-maker/padrao-desenvolvimento`.
 
 Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar todo pedido numa fila, perguntar antes de criar coisa nova, montar a tela no prototipo local, construir no real so o aprovado, documentar e conferir antes de salvar. Instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
@@ -10,7 +10,7 @@ Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar tod
 1. Ler o AGENTS.md do projeto: identidade, ambientes, protecoes locais e a tabela indice "Vai fazer | Abra a skill | Depois". O AGENTS.md da raiz deste repositorio governa somente o padrao; o modelo dos projetos e [templates/AGENTS.md](templates/AGENTS.md).
 2. Fila primeiro: toda mensagem do responsavel passa por `fila-de-pedidos` antes de qualquer outra leitura (achar a ficha ou criar, dizer o numero).
 3. Versao: `analisar` confere projeto, branch e ambiente e compara a versao instalada com a `Versao` acima na ref oficial. Diferente: `atualizar-versao` (avisar, atualizar conforme [INSTALL.md](INSTALL.md), comparar o que mudou e perguntar se padroniza). Nenhuma tarefa de escrita comeca com versao diferente da oficial; no meio de um lote, terminar o lote antes.
-4. Indice: achar a linha do que vai fazer, abrir so a skill indicada e terminar pela coluna Depois. Mais de um efeito: somar as linhas. Fechar por `verificar` e `fiscal`, mostrar e perguntar; so o ok do responsavel aprova.
+4. Indice: achar a linha do que vai fazer, abrir so a skill indicada e terminar pela coluna Depois. Mais de um efeito: somar as linhas. Fechar por `verificar` e `fiscal`, mostrar e perguntar; so o ok do responsavel aprova (a aprovacao automatica que ele ligar, em `fila-de-pedidos`, adia a pergunta e nao libera commit nem publicacao).
 
 Sequencia fixa de todo pedido: fila-de-pedidos -> analisar -> linha(s) do efeito -> verificar -> fiscal -> mostrar "Pedido N: voce pediu X" e perguntar -> ok -> documentacao -> salvar-no-git -> tirar da fila.
 
@@ -111,6 +111,10 @@ O que o projeto consumidor faz ao atualizar: (1) comparar a versao instalada com
 ## Entrega 2.0.0
 
 Arquitetura por indice: uma skill por linha do indice do AGENTS, todas as proprias no formato unico; as cinco skills gigantes foram divididas e o texto integral antigo foi preservado nos `references/` de cada dona. O modelo de AGENTS virou identidade mais indice; os modelos tecnico e visual ganharam as secoes que as skills novas mandam preencher (tipos de tela, molde de modulo, padrao de banco, regra leve, mapa do mobile, fila e verificadores). O validador confere a paridade catalogo, indice e pasta e o formato unico.
+
+## Entrega 2.1.0
+
+O que mudou: campo que grava cita camada de acao e seguranca no plano; arquivo liberado por outra IA e relido antes da escrita; divisao entre agentes traz o teste de encaixe; construir no real aplica a migration antes do push; todo ajuste distribuido sobe a versao (conferido por teste) e skill local leva linha Versao; aprovacao automatica opcional na fila, desligada por padrao, com o estado APROVADO_AUTO.
 
 ## Historico
 

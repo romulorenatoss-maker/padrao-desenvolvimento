@@ -18,12 +18,12 @@ description: "Use quando for fazer commit, push ou PR: levar so o que foi aprova
 - [references/detalhes.md](references/detalhes.md): salvamento frequente, commit seletivo, issue e PR, rastreabilidade, historico de entregas.
 
 ## Passos
-1. Durante o trabalho, salvar no disco. Commit so do que tem ok do responsavel. Se o AGENTS declara "commit antes do ok, sem publicar", o commit sai antes e a ficha fica FEITO_AGUARDA_OK.
+1. Durante o trabalho, salvar no disco. Commit so do que tem ok do responsavel. Se o AGENTS declara "commit antes do ok, sem publicar", o commit sai antes e a ficha fica FEITO_AGUARDA_OK. Ficha APROVADO_AUTO nao tem o ok: sem commit nem push, mesmo com essa regra (`fila-de-pedidos`, passo 14).
 2. Um commit por pedido aprovado. Mais de um pedido no mesmo commit so quando sao da mesma tela, com todos os numeros.
 3. Mensagem: o corpo cita `Pedido N[, M]` e as linhas de autoria que o projeto exigir (quem executou, pedido do responsavel, se mudou estrutura visual). Commit que atende ficha nunca diz "nenhum pedido".
 4. Antes de commitar: conferir diff completo, arquivos novos e excluidos. Adicionar caminhos exatos, nunca a pasta inteira (`git add -A`). Separar hunks quando o arquivo tem trabalho independente de outra IA e isso for seguro; se nao for, nao commitar o arquivo e avisar. Arquivo com parte feita e parte por fazer nao entra. Segredo, dado privado e gerado descartavel ficam fora.
 5. Rodar as guardas do projeto. Nunca pular guarda, forcar, reescrever historico, resetar, stash ou checkout de arquivo.
-6. Push para o destino autorizado. Commit de prototipo usa o marcador do projeto que evita deploy, se existir. Confirmar que a ref remota recebeu o SHA. Falhou: anotar "commit feito, push pendente" na ficha, com o SHA; na proxima execucao retomar o push sem criar commit duplicado.
+6. Push para o destino autorizado. Push que publica: antes, migration aplicada e conferida no banco oficial (`prototipo-real`). Commit de prototipo usa o marcador do projeto que evita deploy, se existir. Confirmar que a ref remota recebeu o SHA. Falhou: anotar "commit feito, push pendente" na ficha, com o SHA; na proxima execucao retomar o push sem criar commit duplicado.
 7. So depois do push confirmado: a ficha sai da fila (`fila-de-pedidos`) e o registro dos arquivos e limpo (`duas-ias`).
 8. Projeto que declara entrega por issue e PR: seguir `references/detalhes.md`.
 9. Entrega publicada ganha entrada no historico de entregas que o projeto declara (quem, commits, fez, conferiu, falta, desfazer), no mesmo commit.
