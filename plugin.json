@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "padrao-desenvolvimento",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Padrao unico para projetos: fila de pedidos, indice por tarefa no AGENTS, skills de formato unico, tipos de tela, molde de modulo, banco, seguranca, documentacao, fiscal e verificacao."
 }
