@@ -39,6 +39,8 @@ description: "Use quando o responsavel pedir para organizar, auditar ou padroniz
 - Decisao de organizacao: padrao tecnico do projeto.
 - Sem relatorio em arquivo.
 
+- Auditar skills locais (`skills/`, `.claude/skills/`) como candidatas a externalizacao: mapear regras universais ao repositorio central e regras de negocio aos documentos locais, conferir referencias, consumidores e mecanismos de carga. Nao remover arquivos enquanto o destino externo e a ponte AGENTS nao forem testados.
+
 ## O fiscal confere
 - Nenhum arquivo apagado fora da lista aprovada [leitura].
 - Nenhuma referencia a arquivo removido [maquina*].

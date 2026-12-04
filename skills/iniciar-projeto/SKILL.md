@@ -7,8 +7,7 @@ description: "Use quando for instalar ou adotar o padrao num projeto novo ou exi
 
 ## Quando usar
 
-- "Adota o padrao", "instala no projeto", "padroniza este projeto".
-- "Cria o AGENTS", "refaz o AGENTS pelo modelo".
+- "Adota o padrao", "instala no projeto", "padroniza este projeto", "cria o AGENTS" ou "refaz o AGENTS pelo modelo".
 - AGENTS ausente, vazio ou fora do modelo da versao instalada.
 - Projeto novo, antes da primeira tela.
 
@@ -35,7 +34,8 @@ description: "Use quando for instalar ou adotar o padrao num projeto novo ou exi
 7. Fila: criar o arquivo no caminho declarado em FILA_DE_PEDIDOS, com a primeira linha `Ultimo numero usado: 0` (formato em `fila-de-pedidos`). Fila existente: nao recriar.
 8. Varrer o projeto com `auditar-projeto` (fora do padrao e lixo), com previa (pergunta 2). Nada e apagado sem o responsavel ver.
 9. Setup verificavel: registrar FONTE_CONSULTADA, INSTALADO e ATIVO, cada um com a evidencia (com `DNA_ID` quando o projeto usa), e gravar SETUP_PADRAO com o estado factual. Ler arquivo nao comprova plugin ativo. Havendo dado persistente, conferir o backup (`backup-recuperacao`).
-10. Instalar nao mexe no produto. Reforma de modulo (`construir`), banco (`banco-de-dados`), permissao (`seguranca`), desempenho (`desempenho-mobile`) e deploy (`prototipo-real`) sao pedidos proprios, cada um com ficha na fila.
+10. Biblioteca externa: nao copiar skills universais ao projeto; AGENTS aponta para a origem central. Antes de remover skills locais, classificar regras, validar destinos, links, consumidores e rollback (detalhes em `references/detalhes.md`).
+11. Instalar nao mexe no produto. Reforma de modulo (`construir`), banco (`banco-de-dados`), permissao (`seguranca`), desempenho (`desempenho-mobile`) e deploy (`prototipo-real`) sao pedidos proprios, cada um com ficha na fila.
 
 ## Perguntas ao responsavel
 

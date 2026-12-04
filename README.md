@@ -1,6 +1,6 @@
 # Padrao de Desenvolvimento
 
-Versao: 2.2.0
+Versao: 2.3.0
 Repositorio oficial: `romulorenatoss-maker/padrao-desenvolvimento`.
 
 Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar todo pedido numa fila, perguntar antes de criar coisa nova, montar a tela no prototipo local, construir no real so o aprovado, documentar e conferir antes de salvar. Instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
@@ -26,7 +26,7 @@ Sem acesso ou fonte confiavel: declarar NAO_DISPONIVEL e bloquear so a escrita d
 | Para que servem diff, commit e PR; como conferir cada etapa | [Conceitos](skills/salvar-no-git/references/detalhes.md#diff-commit-e-pr-finalidade) e [marcos](skills/salvar-no-git/references/detalhes.md#conferencia-por-etapa) |
 | Pergunta, aprovacao, recusa e retencao da prova | [Proveniencia](skills/fila-de-pedidos/references/detalhes.md#proveniencia-das-decisoes-e-retencao) |
 | O que o fiscal precisa varrer | [Lista transversal](skills/fiscal/references/lista.md#varredura-de-rastreabilidade-e-decisoes) |
-| Alteracoes deste pacote e sua origem | [Entrega 2.2.0](docs/historico-distribuicao.md#entrega-220), [historico](docs/historico-distribuicao.md), [issues](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues), [PRs](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pulls) e [commits](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/commits/main/) |
+| Alteracoes deste pacote e sua origem | [Entrega 2.3.0](docs/historico-distribuicao.md#entrega-230), [historico](docs/historico-distribuicao.md), [issues](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues), [PRs](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pulls) e [commits](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/commits/main/) |
 
 ## Catalogo — fonte unica
 
@@ -137,6 +137,12 @@ O contrato offline passa a distinguir autenticacao local, concessao e credencial
 Toda escrita passa pelo mesmo contrato documental e por consulta rapida: sumario, dono, identidade, localizacao atual/historica, decisao, diff, commit e PR. O fiscal reconcilia todos os arquivos/unidades do lote e as perguntas/aprovacoes por alcance/revisao. Entrega separa candidata, commit/push, PR, integracao e publicacao; a limpeza preserva proveniencia, sem SHA circular nem conversa privada no Git.
 
 Migracao: comparar/adotar os blocos do AGENTS com autorizacao propria, preservando identidade, protecoes e regras locais; reconciliar perfis offline e documentos existentes antes de alterar o consumidor. Novos campos recebem estado factual, nao implementacao presumida. Provas de versao anterior continuam validas somente no alcance nao afetado. Instalacao, recarga e execucao real permanecem estados separados; [historico](docs/historico-distribuicao.md) descreve o alcance e a recuperacao.
+
+## Entrega 2.3.0
+
+O setup passa a orientar a biblioteca universal fora do repositorio do produto, com roteamento e cobertura verificaveis. Atualizacao, auditoria e evolucao preservam a origem funcional ate conferir o destino, as regras locais, os consumidores e a recuperacao. `salvar-no-git` foi resumida com encaminhamento direto para commit, PR, rastreabilidade e conferencia por etapa.
+
+Esta entrega prepara a externalizacao; a origem oficial continua `romulorenatoss-maker/padrao-desenvolvimento`. Transferencia para Projeto Alfa, reorganizacao integral das skills e adocao nos consumidores seguem o alcance pendente da [issue #91](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues/91). Para quem vem da 2.1.0, a atualizacao inclui tambem os contratos de documentacao, fila, fiscalizacao e offline da 2.2.0. Conferir os marcos e limites no [historico](docs/historico-distribuicao.md#entrega-230); instalacao e recarga seguem INSTALL.md.
 
 ## Historico
 
