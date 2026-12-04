@@ -15,7 +15,7 @@ Em toda criacao, edicao, correcao ou padronizacao de tela, antes e depois do tra
 2. Registrar no mapa, por grupo: PRESENTE (locais), AUSENTE (fundamento) ou NAO_VERIFICADO (limite). Falta de acesso, permissao ou dado nao prova ausencia.
 3. Vincular cada local presente a peca/revisao, selecao, configuracao ou excecao e fonte usada. Registrar lacuna ou divergencia; nunca certificar por aparencia geral. Nada fica fora por estar fora do diff.
 4. Ao terminar, reconciliar adicoes, remocoes e movimentos. Prova anterior so vale com origem, revisao e condicoes validas; mudou token, fonte, componente, ambiente, dado ou dependencia: refazer a afetada. Controle fechado nao comprova painel aberto.
-5. Corrigir o autorizado; divergencia fora do pedido vai como proposta com alcance. Desvio fora da alteracao: "Encontrei [diferencas] em [tela]. Deseja aplicar [padrao/revisao] nesses locais, preservando suas funcoes?". Nao remodelar por iniciativa propria.
+5. Corrigir o autorizado e reconferir. Para divergencia visual/documental fora da escrita autorizada, apresentar proposta completa no pedido existente: local/DNA, determinacao e revisao, esperado/observado, classificacao e causa conhecida ou hipotese, DE/PARA, componentes/consumidores e documentos afetados, risco/preservacoes e verificacao. Agrupar causas comuns sem ocultar locais nem lacunas. Dizer o que ja esta autorizado e pedir somente a decisao faltante; abrir continuacao na fila para o restante. Nao remodelar por iniciativa propria nem entregar apenas "ha pontos fora do padrao".
 6. "Ver e padronizar esta tela" autoriza aplicar o padrao aos equivalentes da tela indicada; "so ver/analisar" nao autoriza alterar. NAO_VERIFICADO nunca vira PASSOU.
 
 ## Matriz de composicao e medidas verificaveis

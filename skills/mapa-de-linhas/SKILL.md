@@ -24,7 +24,7 @@ description: "Use quando escrever ou alterar qualquer linha de codigo: toda linh
 7. Extracao ou renomeacao mantem o DNA da mesma capacidade, atualiza caminho e simbolo nos mapas e reconcilia carregamento, interface publica e consumidores.
 8. DNA ajuda a localizar, mas nao prova desuso: busca textual vazia nao prova desuso dinamico. Codigo sem uso achado no mapa e apontado para remocao (`construir`).
 9. Entrada publica ou contrato nao obvio documenta finalidade, parametros/tipos/unidades, retorno, erros e efeitos. Comentario explica so decisao ou cuidado que o codigo nao mostra; nao comentar cada linha nem repetir nome obvio. DNA ou comentario nao substitui contrato nem teste. Sem segredo nos exemplos. Limites e nomes de JS: `molde-de-modulo`.
-10. Identificacao nova entra no inventario e no documento da tela no mesmo lote (`documentacao`). O numero da linha nao e gravado; o mapa calcula na hora.
+10. Identificacao nova entra no inventario e no documento dono no mesmo lote (`documentacao`). O mapa calcula a linha atual; historico fixa SHA/caminho/trecho, conforme [localizacao e entrega](../../references/DOCUMENTACAO.md#rastreabilidade-dna-issue-pr-e-commit). Texto/asset sem DNA funcional usa identidade propria, sem faixa ficticia.
 11. Trecho sem dono fora do pedido: mapear a tela inteira no mesmo lote se o responsavel aprovar; senao abrir ficha (`fila-de-pedidos`).
 
 ## Perguntas ao responsavel

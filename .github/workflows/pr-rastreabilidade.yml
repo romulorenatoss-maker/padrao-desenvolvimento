@@ -1,7 +1,7 @@
 name: PR rastreabilidade
 on:
   pull_request:
-    types: [opened, edited, synchronize, reopened]
+    types: [opened, edited, synchronize, reopened, ready_for_review, converted_to_draft]
 permissions:
   contents: read
 jobs:

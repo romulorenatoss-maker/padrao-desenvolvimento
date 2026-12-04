@@ -36,6 +36,20 @@ Registrar raizes reais de entrada/rotas, modulos, UI comum, assets, testes, scri
 
 Completar o perfil para CADA linguagem usada, inclusive formato interno e exemplo real; eliminar linhas nao aplicaveis ou justifica-las. Nao criar pastas/arquivos vazios para completar a tabela. Nomes de dominio seguem o vocabulario local; simbolos e extensoes seguem a linguagem. Sem partes numeradas, copias v2 ou deposito generico de utilitarios.
 
+## Escrita, indice e rastreabilidade
+
+Aplicar o [contrato comum de escrita](../references/DOCUMENTACAO.md#contrato-comum-de-escrita-e-rastreabilidade) e a [consulta rapida](../references/DOCUMENTACAO.md#sumario-e-consulta-rapida). Preencher os destinos reais abaixo no dono existente; incluir instrucoes, textos, assets, testes, configuracao e banco. Nao criar um documento por arquivo nem DNA para item sem capacidade funcional.
+
+| Convencao do projeto | Destino/formato real |
+|---|---|
+| Entrada e donos | Sumario geral/modular, termos/IDs/ancoras, catalogos e documento da capacidade. |
+| Localizacao atual e historica | Mapa/simbolo/chave/seletor conforme o artefato; linha calculada; permalink com repositorio/SHA/caminho para historia. |
+| Entrega e comparacao | Historico adotado, ancora por pedido/entrega, base/candidato, diff e issue/PR/commit conforme o fluxo. |
+| Decisao e retencao | Onde guardar fato/alcance/revisao/decisor/momento, original protegido recuperavel e condicao de limpeza da fila. |
+| Conferencia por marco | Comandos/cobertura de arquivos e unidades, laudo, checks, aceite e ultimo marco exigido (push/integracao/publicacao). |
+
+Documento atual referencia apenas sua entrega/decisao pertinente; historico/Git preservam mudancas anteriores. Reusar fontes equivalentes e indicar lacunas reais; sem SHA proprio antecipado, conversa privada publicada ou link ficticio.
+
 ## Modulos e contratos
 
 Registrar capacidade/dono, finalidade, entradas publicas, USA/USADO_POR, dados que possui/consome, seguranca e limites. Interface do modulo consome contratos, sem acessar internos de outro dono. Apontar para a documentacao modular existente, sem copiar toda a regra aqui.
@@ -133,21 +147,36 @@ NAO_SE_APLICA nem autoriza alegacao integral.
 
 ### Offline e sincronizacao
 
+Aplicar o [contrato tecnico de offline](../skills/desempenho-mobile/references/offline-atualizacao.md); registrar aqui as decisoes do projeto, sem copiar o manual nem segredos.
+
 | Campo | Definicao verificavel do projeto |
 |---|---|
 | Acao e disponibilidade | Permitida offline, rascunho, leitura ou exclusivamente online; autoridade oficial e estados exibidos. |
+| Provisionamento e login local | Online ou pacote offline autorizado; primeiro uso e reabertura sem rede; autenticidade/destinatario/anti-replay, verificador/KDF/parametros, protecao de chaves, tentativas persistentes e estado nao provisionado. |
 | Contexto e validade | Usuario/tenant/ambiente, concessao offline/prazo/relogio/expiracao, troca de conta e revalidacao online. |
+| Autenticacao e revogacao | Separar verificador local, concessao offline e credencial da API; capacidades por escopo, tempo incerto, revogacao conhecida, recuperacao/troca de senha e destino protegido das pendencias. |
 | Persistencia | Adaptador web/nativo, projecoes/indices, limites/quota/retencao, schema/migrations e anexos; sem segredo no documento. |
 | Escrita | Transacao dados + outbox, ID de operacao, idempotencia no servidor, dependencias, ordem por entidade, recibo local e confirmacao remota. |
 | Recebimento | Cursor/snapshot, pagina e cursor atomicos, exclusoes, conflito, cursor expirado e preservacao de pendencias. |
+| Recibos e precedencia | Enfileirado/enviado/recebido/aplicado/aceito ou recusado; operacao, entidade, versoes e contexto; ACK perdido e ordem causal; regra de fechamento versus alteracao/cancelamento e alerta de atualizacao nao confirmada. |
+| Atribuicao e liberacao | Destinatario/geracao, prazo, trava de negocio, liberacao forcada com permissao/motivo, fencing atomico, fechamento tardio e reconciliacao sem perder evidencia. |
 | Agendamento | Gatilhos de inicio/retomada/conexao, lock/lease entre instancias, limites de lote/CPU/IO, retry/backoff e limites do SO. |
+| Alto volume | Eventos/bytes/anexos por lote, concorrencia e justica por tenant/aparelho, backpressure, quarentena, idade da fila, alertas e reprocessamento idempotente autorizado. |
 | Recuperacao | Processo encerrado, quota/erro, migration interrompida, fila legada, conta expirada e procedimentos sem apagar pendencias. |
+
+### Matriz por destino
+
+Preencher so destinos autorizados pelo [perfil por destino](../skills/desempenho-mobile/references/offline-atualizacao.md#perfil-por-destino); mesma UI nao significa mesmo build ou mesma protecao. Caminhos/referencias concretos, com estado e evidencia; nao instalar todas as alternativas.
+
+| Destino | UI/runtime e versoes | Adaptador transacional e migrations | Cofre/cifragem e limites | Build/assinatura | Distribuicao/update | Evidencia |
+|---|---|---|---|---|---|---|
+| <web/PWA, Android, iOS ou Windows> | <base compartilhada e partes especificas> | <implementacao e testes> | <mecanismo verificado; sem chaves> | <toolchain/comandos/artefato> | <canal e recuperacao> | <revisao, aparelho/SO, PASSOU/FALHOU/NAO_EXECUTADO> |
 
 ### Atualizacao e pacote
 
 | Campo | Definicao verificavel do projeto |
 |---|---|
-| Canal | Web/PWA, APK direto, loja ou MDM comprovado; diferenciar dados, assets, schema e binario. |
+| Canal | Web/PWA, Android, iOS, Windows ou MDM comprovado; identificar canal real e diferenciar dados, assets, schema e binario. |
 | Atualizador | Implementacao/versao/manutencao, checagem depois da abertura, downloads limitados, origem/autenticidade/integridade e estados reais. |
 | Compatibilidade | Shell/bridge/plugins/API/schema, versoes suportadas, pendencias e migrations; alteracao nativa requer binario. |
 | Ativacao | Ponto seguro, rascunho salvo, transacoes/abas, reinicio/confirmacao quando exigidos e verificacao da primeira acao. |
@@ -173,7 +202,11 @@ Perguntas e respostas a construir seguem a pasta temp prevista em construir, sem
 
 ## Verificacao e fiscal
 
-Registrar comandos reais por linguagem/efeito, runner/ambiente, referencia do candidato e limites. O fiscal compara TODO arquivo criado/modificado do lote com o perfil aplicavel, documentos e consumidores; ausencia de check/evidencia nao e PASSOU. Desvio corrigivel retorna a construcao e exige nova conferencia. Resultado de interface inclui suas variantes e estados.
+Registrar comandos reais por linguagem/efeito, runner/ambiente, referencia do candidato e limites. O fiscal compara TODO arquivo criado/modificado/removido/renomeado e unidade do lote com o perfil aplicavel, documentos e consumidores; ausencia de check/evidencia nao e PASSOU. Desvio corrigivel retorna a construcao e exige nova conferencia. Resultado de interface inclui suas variantes e estados.
+
+No registro existente do pedido/laudo: fontes/revisoes e trechos relidos antes da escrita, determinacoes aplicaveis, candidato conferido, documentos finais e indice exato do commit. Delta posterior invalida somente a evidencia atingida. Propostas de divergencia mostram esperado/observado, DE/PARA, consumidores/documentos, risco, alcance autorizado e verificacao; nao declarar conformidade integral com lacunas.
+
+Seguir a [varredura de rastreabilidade e decisoes](../skills/fiscal/references/lista.md#varredura-de-rastreabilidade-e-decisoes), incluindo perguntas/ordens, respostas, alcance/revisao, diff/commit/PR por etapa e preservacao antes da limpeza.
 
 Manter evidencias no registro existente. Nao criar certificado paralelo nem afirmar que um documento instala ferramentas ou garante obediencia do executor.
 

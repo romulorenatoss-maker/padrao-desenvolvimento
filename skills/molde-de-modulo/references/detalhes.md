@@ -244,14 +244,23 @@ function calcularTotalPedido(entrada) {
 }
 ```
 
-**JavaScript - adaptador** (`app/modules/pedidos/js/pedido-armazenamento.js`):
+**JavaScript - contrato do adaptador** (`app/modules/pedidos/js/pedido-armazenamento.js`):
 
 ```js
-/* So aqui se fala com a base local e com a fila; a tela e a regra nao conhecem o armazenamento. */
-function guardarPedidoLocal(base, fila, pedido) {
-  return base.gravar('pedidos', pedido).then(() => fila.incluir({ operacao: 'pedidos.criar', dados: pedido }));
+/* Contrato ilustrativo: o adaptador confirma dados + outbox na mesma transacao. */
+function guardarPedidoLocal(armazenamento, comando) {
+  return armazenamento.registrarComPendencia(comando);
 }
 ```
+
+`comando` leva ID estavel, pedido/alteracao, identidade/tenant, versao-base e tipo
+da operacao conforme o contrato do modulo. `registrarComPendencia` e a unidade
+transacional de [persistencia local](../../desempenho-mobile/references/construcao.md#persistencia-e-contratos),
+nao duas gravacoes independentes: o adaptador IndexedDB/SQLite implementa uma
+transacao de dados + outbox, aborta ambas em falha e resolve o recibo so apos
+commit. Este exemplo declara a interface, nao fornece um banco implementado;
+o teste deve interromper entre as escritas e comprovar tudo-ou-nada. Uma cadeia
+`gravar(...).then(incluirNaFila)` sem transacao compartilhada nao atende.
 
 **JavaScript - teste dos exemplos** (`tests/modulos/pedidos/total-pedido.cjs`): carrega o JSON, chama `calcularTotalPedido(caso.entrada)` e compara com `caso.esperado` por assercao estrita.
 

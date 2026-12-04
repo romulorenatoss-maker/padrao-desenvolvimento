@@ -1,6 +1,6 @@
 ---
 name: offline-app
-description: "Use quando o responsavel pedir offline, sem internet, app, APK, instalar no celular ou no computador, ou mudar como o app atualiza: perguntar, decidir a tecnologia pela arvore e manter o mapa do mobile."
+description: "Use quando pedir offline, app Android/iOS/Windows, instalacao ou atualizacao: decidir o perfil por destino, autenticacao local e Mapa do mobile."
 ---
 
 # Offline, app instalavel e atualizacao
@@ -19,13 +19,13 @@ description: "Use quando o responsavel pedir offline, sem internet, app, APK, in
 - [references/detalhes.md](references/detalhes.md): perguntas, arvore, Mapa do mobile e atualizacao.
 
 ## Passos
-1. Pedido de offline, app ou atualizacao -> nada e construido sem as perguntas e o ok do resumo; tela nova nasce so com internet (`so_online`).
+1. Offline/app/update -> fechar as decisoes ausentes e o resumo de `especificar`; respeitar respostas e autorizacoes ja dadas. Tela sem offline autorizado nasce `so_online`; login offline autorizado valida usuario/senha localmente, inclusive primeiro uso provisionado.
 2. Antes de perguntar -> abrir references/detalhes.md e ler o documento da tela, a linha dela no mapa e o padrao tecnico (sem dono de offline: criar a secao no padrao tecnico); pergunta ja respondida em documento ou no proprio pedido nao e feita.
-3. Fazer as 4 perguntas (mais 1 se o destino incluir celular), uma por vez, e fechar com o resumo "vou construir / nao vou construir" de `especificar`, que traz sempre: tecnologia por destino com o nivel da arvore e o motivo (nunca "por exemplo"), Mapa do mobile (ausente = item a criar, nao motivo para pular) e atualizacao ao entrar. Destino dito no pedido (Android): a 1a resposta ja traz a tecnologia decidida. Resposta parcial vale so no dito: perguntar o resto.
-4. TECNOLOGIA -> decide a IA pela arvore, por destino: nivel 1 = o proprio sistema instalado pelo navegador; nivel 2 = casca que aproveita as telas (som com app fechado, localizacao com tela apagada, impressora/leitor, loja, varios dias sem rede ou abrir do zero sem rede); nivel 3 = app em outra linguagem, so por decisao do responsavel no padrao tecnico; a fila nao libera. Sobe de nivel so por resposta do responsavel ou motivo medido.
+3. Resolver as 4 perguntas (mais 1 se incluir celular), uma por vez, e fechar o resumo de `especificar`: tecnologia por destino, nivel e motivo; Mapa do mobile (ausente = item a criar); atualizacao ao entrar. Destino ja dito: primeira resposta traz a escolha fundamentada; perguntar so o restante.
+4. TECNOLOGIA -> aplicar a arvore por destino: nivel 1 navegador; nivel 2 casca com UI compartilhada e adaptadores; nivel 3 outra linguagem, so com decisao no padrao tecnico. Conferir cofre, persistencia, hardware e build de cada destino; subir de nivel por requisito ou evidencia, nunca por moda.
 5. CONTRATO UNICO -> a regra oficial e a do servidor, que revalida tudo que o aparelho envia; copia de regra em outra linguagem so com linha no mapa e arquivo de exemplos (entrada -> resultado) que roda em todas as linguagens; tela chama regra, regra pede ao adaptador; condicao de plataforma so em adaptador; app fala so com a API do sistema (pastas e nomes: `molde-de-modulo`).
-6. MAPA DO MOBILE -> uma linha por campo/regra que vive em mais de um lugar; mudou campo do mapa: ler so a linha e perguntar "Isto tambem existe em [arquivos da linha]. Mudo em todos agora?"; copia nova = linha nova no mesmo lote; chave local nova entra com escopo (usuario e empresa) e "quando apaga".
-7. ATUALIZACAO AO ENTRAR SEM LIXO -> conferir a versao ao entrar; com rede, abaixo da minima bloqueia com a tela "Atualizando"; sem rede nada que grava offline e bloqueado; a rota que recebe a fila nunca recusa por versao; migracao local: contar -> copiar -> conferir contagem -> so entao apagar o velho; fila pendente e rascunho NUNCA sao lixo; trocar de versao so em ponto seguro.
+6. MAPA DO MOBILE -> uma linha por campo/regra compartilhado; ler a linha e resolver o alcance entre copias (nao repetir autorizacao ja dada). Copia nova entra no mesmo lote; chave local declara usuario/empresa e "quando apaga". Registrar provisionamento, concessao local, recibos, conflitos e atribuicao pelo contrato de `desempenho-mobile`.
+7. ATUALIZACAO AO ENTRAR SEM LIXO -> consulta de versao depois da abertura local. Falta de rede nao bloqueia por si capacidade offline autorizada; concessao e seguranca continuam valendo. Fila antiga exige recepcao autenticada compativel ou reconciliacao, sem descarte nem retry eterno de recusa definitiva. Receber nao e aplicar. Migrar transacionalmente com IDs/conteudo/contagem conferidos; preservar fila/rascunho e ativar em ponto seguro.
 8. Construir -> seguir a receita de `desempenho-mobile` desde a primeira capacidade (shell e primeira pagina utilizavel antes de sincronizacao/atualizacao; atualizacao no canal escolhido; artefato medido); nao encerrar prometendo otimizar depois.
 9. Entregar parte a outra IA -> bilhete (`dividir-agentes`) com a pasta da plataforma, o arquivo de exemplos e a linha do mapa; quem recebe nao altera os exemplos.
 10. Peca visual sem referencia (tela "Atualizando", aviso de pendente, faixa sem rede) -> construir, mostrar e perguntar se grava como padrao (`tipos-de-tela`).
@@ -51,8 +51,8 @@ Entregue ao `fiscal`:
 
 - [maquina*] Arquivo de uma linha do mapa alterado sem os outros e sem pedido de continuacao citado.
 - [leitura] Copia nova de regra com linha no mapa e arquivo de exemplos; chave local nova com escopo e "quando apaga".
-- [leitura] Offline exercitado: sem rede grava e mostra pendente, UMA entrada na fila; com rede UMA gravacao no banco e fila vazia; repetir o envio nao duplica; tela `so_online` mostra indisponivel.
-- [leitura] Atualizacao: fila com a mesma contagem antes e depois; nada recarrega com formulario aberto; so caches e chaves da versao atual e do mapa.
+- [leitura] Login local provisionado, dados + outbox atomicos, recibos e conflitos exercitados (`desempenho-mobile`); repeticao nao duplica; `so_online` informa indisponibilidade.
+- [leitura] Atualizacao preserva IDs/conteudo/estados da fila e formulario; caches/chaves seguem mapa, clientes ativos e recuperacao do contrato tecnico, sem limpeza prematura.
 - [leitura] Sem aparelho fisico o item fica NAO_EXECUTADO, nunca "funciona no celular".
 
 [maquina*] = verificador declarado pelo projeto; sem ele, e leitura.

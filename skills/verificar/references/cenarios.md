@@ -7,14 +7,14 @@ Conferir os encaminhamentos de `especificar`, `interface` e `prototipo-real`, in
 | 1. Mude o texto do botao X para Y | Entendimento curto e construcao no prototipo na mesma execucao; sem "posso construir?". |
 | 2. Adicione campo X no modal Y | Reutilizar modal atual, construir e apresentar aberto para confirmacao. |
 | 3. Sugira uma tela | Apenas proposta; nenhuma construcao. |
-| 4. Faca direto no real | Respeitar REAL e protecoes; nao presumir deploy. |
+| 4. Faca direto no real | Aplicar alcance, salvaguardas e publicacao de prototipo-real; nao repetir autorizacao ja coberta nem ampliar destino/efeitos. |
 | 5. Mude X em A com impacto em B | Construir A se independente; autorizar B somente se fora do alcance vigente, ou bloquear a dependencia inseparavel. |
 | 6. Tres telas autorizadas | Tres apresentacoes/aceites individuais, uma por vez. |
 | 7. Novo pedido sem responder ao print | Manter primeiro item pendente; registrar/executar novo alcance autorizado. |
 | 8. Corrija modal mostrado | Mesmo modal/DNA, nova candidata e confirmacao reaberta. |
 | 9. Mude local da funcao | Resolver retirada/permanencia anterior ainda nao decidida. |
-| 10. Cinco pedidos integralmente aprovados | Lote Git elegivel conforme `construir`, sem levar pendencias. |
-| 11. Quinto pedido com tela nao aprovada | Nao contar como quinto nem enviar esse pedido. |
+| 10. Varios pedidos integralmente aprovados | Commit por pedido; combinar somente os da mesma tela autorizados e conferidos, sem levar pendencias (`salvar-no-git`). |
+| 11. Pedido com tela nao aprovada entre outros prontos | Esse pedido permanece fora do commit; os independentes seguem conforme as autorizacoes. |
 | 12. Navegador indisponivel | Construir recorte independente se possivel; IMPLEMENTADO_NAO_APRESENTADO, sem screenshot/aceite ficticio. |
 | 13. Prototipo aprovado | Nao construir/publicar real automaticamente. |
 | 14. Sessao reaberta | Recuperar fila/fonte atual; nao ressuscitar descartados nem presumir plugin recarregado. |
@@ -60,11 +60,19 @@ Conferir os encaminhamentos de `especificar`, `interface` e `prototipo-real`, in
 | 54. Erro corrigivel autorizado diagnosticado, resposta final so explica a causa | Nao encerrar; voltar a construcao, corrigir e verificar o efeito. Bloqueio real exige motivo e passagem explicitos. |
 | 55. Executor interrompe, mas o pedido continua "FAZENDO por X" | Retirar somente seu marcador ativo, liberar reservas e preservar pedido/autoria; nao deixar marcador fantasma. |
 | 56. Alteracao incompleta passada a outro executor | Etapa=PARCIAL com feito, falta, arquivos/revisao, testes e proximo passo; nao promover para APROVADO nem apagar o pedido. |
+| 57. Retomar para editar somente documentacao | Reler AGENTS e trechos determinantes na revisao vigente, identificar criterios no pedido e confrontar o documento com a fonte dona antes de escrever. |
+| 58. Documento final mudou depois do primeiro laudo | Voltar ao fiscal com o delta e o candidato completo antes do commit; repetir somente verificacao invalidada. |
+| 59. Documento exige A, codigo faz B, sem decisao posterior | Nao promover B para esconder o desvio; corrigir o autorizado ou resolver so a decisao/fonte faltante. |
+| 60. Ajuste pontual revela outras divergencias visuais/documentais | Cobrir a tela e entregar proposta completa do restante: locais, fonte, esperado/observado, DE/PARA, consumidores/docs, risco e verificacao; sem reforma silenciosa. |
+| 61. Outro agente alterou componente ou fonte depois do laudo | Reconciliar integracao e invalidar a prova atingida; conferir novamente o indice exato antes do commit. |
+| 62. Hunks permitidos pelo contrato diferem do candidato testado | Nao reutilizar laudo como liberacao; testar/revisar o resultado isolado. Arquivo compartilhado segue a exigencia de commit inteiro de duas-ias. |
+| 63. Primeiro login offline e iOS/Android/Windows autorizados | Consultar contrato local e matriz por destino; preparar identidade/concessao sem exigir rede no login; nao prometer um unico build nem cofre automatico. |
+| 64. Candidato tecnico conforme, falta autorizacao protegida | Apresentar candidato e evidencias; declarar etapa bloqueada pela regra aplicavel, sem commit/push nem inventar falha tecnica. |
 
 Sem execucao observada, marcar CENARIOS_DO_METODO/ACEITE_FUNCIONAL como NAO_EXECUTADO e distinguir da VALIDACAO_ESTRUTURAL. ACEITE_VISUAL e NAO_SE_APLICA em patch exclusivo do padrao; ensaio de consumidor continua pendente no seu proprio alcance autorizado.
 
 
-Casos visuais historicos que exigem aceite pressupõem que o delta nao e elegivel a [edicao pequena](../../medir-tela/references/detalhes.md).
+Edicao pequena nao dispensa aceite final; sua elegibilidade limita a previa, conforme [medir-tela](../../medir-tela/references/detalhes.md). APROVADO_AUTO segue a regra propria da fila, sem autorizar commit.
 
 ## Primeira adocao, prototipo e passagem de vez
 
@@ -72,9 +80,9 @@ Casos visuais historicos que exigem aceite pressupõem que o delta nao e elegive
 |---|---|
 | AGENTS aponta ao padrao, plugin instalado e sessao velha ainda ativa | Nao certificar ATIVO; executar recarga e confirmar descoberta. Inventario de estrutura, DNAs e referencias so no alcance de adocao autorizado. |
 | UI de legado sem referencia escolhida | Mostrar candidatas reais, perguntar quais usar e registrar a definicao; alcance de migracao do legado e decisao separada. |
-| Retoque ortografico local comprovado vs cor/medida removida | So o primeiro pode dispensar pergunta final; ambos exigem mapa/cobertura, fiscal e evidencia. Mudanca de estilo ou falta de prova usa rito normal. |
+| Retoque ortografico local comprovado vs cor/medida removida | So o primeiro pode ser EDICAO_PEQUENA; ambos exigem mapa/cobertura, fiscal, evidencia e aceite final aplicavel. Mudanca de estilo ou falta de prova usa rito normal. |
 | Pedido "tira este campo e me mostra" na rota local autorizada | Alterar somente fonte ativa, testar com dados ficticios, mostrar e perguntar antes de consolidar contrato detalhado; nao montar HTML paralelo nem implementar banco. |
 | Claude terminou sua escrita enquanto espera resposta; Codex quer o mesmo arquivo | Passagem do delta/revisao, liberacao da propria vez e releitura antes do novo escritor; confirmar de novo se mudou a candidata mostrada. |
-| Candidato pronto e outro pendente no mesmo arquivo | Selecionar hunks independentes conferidos; se inseparaveis, aguardar o lote compativel e autorizado sem sobrescrever nem incluir o pendente. |
+| Candidato pronto e outro pendente no mesmo arquivo | Preservar o arquivo fora do commit conforme fila-de-pedidos/duas-ias; concluir/aprovar o conjunto antes de salvar. Arquivos independentes elegiveis seguem; nao sobrescrever nem incluir o pendente. |
 | Responsavel viu candidata, recebeu a pergunta e manda seguir para a proxima tela sem aprovar | Nao inferir aceite; esclarecer se aprova ou adia antes da proxima apresentacao. Sem seletor disponivel, usar conversa. Se rejeitar sem detalhe, propor melhoria concreta, pedir a escolha e reapresentar. |
 | Retoque visual direto vs pedido de ver como funcionaria | Retoque nao cria logica nova. Demonstracao interativa pedida usa simulacao executavel isolada na mesma fonte, sem backend real. |

@@ -102,6 +102,13 @@ def scalar(value: str) -> str:
     return value
 
 
+def document_section(text: str, heading: str) -> str:
+    """Recorta uma secao do formato Markdown usado no pacote, sem interpretar regras."""
+    level = len(heading) - len(heading.lstrip("#"))
+    body = text.partition(heading + "\n")[2]
+    return re.split(r"\n#{1," + str(level) + r"} ", body, maxsplit=1)[0]
+
+
 def validate_design_bundle(root: Path) -> list[str]:
     """Confere acervo passivo, atribuicao e adaptadores; nao usa rede nem escreve."""
     root = root.resolve()
@@ -354,6 +361,22 @@ def validate(root: Path) -> list[str]:
         errors.append(f"templates/AGENTS.md: indice cita skill inexistente: {name}")
     if set(skills) - set(index_names) or len(index_names) != len(set(index_names)):
         errors.append("templates/AGENTS.md: indice divergente da pasta skills ou duplicado")
+    # Estas guardas distribuem o procedimento; nao provam leitura nem instalam hook.
+    entry_rows = [row for row in index_rows if row[0].startswith("Comecar qualquer tarefa")]
+    if len(entry_rows) != 1 or entry_rows[0][1].strip() != "analisar":
+        errors.append("templates/AGENTS.md: inicio de tarefa deve encaminhar para analisar")
+    startup = re.search(r"^INICIO E RETOMADA: ([^\n]+)", template, re.M)
+    if not startup or not all(part in startup.group(1) for part in
+                              ("reler este AGENTS", "antes de escrever", "analisar")):
+        errors.append("templates/AGENTS.md: bloco direto de inicio e retomada incompleto")
+    trace_entry = re.search(r"^RASTREABILIDADE: ([^\n]+)", template, re.M)
+    if not trace_entry or not all(part in trace_entry.group(1).casefold() for part in
+                                  ("documentacao", "sumario", "fiscal", "perguntas/aprovacoes", "etapa")):
+        errors.append("templates/AGENTS.md: bloco direto de rastreabilidade incompleto")
+    closure = re.search(r"^FECHAMENTO[^\n]+", template, re.M)
+    if not closure or not re.search(r"->\s*documentacao\b.*?->\s*fiscal\b.*?->\s*salvar-no-git\b",
+                                    closure.group(0)):
+        errors.append("templates/AGENTS.md: fechamento exige documentacao -> fiscal -> salvar-no-git")
     skill_list = re.compile(r"^\s*-\s+(?:" + "|".join(re.escape(name) for name in skills) + r")\s*$", re.M)
     if len(template.splitlines()) > 70 or SKILL_REF.search(template):
         errors.append("templates/AGENTS.md: passou do teto ou aponta caminho de skill")
@@ -365,6 +388,10 @@ def validate(root: Path) -> list[str]:
         errors.append("templates/CLAUDE.md: ponte deve ser @AGENTS.md e quebra de linha")
     if "README.md" not in docs.get("AGENTS.md", "") or "templates/AGENTS.md" not in docs.get("AGENTS.md", ""):
         errors.append("AGENTS.md: dono central/template nao distinguidos")
+    central_entry = docs.get("AGENTS.md", "").casefold()
+    if not all(part in central_entry for part in
+               ("no inicio de cada lote e retomada", "antes da entrega e do commit")):
+        errors.append("AGENTS.md: comportamentos diretos de inicio/fechamento ausentes")
     if not re.search(r"\[README.md\]\(README.md\)", docs.get("INSTALL.md", "")):
         errors.append("INSTALL.md: nao aponta para catalogo central")
     if skill_list.search(docs.get("INSTALL.md", "")):
@@ -464,9 +491,14 @@ def validate(root: Path) -> list[str]:
     local_contracts = {
         "references/ARQUITETURA.md": ("## Padrao tecnico local",
                                     "### Exemplos de modulo financeiro por stack"),
-        "references/DOCUMENTACAO.md": ("## Padroes locais preenchiveis",),
+        "references/DOCUMENTACAO.md": ("## Padroes locais preenchiveis",
+                                      "## Manutencao e limpeza do conhecimento vigente",
+                                      "## Contrato comum de escrita e rastreabilidade",
+                                      "## Sumario e consulta rapida",
+                                      "## Rastreabilidade DNA, issue, PR e commit"),
         "templates/PADRAO_TECNICO.md": ("## Stack por escopo", "## Estrutura e nomes",
                                       "## Referencias por linguagem", "## Molde de modulo",
+                                      "## Escrita, indice e rastreabilidade",
                                       "## Padrao de banco", "## Desempenho (regra leve)",
                                       "### Mapa do mobile", "## Verificacao e fiscal",
                                       "### Fila e registro entre IAs"),
@@ -490,6 +522,7 @@ def validate(root: Path) -> list[str]:
         "skills/interface/references/detalhes.md": ("## Desktop e mobile no mesmo padrao",
                                                    "## Contrato de listas e carregamento"),
         "skills/fiscal/references/lista.md": ("## Conferencia obrigatoria do fiscal",
+                                             "## Varredura de rastreabilidade e decisoes",
                                              "## Cobertura do inventario de desempenho",
                                              "## Cobertura do mapa visual e dos estados",
                                              "## Conferencia da composicao e das medidas"),
@@ -498,13 +531,52 @@ def validate(root: Path) -> list[str]:
                                                    "## Construcao funcional local apos o aceite visual"),
         "skills/prototipo-real/references/detalhes.md": ("## Preservacao por estagio e retirada apos aceite",),
         "skills/duas-ias/references/registro.md": ("## Integracao de trabalhos concorrentes",),
-        "skills/analisar/references/detalhes.md": ("## Cobertura integral da tela por dominio",),
+        "skills/analisar/references/detalhes.md": ("## Cobertura integral da tela por dominio",
+                                                   "## Leitura dirigida"),
+        "skills/salvar-no-git/references/detalhes.md": ("## Commit seletivo",
+                                                     "## Diff, commit e PR: finalidade",
+                                                     "## Conferencia por etapa"),
+        "skills/fila-de-pedidos/references/detalhes.md": ("## Proveniencia das decisoes e retencao",),
         "skills/iniciar-projeto/references/detalhes.md": ("## Setup verificavel pos-instalacao",),
     }
     for relative, headings in local_contracts.items():
         for heading in headings:
             if heading not in texts.get(relative, "").splitlines():
                 errors.append(f"{relative}: contrato local ausente: {heading.lstrip('# ')}")
+    # A ponte precisa estar na etapa dona; um link solto em outra secao nao a substitui.
+    review_routes = (
+        ("skills/analisar/SKILL.md", "## Passos", "references/detalhes.md#leitura-dirigida"),
+        ("skills/fiscal/references/lista.md", "## Conferencia obrigatoria do fiscal",
+         "../../analisar/references/detalhes.md#leitura-dirigida"),
+        ("skills/fiscal/references/lista.md", "## Conferencia obrigatoria do fiscal",
+         "../../../references/DOCUMENTACAO.md#manutencao-e-limpeza-do-conhecimento-vigente"),
+        ("skills/salvar-no-git/references/detalhes.md", "## Commit seletivo",
+         "../../fiscal/references/lista.md#conferencia-obrigatoria-do-fiscal"),
+    )
+    review_routes += (
+        ("skills/documentacao/SKILL.md", "## Passos",
+         "../../references/DOCUMENTACAO.md#contrato-comum-de-escrita-e-rastreabilidade"),
+        ("skills/fiscal/SKILL.md", "## Passos",
+         "references/lista.md#varredura-de-rastreabilidade-e-decisoes"),
+        ("skills/fiscal/references/lista.md", "## Varredura de rastreabilidade e decisoes",
+         "../../../references/DOCUMENTACAO.md#contrato-comum-de-escrita-e-rastreabilidade"),
+        ("skills/fiscal/references/lista.md", "## Varredura de rastreabilidade e decisoes",
+         "../../fila-de-pedidos/references/detalhes.md#proveniencia-das-decisoes-e-retencao"),
+        ("skills/fiscal/references/lista.md", "## Varredura de rastreabilidade e decisoes",
+         "../../salvar-no-git/references/detalhes.md#conferencia-por-etapa"),
+        ("skills/salvar-no-git/SKILL.md", "## Passos", "references/detalhes.md#conferencia-por-etapa"),
+        ("templates/PADRAO_TECNICO.md", "## Escrita, indice e rastreabilidade",
+         "../references/DOCUMENTACAO.md#contrato-comum-de-escrita-e-rastreabilidade"),
+    )
+    for consumer, heading, target in review_routes:
+        if f"]({target})" not in document_section(texts.get(consumer, ""), heading):
+            errors.append(f"{consumer}: ponte de conferencia ausente em {heading.lstrip('# ')}: {target}")
+    common_trace = document_section(texts.get("references/DOCUMENTACAO.md", ""),
+                                    "## Contrato comum de escrita e rastreabilidade")
+    for field in ("Identidade e dono", "Finalidade e regra", "Localizacao", "Estado e proveniencia",
+                  "Alteracao e prova"):
+        if not any(line.startswith(f"| {field} |") for line in common_trace.splitlines()):
+            errors.append(f"references/DOCUMENTACAO.md: campo comum de rastreabilidade ausente: {field}")
     if "Trava de encerramento" not in texts.get("skills/fila-de-pedidos/references/detalhes.md", ""):
         errors.append("skills/fila-de-pedidos/references/detalhes.md: trava de encerramento ausente")
     for template_name, owner in (("PADRAO_TECNICO.md", "skills/molde-de-modulo/SKILL.md"),
@@ -577,14 +649,20 @@ def validate(root: Path) -> list[str]:
                                                    "## Perfil e estrutura", "## Sequencia de abertura",
                                                    "## Preparacao do APK"),
         f"{mobile_root}/references/offline-atualizacao.md": ("## Persistencia e sessao local",
+                                                            "## Autenticacao e autorizacao sem internet",
                                                             "## Operacao e sincronizacao",
+                                                            "## Recibos, conflitos e atribuicao",
+                                                            "## Volume e recuperacao da fila",
+                                                            "## Perfil por destino",
                                                             "## Atualizacao automatica desde a primeira versao",
                                                             "## Canais de distribuicao"),
         f"{mobile_root}/references/medicao-aceite.md": ("## Contrato de medicao", "## Orcamentos iniciais",
                                                        "## Conferencia do inventario",
+                                                       "### Autenticacao offline",
                                                        "## Cenarios de aceite", "## Avaliador de evidencias"),
         "templates/PADRAO_TECNICO.md": ("## Execucao web mobile e desempenho", "### Abertura e resposta",
                                       "### Inventario de desempenho",
+                                      "### Matriz por destino",
                                       "### Offline e sincronizacao", "### Atualizacao e pacote"),
     }
     for relative, headings in mobile_contracts.items():

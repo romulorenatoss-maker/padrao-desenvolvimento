@@ -6,7 +6,7 @@ description: "Use quando o trabalho estiver testado e antes de avisar o responsa
 # Fiscal
 
 ## Quando usar
-- Depois de `verificar`, antes do aviso final ao responsavel e antes de `salvar-no-git`.
+- Depois de `verificar`, antes do aviso final/commit e nos marcos de PR, integracao ou publicacao do alcance (`salvar-no-git`).
 - "Confere", "passa o fiscal", "ta tudo certo pra commitar?".
 - Toda criacao, alteracao, correcao, remocao ou reorganizacao, inclusive pequena.
 
@@ -25,14 +25,14 @@ description: "Use quando o trabalho estiver testado e antes de avisar o responsa
    3. Codigo: molde (`molde-de-modulo`), nomes, identificacao por `mapa-de-linhas`, remocao sem resto, permissao (`seguranca`), sintaxe, `leveza`.
    4. Banco (`banco-de-dados`).
    5. Teste.
-   6. Documentacao (`documentacao`).
+   6. Documentacao: toda escrita rastreavel, sumario/donos/diff/commit/PR (`documentacao`).
    7. Visual: pecas pelo catalogo (`tipos-de-tela`), tela inteira medida (`medir-tela`), padrao novo gravado; reprovar copia visual que nao use a peca do tema.
-   8. Pedido: ficha, evidencia, numeros do commit.
-4. Somar os itens "O fiscal confere" das skills usadas no pedido.
+   8. Pedido: perguntas/ordens, respostas, alcance/revisao, estados e proveniencia.
+4. Reler por conta propria as determinacoes aplicaveis e somar "O fiscal confere" das skills usadas. Confrontar fontes, candidato, documentos finais e consumidores; o registro do construtor nao substitui consulta.
 5. Pedido que toca tela: abrir no ambiente local e clicar cada acao tocada (clicar, ver o efeito, recarregar, cancelar).
 6. Cada item recebe PASSOU, FALHOU, NAO_EXECUTADO ou NAO_SE_APLICA, com evidencia. Declaracao (alguem escreveu "passou") nao e prova; sem evidencia nao e PASSOU. A lista do construtor nao limita a conferencia: derivar o alcance do pedido, do diff e das fontes.
 7. FALHOU: volta ao construtor com o criterio violado, o local e a correcao ANTES do aviso ao responsavel; depois o fiscal confere de novo so o que a correcao invalidou.
-8. Devolver ao coordenador o laudo de ate 10 linhas (formato em `references/lista.md`). "Conforme" vale so para a revisao e o alcance conferidos.
+8. Devolver laudo de ate 10 linhas (`references/lista.md`), com etapa e cobertura real. Aplicar a [varredura de rastreabilidade e decisoes](references/lista.md#varredura-de-rastreabilidade-e-decisoes); distinguir pronto para aceite, commit e marcos posteriores. Apos documentacao final, reconferir o delta e o candidato completo; mudanca posterior invalida a prova atingida. "Conforme" vale so na revisao/alcance conferidos.
 
 ## Perguntas ao responsavel
 Nenhuma. O fiscal nao fala com o responsavel; devolve ao coordenador. Elemento aprovado que parece inutil, duplicado ou mal localizado vai no laudo como opcao (manter, mover, remover), nunca e alterado pelo fiscal.

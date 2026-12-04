@@ -24,11 +24,11 @@ description: "Use quando for instalar ou adotar o padrao num projeto novo ou exi
 1. Confirmar o cliente (Claude ou Codex), a versao ativa do plugin (`atualizar-versao`) e a identidade do projeto: repositorio, branch, pasta, ambiente (entrada por `analisar`); conferir SETUP_PADRAO e sua referencia, se existirem. Tirar dos arquivos e do Git antes de perguntar; nao inventar campo. Dado obrigatorio nao descoberto: perguntar so ele; sem resposta, nao gravar o AGENTS.
 2. Ler TODO o contrato atual (AGENTS, CLAUDE, README) e listar as protecoes e regras locais, uma por linha.
 3. Gerar o AGENTS pelo modelo:
-   - indice "Vai fazer | Abra a skill | Depois" igual ao modelo; primeira linha: toda mensagem do responsavel -> fila primeiro;
+   - indice "Vai fazer | Abra a skill | Depois" igual ao modelo, fila primeiro; preservar diretamente no AGENTS os blocos INICIO E RETOMADA, O PLANO OU RESUMO, RASTREABILIDADE e FECHAMENTO;
    - identidade so com o comprovado; campo opcional que nao se aplica sai;
    - FILA_DE_PEDIDOS, PADRAO_TECNICO, PADRAO_VISUAL e VERIFICADORES apontam para o que existe, ou `AUSENTE`;
    - regra local que nao cabe no indice vai para o documento de governanca do projeto, e o AGENTS aponta para ela;
-   - proibido no AGENTS: copia de regra do padrao, contagem de skills, comando de instalacao.
+   - nao duplicar o manual das skills, contagem ou instalacao; os comportamentos essenciais do modelo permanecem na entrada, com detalhes nos donos.
 4. Mostrar a previa: o que sai, o que entra e para onde foi cada regra local. Perguntar (pergunta 1). AGENTS protegido: pedir `0393` digitado para esta troca. Nenhuma regra local e perdida nem enfraquecida; regra sem destino validado fica onde esta. Sem o ok, o contrato atual permanece.
 5. CLAUDE.md na raiz, nome exato, so com `@AGENTS.md` e quebra de linha. Ponte correta: nao tocar. CLAUDE com regras proprias: tratar como regra local do passo 3.
 6. Padroes locais: criar o padrao tecnico e o visual pelos modelos SO se ausentes, reutilizando TRD, briefing e catalogo existentes; na ausencia comprovada do dono, usar os destinos da tabela de `documentacao`. Preencher o que foi observado no codigo e marcar o resto como "a decidir". Skill local do projeto leva `Versao: X.Y.Z (data)` e sobe a cada alteracao (`evoluir-padrao`, passo 6). Perguntas de `especificar` e de `interface` so para o que faltar.
@@ -64,7 +64,7 @@ description: "Use quando for instalar ou adotar o padrao num projeto novo ou exi
 
 [maquina*] = verificador declarado pelo projeto; sem ele, e leitura.
 
-- Indice do AGENTS do projeto igual ao do modelo da versao instalada. [leitura]
+- Indice e blocos obrigatorios de inicio, plano, rastreabilidade e fechamento preservados no AGENTS, conforme o modelo. [leitura]
 - Nenhum placeholder (`<...>`) nem exemplo salvo como fato. [leitura]
 - CLAUDE.md contem so `@AGENTS.md`. [leitura]
 - Cada regra local antiga tem destino, e o AGENTS aponta para ele. [leitura]

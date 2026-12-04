@@ -2,6 +2,8 @@
 
 Lista unica do que conferir no candidato antes do commit. Dona: skill `fiscal`. E um indice de comando e recusa; a regra de cada item mora na skill citada.
 
+Consulta: [oito blocos](#1-escopo-e-autoria) · [laudo](#formato-do-laudo) · [conferencia final](#conferencia-obrigatoria-do-fiscal) · [rastreabilidade e decisoes](#varredura-de-rastreabilidade-e-decisoes) · [cobertura da tela](#cobertura-integral-da-tela-por-dominio).
+
 ## Como ler
 
 - (a) como conferir. (b) tipo. (c) o que reprova.
@@ -79,7 +81,8 @@ Como testar: `verificar`. Aqui o fiscal confere a prova.
 | 5.4 Dados de ensaio limpos | Identificadores proprios removidos ou rollback confirmado | [leitura] | Dado de ensaio sobrando alem do limite do projeto; dado alheio tocado | No maximo 3 exemplos por tipo |
 | 5.5 Teste novo entrou na rotina automatica | Lista de testes da rotina | [leitura] | Teste novo fora da lista | `.github/workflows/ci.yml` |
 | 5.6 Offline exercitado | Ambiente local com a rede desligada: executar a acao que grava offline, tocar duas vezes, ver "pendente de envio" e UMA entrada na fila local; fechar e reabrir; religar; conferir UMA gravacao no banco e a fila vazia; repetir o envio e ver que nao duplicou; abrir tela so online e ver a mensagem de indisponivel | [leitura] | Sucesso sem gravacao local; prova so por tela, sem mostrar fila e banco; duplicidade; tela so online que simula dado; carregamento sem fim | Acao `offline_grava`, tela `so_online` |
-| 5.7 Atualizacao sem lixo | Depois de trocar a versao, listar caches e chaves locais: so os da versao atual e os do mapa; com formulario ou trabalho em andamento a tela nao recarrega sozinha. Com tela de atualizacao: fila com a mesma contagem antes e depois; abaixo da versao minima bloqueia com rede e nao bloqueia sem rede; falha no meio deixa dados e fila intactos; aviso de versao aparece uma vez | [leitura] | Qualquer um dos aplicaveis | KDS |
+| 5.7 Atualizacao sem lixo | Conferir caches/chaves contra mapa e recuperacao; nao recarregar formulario ativo. Preservar IDs/conteudo/estados da fila; consulta de versao ausente nao bloqueia por si capacidade offline autorizada, mas concessao/seguranca valem. Fila antiga tem caminho autenticado compativel ou reconciliacao; falha conserva dados | [leitura] | Descarte de pendencia, retry eterno de recusa definitiva ou promessa de capacidade nao provada | KDS |
+| 5.8 Login e protocolo offline | Executar cenarios AUTH e recibos/conflitos de `desempenho-mobile` no perfil adotado | [leitura] | Primeiro login preparado depende da rede; senha em claro; ACK de recebimento tratado como aplicacao; geracao antiga sobrescreve nova; fechamento perde evidencia | Contrato offline e matriz por destino |
 
 Sem aparelho fisico, 5.6 e 5.7 no aparelho ficam NAO_EXECUTADO; nunca "funciona no celular". Estagios no laudo: os de `offline-app`.
 
@@ -96,7 +99,9 @@ Regra em `documentacao` e `mapa-de-linhas`.
 | 6.5 Documento da tela e de dados descrevem o comportamento novo | Ler o documento dono contra o diff | [leitura] | Regra antiga ainda vigente; tarefa aberta dentro do documento da tela; decisao que so existe no chat | `TELA.md` |
 | 6.6 Historico de entregas | Entrada com quem, commits, fez, conferiu, falta e desfazer | [maquina*] limite; a entrada e [leitura] | Entrega sem entrada | `HISTORICO_ACIMA_DO_LIMITE` |
 | 6.7 Pendencia de prototipo | Marcas de "falta publicar" contra o que foi publicado (`prototipo-real`) | [leitura] | Marca retirada antes de publicar; falha do conferidor ignorada | `node scripts/prototipo/conferir.js --resumo` |
-| 6.8 Arquivo temporario | Pasta de trabalho e candidato | [leitura] | Arquivo temporario criado e nao apagado | |
+| 6.8 Arquivo temporario | Pasta de trabalho, candidato e ciclo de retencao | [leitura] | Temporario descartavel publicado; prova unica apagada; trabalho aberto removido para aparentar limpeza | |
+| 6.9 Rastreabilidade de toda escrita | Varredura abaixo: diff/lista real contra sumario, donos, unidades e entregas | [maquina*] cobertura/links se instrumentados; conteudo e [leitura] | Arquivo/unidade alterado sem dono ou entrega; link quebrado; remocao/renomeacao sem rastro; omissao escondida como NAO_SE_APLICA | Mapa e comandos do projeto |
+| 6.10 Revisoes, diff, commit e PR | Marcos de salvar-no-git, endpoints reais e links de ida/volta | [leitura] | SHA/PR inventado; diff diferente do revisado; branch mutavel como prova fixa; PR integrada sem confirmacao; etapa futura marcada PASSOU | Git/plataforma e registro existente |
 
 ## 7. Visual
 
@@ -106,7 +111,7 @@ Regras em `tipos-de-tela`, `medir-tela` e `interface`.
 |---|---|---|---|---|
 | 7.1 Pecas pelo catalogo | Catalogo visual do projeto contra a tela aberta no ambiente local | [leitura] | Peca com forma diferente da linha do catalogo sem excecao registrada; copia visual que nao usa a peca do tema | `docs/architecture/componentes/sistema.padrao_visual.md`, "Mapa rapido" |
 | 7.2 Nenhuma cor solta nem estilo de aba ou botao no CSS do modulo | Linhas adicionadas de CSS de modulo | [maquina*] | Cor nova fora do tema | `COR_SOLTA_NO_MODULO` |
-| 7.3 Tela inteira medida e pergunta feita | Lista "A tela X tem N pontos fora do padrao" e a resposta | [leitura] | Ponto alterado sem a medicao da tela inteira no mesmo turno | |
+| 7.3 Tela inteira conferida e proposta completa | Cobertura, esperado/observado, fonte/revisao, DE/PARA, consumidores/documentos, riscos e verificacao; decisao pertinente ou autorizacao ja existente | [leitura] | Cobertura omitida; divergencia so contada sem proposta; reforma fora do alcance; conformidade alegada sem prova | `medir-tela` |
 | 7.4 Tela repassada pelo fiscal | Tela aberta pelo proprio fiscal, peca por peca, desktop e celular | [leitura] | Aviso de conclusao sem esse repasse | 8080 |
 | 7.5 Ok do responsavel | Pergunta enviada e resposta original, ligadas a mesma revisao | [leitura] | Silencio tratado como aceite; mudanca de estrutura visual sem pedido | `Estrutura-visual: sim` com pedido "nenhum" |
 | 7.6 Padrao novo gravado no catalogo | Catalogo e a resposta a "gravo como padrao?" | [leitura] | Peca que virou padrao sem a resposta; peca aprovada que nao foi gravada | |
@@ -119,8 +124,9 @@ Regra em `fila-de-pedidos`.
 |---|---|---|---|---|
 | 8.1 Ficha do pedido | Fila e documento dono | [leitura] | Commit cujo pedido nao corresponde a ficha nem a conversa | `backup/temp/pedidos-tela.md` |
 | 8.2 Estado do pedido | Ficha confrontada ponto por ponto com o diff: esperado, observado, evidencia | [leitura] | Item entregue em parte marcado como concluido; parcial sem feito, falta e proximo passo | |
-| 8.3 Pedido nao some | Fila antes e depois | [leitura] | Pedido retirado antes do ok do responsavel e da publicacao confirmada | |
-| 8.4 Encerramento depois do push | Verificador de encerramento | [maquina*]; versao ativa no ar e [leitura] | Push nao confirmado; publicar tratado como versao ativa | `node scripts/documentacao/lote.js encerrar`; `PUSH_NAO_CONFIRMADO`; `/health.php` |
+| 8.3 Pedido nao some | Fila antes/depois e origem da decisao | [leitura] | Retirada sem aceite/marco exigidos ou sem cancelamento/substituicao autorizados; proveniencia perdida | |
+| 8.4 Encerramento pelo marco exigido | Push e integracao/publicacao quando fizerem parte do alcance; proveniencia preservada | [maquina*] se instrumentado; resultado e [leitura] | Ficha encerrada antes do ultimo marco exigido; prova unica apagada; push confundido com merge/deploy | `node scripts/documentacao/lote.js encerrar`; `PUSH_NAO_CONFIRMADO`; `/health.php` |
+| 8.5 Perguntas e decisoes de todo o lote | Criterio aplicavel, pergunta enviada ou ordem previa, original/resposta, alcance/revisao e resultado | [leitura] | Aprovacao inferida; recusado executado; pergunta obrigatoria omitida; resposta de outra revisao; AUTO usado para commit/push | Fila e fonte protegida; contrato de proveniencia |
 
 ## Verificadores que mais valem
 
@@ -143,23 +149,35 @@ Sugestao ao projeto: cada um troca um item de leitura por recusa de maquina. O p
 Ate 10 linhas, devolvidas ao coordenador:
 
 ```
-FISCAL <ia ou "sem fiscal separado"> - candidato <arvore ou SHA> - pedido <numeros>
+FISCAL <ia ou "sem fiscal separado"> - candidato <arvore ou SHA> - pedido <numeros> - etapa <ACEITE, COMMIT, PR, INTEGRACAO ou PUBLICACAO>
 1 Escopo/autoria: <estado> - <evidencia>
 2 Duas IAs:       <estado> - <registro, trabalho da outra IA, teste vencido>
 3 Codigo:         <estado> - <recusas ou achado com arquivo:linha>
 4 Banco:          <estado> - <migration, pendentes, rollback>
 5 Teste:          <estado> - <comando, resultado, acoes clicadas>
-6 Documentacao:   <estado> - <verificador APROVADO ou RECUSADO com codigos>
+6 Documentacao:   <estado> - <cobertos/total, lacunas, donos/entrega, diff/commit/PR da etapa>
 7 Visual:         <estado> - <N pontos fora, ok do responsavel sim ou nao>
-8 Pedido:         <estado> - <ficha, feito e falta>
-RESULTADO: PODE COMMITAR, ou VOLTA PARA CORRECAO: <o que falta>. Maquina: <verificadores rodados, ou "nenhum: tudo leitura">
+8 Pedido:         <estado> - <decisoes/perguntas/aceites, proveniencia, ultimo marco exigido>
+RESULTADO: PRONTO PARA ACEITE | PODE COMMITAR | PR CONFERIDA | INTEGRACAO CONFERIDA | PUBLICACAO CONFERIDA | BLOQUEADO | VOLTA PARA CORRECAO: <motivo>. Maquina: <verificadores rodados, ou "nenhum: tudo leitura">
 ```
 
 `<estado>` e PASSOU, FALHOU, NAO_EXECUTADO ou NAO_SE_APLICA.
 
+PRONTO PARA ACEITE nao autoriza commit. PODE COMMITAR exige aceites/autorizacoes
+aplicaveis, documentos finais e conteudo exato conferidos. Falta de autorizacao
+de publicacao pode bloquear essa etapa sem transformar validacao tecnica em
+FALHOU; indicar a condicao concreta. Laudo de ACEITE e prova reutilizavel apenas
+no que nao mudou, nunca liberacao antecipada do COMMIT. PR/INTEGRACAO/PUBLICACAO
+CONFERIDA descreve somente a etapa comprovada, sem conceder autorizacao ou
+substituir checks/revisoes exigidos pelo repositorio.
+
 ## Conferencia obrigatoria do fiscal
 
 - Ler o diff completo, os arquivos novos nao rastreados e os donos e consumidores atingidos. Confrontar o pedido e todas as exigencias das skills usadas com o candidato real; nao parar em "funciona" nem confiar no resumo do construtor.
+- Consultar por conta propria as fontes/revisoes e trechos aplicaveis pela [leitura dirigida](../../analisar/references/detalhes.md#leitura-dirigida). Conferir consulta anterior a escrita; omissao leva a revisao/correcao real, sem inventar evidencia retroativa.
+- Reconciliar determinacoes, codigo, consumidores e documentos finais pela [manutencao do conhecimento](../../../references/DOCUMENTACAO.md#manutencao-e-limpeza-do-conhecimento-vigente). Apos consolidacao documental/aceite, conferir o delta e identificar o candidato completo; alteracao posterior invalida a prova atingida e volta a esta conferencia antes do commit.
+- Executar a [varredura de rastreabilidade e decisoes](#varredura-de-rastreabilidade-e-decisoes) em todo o lote e no marco atual, sem exigir PR/commit futuros nem aceitar cadastro vazio como prova.
+- Proposta de divergencia visual/documental cobre locais, esperado/observado, fonte, DE/PARA, consumidores/documentos, risco e verificacao. Corrigir o alcance autorizado; achado independente fora dele permanece explicito, sem reprovar ajuste independente nem afirmar tela inteira conforme.
 - Tela ou regra substituida: conferir a revisao de fato servida, a continuidade depois de reabrir e reiniciar, o de-para e os restos; confirmar o estagio autorizado antes de retirar a anterior (`prototipo-real`).
 - Aceite visual: conferir a pergunta de fato enviada, a resposta original do responsavel e a evidencia da mesma revisao. Status ou resumo do executor nao bastam. Alegacao de aceite sem essa cadeia e FALHOU. Espera registrada com honestidade nao e falha nem aceite: a pendencia fica. APROVADO_AUTO (`fila-de-pedidos`, passo 14) tambem nao e aceite nem falha de 7.5 e 8.3: conferir modo ligado no alcance, evidencia e nada commitado, publicado ou retirado da fila.
 - EDICAO_PEQUENA (`medir-tela`): conferir primeiro se cumpre todas as condicoes e tem prova; dispensa de pergunta previa nao e aceite.
@@ -188,6 +206,16 @@ Decisao para cada diferenca visual:
 | Peca proposta sem promocao decidida | Nao certificar como padrao; proposta recusada nao volta como padrao |
 
 Falha corrigivel volta ao construtor com criterio, local e correcao; o fiscal confere o corrigido e o efeito nas dependencias. Impedimento: declarar entrega parcial ou bloqueada e o ponto concreto.
+
+## Varredura de rastreabilidade e decisoes
+
+1. Derivar o universo do pedido, Git e fontes, independentemente da lista do construtor: arquivos criados, alterados, removidos e renomeados, indice/disco e novos nao rastreados; incluir texto, skills, configuracao, testes, assets, visual e banco. Distinguir candidato, trabalho alheio e exclusoes justificadas. Na PR, conferir todos os commits/arquivos contra base/head efetivos. Sem acesso a parte do universo, declarar cobertura limitada.
+2. Confrontar cada arquivo e unidade atingidos com o [contrato comum](../../../references/DOCUMENTACAO.md#contrato-comum-de-escrita-e-rastreabilidade). Conferir ida/volta entre sumario, dono/ancora, identidade, fonte atual, consumidores e entrega; trechos sem DNA funcional usam identidade documental/tecnica real. Linhas atuais sao calculadas; evidencia historica fixa SHA/caminho/trecho. Renomeacao/retirada preserva DE/PARA e origem recuperavel.
+3. Registrar cobertura no mecanismo existente do lote: caminho/unidade ou agrupamento enumerado -> dono/ID -> decisao/pedido -> revisao/diff/entrega -> estado e lacuna. Agrupar somente unidades com mesmos dono, decisao e tratamento; conferir cobertura contra a lista real, sem amostrar e chamar de integral. Detalhes ficam nesse mecanismo; laudo curto traz cobertos/total e impedimentos. Nao criar certificado ou cadastro paralelo.
+4. Conferir cada decisao exigida por escopo, especificacao, visual, dados, seguranca, remocao, padrao, arquivo protegido e entrega contra a [proveniencia da fila](../../fila-de-pedidos/references/detalhes.md#proveniencia-das-decisoes-e-retencao): criterio que exige pergunta, envio real OU ordem previa suficiente, resposta original, decisor/momento, alcance/revisao e resultado. Nao refazer pergunta ja resolvida. Recusa/ajuste/adiamento pendentes nao viram aceite; APROVADO_AUTO conserva seus limites. Pergunta obrigatoria omitida ou aprovacao alegada sem prova reprova; espera honesta fica pendente e bloqueia somente a etapa dependente.
+5. Conferir [rastreabilidade e historia](../../../references/DOCUMENTACAO.md#rastreabilidade-dna-issue-pr-e-commit) e [marcos de entrega](../../salvar-no-git/references/detalhes.md#conferencia-por-etapa). Antes do commit, conferir a candidata; depois, o SHA real; na PR, base/head/diff/checks/revisoes; na integracao, resultado efetivo. Nao exigir auto-SHA no conteudo nem aceitar numero previsto. Mensagem/template preenchido nao prova aprovacao, execucao de teste ou correspondencia ao codigo.
+6. Antes de encerrar/limpar, conferir ultimo marco exigido e proveniencia duravel acessivel no mecanismo autorizado, sem copiar conversa privada/segredos para Git. Se a fonte necessaria expirar, desaparecer ou ficar inacessivel, registrar NAO_VERIFICADO e preservar a prova existente. Documento vigente guarda regra; historico guarda alteracao/decisao; fila guarda o aberto.
+7. Reprovar elo ausente, campo vazio usado como concluido, falsa aprovacao, pendencia ocultada ou evidencia de outra revisao; devolver criterio/local/correcao ao executor. Atualizacao do candidato invalida apenas as provas dependentes. Corrigir e reconferir antes do marco, sem nova auditoria global para alteracao local; lacunas legadas fora do alcance ficam encaminhadas e limitam a alegacao de cobertura.
 
 ## Arquivos, nomes e autorizacoes
 
