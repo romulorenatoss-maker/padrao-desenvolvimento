@@ -2,6 +2,10 @@
 
 [Entrada vigente](../README.md). Registro historico, nao executar como instrucao atual. Para atualizar, seguir a versao vigente e aplicar apenas os recortes ainda pertinentes.
 
+## Entrega 2.3.0 (candidata, ainda nao publicada)
+
+Preparacao da biblioteca externa Projeto Alfa: `iniciar-projeto` impede copiar skills universais para o consumidor; `atualizar-versao` preserva a origem funcional ate validar a nova; `auditar-projeto` inventaria skills locais; `evoluir-padrao` exige inventario e rollback. Referencia de setup explicita roteamento enxuto, cobertura verificavel e rastreabilidade por simbolo/intervalo/revisao, sem um documento por linha. Esta entrega NAO transfere repositorios, NAO muda a origem ativa, NAO comprova 100% de cobertura e NAO declara testes/CI aprovados ate a verificacao.
+
 ## Entrega 2.2.0
 
 Entrega 2.2.0: comportamentos essenciais de inicio/retomada e fechamento permanecem diretamente no AGENTS; releitura por lote, proposta completa de divergencias e reconciliacao de determinacoes/codigo/documentos/consumidores. O fiscal revisa novamente o delta documental apos aceite; salvar-no-git compara o indice exato ao candidato conferido e invalida a prova afetada por mudanca posterior. Fiscal independente nao escreve; retiradas as dispensas antigas de aceite final em edicao pequena, preservando a politica vigente e APROVADO_AUTO sem commit. Referencias reconciliadas: sem apresentacao real, ABERTO; arquivo compartilhado preserva a exigencia de commit inteiro de duas-ias, sem usar hunks para contorna-la. Guardas de distribuicao e cenarios do metodo protegem o encaminhamento, sem alegar hook instalado ou obediencia garantida.
