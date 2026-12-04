@@ -1,52 +1,40 @@
 ---
 name: salvar-no-git
-description: "Use quando for fazer commit, push ou PR: levar so o que foi aprovado e conferido, citar os numeros dos pedidos e nunca levar trabalho de outra IA sem o ok."
+description: "Use quando salvar commit, push ou PR de pedido aprovado e fiscalizado, sem incluir trabalho alheio."
 ---
 
 # salvar-no-git
 
 ## Quando usar
-- Depois do ok do responsavel: "salva", "commita", "sobe", "salvar tudo", "salvar aprovados".
-- Pedido aprovado e conferido que precisa virar commit, push ou PR.
-- Publicar no real nao e esta skill: use `prototipo-real`.
+- Pedido conferido e autorizado para commit, push ou PR; comandos "salva", "commita", "sobe" e "salvar aprovados".
+- Publicacao do produto: consultar `prototipo-real`, nao inferir autorizacao de deploy.
 
 ## Consulte antes
-- AGENTS do projeto: BRANCH_OFICIAL, regras de autoria de commit, PROTECOES_LOCAIS.
-- Laudo do `fiscal` sem falha.
-- Registro dos arquivos em `duas-ias` (trabalho de outra IA no mesmo arquivo).
-- Ficha(s) do pedido em `fila-de-pedidos`.
-- Consulte apenas a secao necessaria de [detalhes](references/detalhes.md): [commit](references/detalhes.md#commit-seletivo), [PR](references/detalhes.md#issue-pr-e-publicacao-sem-atrasar-o-prototipo), [marcos](references/detalhes.md#conferencia-por-etapa) ou [rastreabilidade](references/detalhes.md#rastreabilidade-de-entrega).
+- AGENTS: branch, autoria, protecoes e destino; ficha em `fila-de-pedidos`; laudo sem falha de `fiscal`; reservas de `duas-ias`.
+- Abrir apenas a secao pertinente de [detalhes](references/detalhes.md): [commit](references/detalhes.md#commit-seletivo), [PR](references/detalhes.md#issue-pr-e-publicacao-sem-atrasar-o-prototipo), [marcos](references/detalhes.md#conferencia-por-etapa), [rastro](references/detalhes.md#rastreabilidade-de-entrega).
 
 ## Passos
-1. Durante o trabalho, salvar no disco. Commit so do que tem ok do responsavel. Se o AGENTS declara "commit antes do ok, sem publicar", o commit sai antes e a ficha fica FEITO_AGUARDA_OK. Ficha APROVADO_AUTO nao tem o ok: sem commit nem push, mesmo com essa regra (`fila-de-pedidos`, passo 14).
-2. Um commit por pedido aprovado. Mais de um pedido no mesmo commit so quando sao da mesma tela, com todos os numeros.
-3. Mensagem: o corpo cita `Pedido N[, M]` e as linhas de autoria que o projeto exigir (quem executou, pedido do responsavel, se mudou estrutura visual). Commit que atende ficha nunca diz "nenhum pedido".
-4. Conferir diff completo, novos e excluidos; adicionar caminhos exatos, nunca `git add -A`. Separar hunks so se o contrato permitir e as unidades estiverem completas/aprovadas; a selecao recebe verificacao propria. Arquivo com trabalho de outra IA segue `duas-ias`: commit inteiro, integrado e aprovado; pendencia nesse arquivo o mantem fora. Arquivo incompleto, segredo, dado privado e gerado descartavel nao entram.
-5. Rodar as guardas e comparar o indice exato com o candidato do laudo final, incluindo documentos consolidados. Delta posterior invalida a prova afetada e volta a `verificar`/`fiscal` antes do commit (`references/detalhes.md`). Nunca pular guarda, forcar, reescrever historico, resetar, stash ou checkout de arquivo.
-6. Push para o destino autorizado. Push que publica: antes, migration aplicada e conferida no banco oficial (`prototipo-real`). Commit de prototipo usa o marcador do projeto que evita deploy, se existir. Confirmar que a ref remota recebeu o SHA. Falhou: anotar "commit feito, push pendente" na ficha, com o SHA; na proxima execucao retomar o push sem criar commit duplicado.
-7. Encerrar so apos push e ultimo marco exigido conferidos (integracao/publicacao se no alcance), com proveniencia preservada: [etapas](references/detalhes.md#conferencia-por-etapa). Ficha e registro seguem `fila-de-pedidos`/`duas-ias`.
-8. Projeto que declara entrega por issue e PR: seguir `references/detalhes.md`.
-9. Historico no mesmo commit: quem, commits, fez, conferiu, falta e desfazer; usar identidade da entrega antes de existir SHA proprio e resolver pelo Git/PR depois (referencia), sem amend circular.
+1. Salvar no disco nao e aprovar. Commit exige ok; `APROVADO_AUTO` nao autoriza commit/push. Excecao: AGENTS permite commit antes do ok, **sem publicar**; marcar `FEITO_AGUARDA_OK` (nao vale para `APROVADO_AUTO`).
+2. Um commit por pedido; agrupar so pedidos aprovados da mesma tela, citando todos os numeros. Mensagem: `Pedido N[, M]` e campos de autoria do AGENTS (executor, pedido e efeito visual quando exigidos); nunca "nenhum pedido" para ficha atendida.
+3. Conferir diff integral, novos/excluidos e documentos; selecionar caminhos exatos, nunca `git add -A`. Hunk so com contrato permissivo, unidade completa/aprovada e verificacao propria. Arquivo compartilhado por outra IA entra **inteiro**, integrado e aprovado; caso contrario fica fora. Excluir incompletos, segredos, dados privados e descartaveis.
+4. Rodar guardas e comparar indice exato com candidato fiscalizado. Qualquer delta posterior invalida provas afetadas: repetir `verificar`/`fiscal`. Proibido pular guardas, force, reset, stash, checkout de arquivo ou reescrever historico.
+5. Push somente ao destino autorizado; se publicar, conferir antes migration no banco oficial (`prototipo-real`). Prototipo usa marcador anti-deploy quando existir. Confirmar SHA remoto; se falhar, registrar SHA e "commit feito, push pendente", retomando **sem duplicar commit**.
+6. Projeto com issue/PR: seguir [fluxo de PR](references/detalhes.md#issue-pr-e-publicacao-sem-atrasar-o-prototipo). Encerrar so apos push e ultimo marco exigido (merge/deploy quando aplicavel), preservando proveniencia e fila.
+7. Registrar no mesmo commit quem fez, conferiu, mudou, falta e como desfazer. Antes do SHA, usar ID da entrega; resolver vinculo depois pelo Git/PR, sem amend circular.
 
 ## Perguntas ao responsavel
-Nenhuma propria. Trabalho de outra IA no arquivo: perguntas de `duas-ias`. Publicar no real: `prototipo-real`.
+- Nenhuma propria; conflito com outra IA: `duas-ias`; publicacao: `prototipo-real`.
 
 ## Onde documentar
-- O commit e o registro permanente do pedido (numero, autoria).
-- Entrega publicada: historico de entregas do projeto.
-- Issue e PR: conforme `references/detalhes.md`.
+- Commit: pedido e autoria; issue/PR: [detalhes](references/detalhes.md#rastreabilidade-de-entrega); publicacao: historico de entregas.
 
 ## O fiscal confere
-- Linhas de autoria presentes e validas [maquina*].
-- Todo numero citado tem ficha na fila [maquina*].
-- Indice contem so o lote autorizado, sem trabalho alheio [leitura].
-- Nenhum atalho proibido no historico de comandos (add -A, force, reset, stash, --no-verify) [leitura].
-- Push e ultimo marco exigido confirmados antes de encerrar; proveniencia preservada [leitura].
-- Entrada no historico de entregas presente quando houve publicacao [leitura].
-
-[maquina*] = verificador declarado pelo projeto; sem ele, leitura.
+- Autoria valida e cada pedido com ficha [maquina*]; indice so com lote aprovado, sem trabalho alheio [leitura].
+- Nenhum atalho proibido; guardas e laudo do candidato exato [leitura].
+- Push/SHA e ultimo marco confirmados; proveniencia preservada; historico presente se publicado [leitura].
+- [maquina*] so quando houver verificador declarado; sem ele, leitura e `NAO_EXECUTADO` para prova mecanica.
 
 ## Sem recurso
-- Sem guardas no projeto: colar no aviso final a lista de arquivos do commit e a mensagem.
-- Sem subagente: o mesmo executor confere o indice e depois o `fiscal` roda em outra passada.
-- Sem hook ou menu de opcoes: `git diff --cached --stat` e `git status` a mao antes de commitar; pergunta ao responsavel em texto numerado.
+- Sem guardas: relatar lista exata de arquivos e mensagem; nao afirmar validacao automatica.
+- Sem subagente: fiscal em passada separada, declarar ausencia de independencia.
+- Sem hook/menu: conferir `git diff --cached --stat` e `git status`; perguntas em texto numerado.
