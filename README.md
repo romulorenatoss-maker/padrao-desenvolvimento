@@ -1,6 +1,6 @@
 # Padrao de Desenvolvimento
 
-Versao: 2.2.0
+Versao: 2.3.0
 Repositorio oficial: `romulorenatoss-maker/padrao-desenvolvimento`.
 
 Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar todo pedido numa fila, perguntar antes de criar coisa nova, montar a tela no prototipo local, construir no real so o aprovado, documentar e conferir antes de salvar. Instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
