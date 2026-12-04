@@ -16,10 +16,10 @@ description: "Use quando salvar commit, push ou PR de pedido aprovado e fiscaliz
 ## Passos
 1. Salvar no disco nao e aprovar. Commit exige ok; `APROVADO_AUTO` nao autoriza commit/push. Excecao: AGENTS permite commit antes do ok, **sem publicar**; marcar `FEITO_AGUARDA_OK` (nao vale para `APROVADO_AUTO`).
 2. Um commit por pedido; agrupar so pedidos aprovados da mesma tela, citando todos os numeros. Mensagem: `Pedido N[, M]` e campos de autoria do AGENTS (executor, pedido e efeito visual quando exigidos); nunca "nenhum pedido" para ficha atendida.
-3. Conferir diff integral, novos/excluidos e documentos; selecionar caminhos exatos, nunca `git add -A`. Hunk so com contrato permissivo, unidade completa/aprovada e verificacao propria. Arquivo compartilhado por outra IA entra **inteiro**, integrado e aprovado; caso contrario fica fora. Excluir incompletos, segredos, dados privados e descartaveis.
+3. Conferir diff integral, novos/excluidos e documentos; selecionar caminhos exatos, nunca `git add -A`. Separar hunks so se o contrato permitir, entre unidades completas/aprovadas e com verificacao propria. Arquivo compartilhado por outra IA entra **inteiro**, integrado e aprovado; caso contrario fica fora. Excluir incompletos, segredos, dados privados e descartaveis.
 4. Rodar guardas e comparar indice exato com candidato fiscalizado. Qualquer delta posterior invalida provas afetadas: repetir `verificar`/`fiscal`. Proibido pular guardas, force, reset, stash, checkout de arquivo ou reescrever historico.
 5. Push somente ao destino autorizado; se publicar, conferir antes migration no banco oficial (`prototipo-real`). Prototipo usa marcador anti-deploy quando existir. Confirmar SHA remoto; se falhar, registrar SHA e "commit feito, push pendente", retomando **sem duplicar commit**.
-6. Projeto com issue/PR: seguir [fluxo de PR](references/detalhes.md#issue-pr-e-publicacao-sem-atrasar-o-prototipo). Encerrar so apos push e ultimo marco exigido (merge/deploy quando aplicavel), preservando proveniencia e fila.
+6. Projeto com issue/PR: seguir [fluxo de PR](references/detalhes.md#issue-pr-e-publicacao-sem-atrasar-o-prototipo). Conferir as [etapas](references/detalhes.md#conferencia-por-etapa); encerrar so apos push e ultimo marco exigido (merge/deploy quando aplicavel), preservando proveniencia e fila.
 7. Registrar no mesmo commit quem fez, conferiu, mudou, falta e como desfazer. Antes do SHA, usar ID da entrega; resolver vinculo depois pelo Git/PR, sem amend circular.
 
 ## Perguntas ao responsavel

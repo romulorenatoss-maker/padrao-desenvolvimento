@@ -2,9 +2,13 @@
 
 [Entrada vigente](../README.md). Registro historico, nao executar como instrucao atual. Para atualizar, seguir a versao vigente e aplicar apenas os recortes ainda pertinentes.
 
-## Entrega 2.3.0 (candidata, ainda nao publicada)
+## Entrega 2.3.0
 
-Preparacao da biblioteca externa Projeto Alfa: `iniciar-projeto` impede copiar skills universais para o consumidor; `atualizar-versao` preserva a origem funcional ate validar a nova; `auditar-projeto` inventaria skills locais; `evoluir-padrao` exige inventario e rollback. Referencia de setup explicita roteamento enxuto, cobertura verificavel e rastreabilidade por simbolo/intervalo/revisao, sem um documento por linha. Esta entrega NAO transfere repositorios, NAO muda a origem ativa, NAO comprova 100% de cobertura e NAO declara testes/CI aprovados ate a verificacao.
+Preparacao da biblioteca externa Projeto Alfa: `iniciar-projeto` impede copiar skills universais para o consumidor; `atualizar-versao` preserva a origem funcional ate validar a nova; `auditar-projeto` inventaria skills locais; `evoluir-padrao` exige inventario e rollback. Referencia de setup explicita roteamento enxuto, cobertura verificavel e rastreabilidade por simbolo/intervalo/revisao, sem um documento por linha. `salvar-no-git` fica mais curta, preservando aprovacoes, autoria, protecao de arquivos compartilhados, guardas, SHA remoto e marcos de entrega. A correcao final recompõe a instrucao de hunks e a ponte de conferencia por etapa e mantem `iniciar-projeto` no teto de 80 linhas, sem enfraquecer validadores.
+
+QUEM: assistente ChatGPT principal; revisoes auxiliares somente leitura. DECISAO: preparacao autorizada pelo responsavel com 0393 nesta conversa, seguida da ordem para subir a versao; fonte original protegida. COMMITS/PR: [PR #90](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pull/90), relacionada a [#91](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues/91); base da entrega fe77ad2a00cc5440d456cdb011b5a561545230b0, candidato anterior c199d6c08c64a45d32fe52d03a2efa4df986a9be. Os SHAs e resultados posteriores sao conferidos na PR, sem SHA proprio circular. SEM_DNA_FUNCIONAL: metodo, referencias e manifestos; nenhum runtime de produto alterado.
+
+FEZ: cinco SKILL.md, a referencia de setup, README, historico e tres manifestos 2.3.0. CONFERIU: resultados da validacao estrutural, suite central, diff e fiscal do candidato final registrados na PR #90. FALTA: no momento deste registro, confirmar commit/envio, checks remotos e integracao; acompanhar esses marcos na PR. Instalacao/recarga no Claude, adocao nos projetos, reorganizacao integral e transferencia para Projeto Alfa permanecem por conferir/executar. A origem ativa continua padrao-desenvolvimento; esta entrega nao migra repositorios nem certifica cobertura ou comportamento de consumidores. DESFAZER: novo lote versionado restrito ao alcance, preservando origem funcional, regras, dados, provas e trabalho alheio.
 
 ## Entrega 2.2.0
 

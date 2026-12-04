@@ -7,8 +7,7 @@ description: "Use quando for instalar ou adotar o padrao num projeto novo ou exi
 
 ## Quando usar
 
-- "Adota o padrao", "instala no projeto", "padroniza este projeto".
-- "Cria o AGENTS", "refaz o AGENTS pelo modelo".
+- "Adota o padrao", "instala no projeto", "padroniza este projeto", "cria o AGENTS" ou "refaz o AGENTS pelo modelo".
 - AGENTS ausente, vazio ou fora do modelo da versao instalada.
 - Projeto novo, antes da primeira tela.
 
