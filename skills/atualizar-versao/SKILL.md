@@ -40,6 +40,8 @@ description: "Use quando a versao instalada do padrao for diferente da oficial o
 - Pendencias na fila (`fila-de-pedidos`).
 - Nenhuma nota paralela.
 
+- Na migracao para outra origem central, distinguir endereco futuro de origem ativa: antes da publicacao e validacao do destino, nao substituir a ref funcional nem afirmar que o novo repositorio esta instalado. Atualizar `PADRAO_REPOSITORIO`, `PADRAO_REF` e a versao somente apos comparar conteudo, integridade e disponibilidade da nova fonte; preservar rollback.
+
 ## O fiscal confere
 - Versao do AGENTS igual a do plugin ativo [leitura].
 - Cada novidade da versao nova tem aplicacao ou ficha [leitura].
