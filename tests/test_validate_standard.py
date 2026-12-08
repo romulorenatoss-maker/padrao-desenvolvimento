@@ -59,6 +59,92 @@ class DistributionTests(unittest.TestCase):
     def test_distribution_passes(self):
         self.assertEqual(validate(self.root), [])
 
+    def test_simulated_data_prohibition_must_open_both_agents_files(self):
+        for relative in ("AGENTS.md", "templates/AGENTS.md"):
+            path = self.root / relative
+            original = path.read_text(encoding="utf-8")
+            opening = re.split(r"\n\s*\n", original.strip())[1]
+            self.assertTrue(opening.startswith("PROIBICAO DE DADOS SIMULADOS:"))
+            without = original.replace(opening + "\n\n", "", 1)
+            candidates = {
+                "ausente": without,
+                "somente no fim": without + "\n" + opening + "\n",
+                "outro paragrafo antes": original.replace(opening, "Aviso antes da proibicao.\n\n" + opening, 1),
+                "duplicada": original + "\n" + opening + "\n",
+                "sem bloqueio": original.replace("bloqueia o marco afetado", "apenas avisa", 1),
+            }
+            try:
+                for label, changed in candidates.items():
+                    with self.subTest(relative=relative, case=label):
+                        path.write_text(changed, encoding="utf-8")
+                        self.assertIn(
+                            f"{relative}: proibicao de dados simulados deve abrir o arquivo apos o titulo",
+                            self.problems(),
+                        )
+            finally:
+                path.write_text(original, encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+
+    def test_data_isolation_routes_cannot_be_moved_out_of_the_consuming_stage(self):
+        cases = (
+            ("skills/banco-de-dados/SKILL.md", "../../references/DADOS.md#isolamento-de-dados-simulados"),
+            ("skills/prototipo/SKILL.md", "../../references/DADOS.md#isolamento-de-dados-simulados"),
+            ("skills/fiscal/SKILL.md", "references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy"),
+            ("skills/prototipo-real/SKILL.md", "../fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy"),
+            ("skills/salvar-no-git/SKILL.md", "../fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy"),
+            ("skills/salvar-no-git/references/detalhes.md", "../../fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy"),
+            ("templates/PADRAO_TECNICO.md", "../references/DADOS.md#isolamento-de-dados-simulados"),
+        )
+        for relative, target in cases:
+            with self.subTest(relative=relative):
+                path = self.root / relative
+                original = path.read_text(encoding="utf-8")
+                self.assertIn(f"]({target})", original)
+                changed = original.replace(f"]({target})", f"]({target.split('#')[0]})")
+                # O link continua no arquivo, mas fora do passo que deve usa-lo.
+                changed += f"\n\n## Consulta avulsa\n\n[Isolamento]({target})\n"
+                try:
+                    path.write_text(changed, encoding="utf-8")
+                    self.assertTrue(any(
+                        error.startswith(f"{relative}: ponte de conferencia ausente em ")
+                        and error.endswith(target) for error in self.problems()
+                    ))
+                finally:
+                    path.write_text(original, encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+
+    def test_data_classification_and_generator_guards_are_not_optional(self):
+        owner = "references/DADOS.md"
+        self.assert_reports([
+            (owner, "### O que pode ser versionado", "### Conteudo sem classificacao",
+             "contrato de dados simulados incompleto em O que pode ser versionado"),
+            (owner, "Entradas minimas sinteticas de testes", "Dados de teste",
+             "contrato de dados simulados incompleto em O que pode ser versionado"),
+            (owner, "desligada por padrao", "ligada por padrao",
+             "contrato de dados simulados incompleto em Geradores e seeds"),
+            (owner, "recusa antes da mutacao", "avisa depois da mutacao",
+             "contrato de dados simulados incompleto em Geradores e seeds"),
+            ("skills/iniciar-projeto/SKILL.md", "PROIBICAO DE DADOS SIMULADOS logo apos o titulo",
+             "proibicao em documento externo", "contrato de dados simulados incompleto em Passos"),
+        ])
+        self.assertEqual(self.problems(), [])
+
+    def test_data_fiscal_requires_git_artifact_and_read_only_post_deploy(self):
+        owner = "skills/fiscal/references/lista.md"
+        self.assert_reports([
+            (owner, "indice inteiro e de cada commit novo", "somente o diff final",
+             "contrato de dados simulados incompleto em Antes do commit e do push"),
+            (owner, "### Antes de promover o deploy", "### Etapa opcional",
+             "contrato de dados simulados incompleto em Antes de promover o deploy"),
+            (owner, "### Depois do deploy, antes de liberar uso", "### Conferencia futura opcional",
+             "contrato de dados simulados incompleto em Depois do deploy, antes de liberar uso"),
+            (owner, "SOMENTE LEITURA", "COM ESCRITA",
+             "contrato de dados simulados incompleto em Depois do deploy, antes de liberar uso"),
+            (owner, "nao apagar registros reais", "apagar registros reais",
+             "contrato de dados simulados incompleto em Depois do deploy, antes de liberar uso"),
+        ])
+        self.assertEqual(self.problems(), [])
+
     def test_agents_entry_requires_specific_sources_and_actual_execution(self):
         owner = "templates/AGENTS.md"
         first = "| Toda mensagem do responsavel (fila primeiro) | "
@@ -70,8 +156,8 @@ class DistributionTests(unittest.TestCase):
             (owner, "impedimento concreto", "resumo parcial", "regra de entrada ausente: impedimento concreto"),
             (owner, "| Vai fazer | Abra a skill | Depois |", "| Tarefa | Skill | Fim |", "tabela indice ausente"),
             (owner, first + "fila-de-pedidos |", first + "analisar |", "a primeira linha do indice deve ser a fila"),
-            (owner, "| Conferir antes de avisar e antes do commit | fiscal |",
-             "| Conferir antes de avisar e antes do commit | fantasma |", "indice cita skill inexistente: fantasma"),
+            (owner, "| Conferir antes de avisar e antes do commit; antes/depois do deploy | fiscal |",
+             "| Conferir antes de avisar e antes do commit; antes/depois do deploy | fantasma |", "indice cita skill inexistente: fantasma"),
             (owner, "identidade e indice do projeto", "outro titulo", "titulo do modelo divergente"),
         ])
         self.assertEqual(self.problems(), [])

@@ -1,6 +1,6 @@
 ---
 name: fiscal
-description: "Use quando o trabalho estiver testado e antes de avisar o responsavel ou commitar: um fiscal separado, em modelo barato, confere a lista padrao e devolve um laudo curto."
+description: "Use quando o trabalho estiver testado, antes de avisar ou commitar e antes/depois do deploy: o fiscal confere a lista padrao, dados simulados no Git/artefato/producao e devolve um laudo curto."
 ---
 
 # Fiscal
@@ -28,7 +28,7 @@ description: "Use quando o trabalho estiver testado e antes de avisar o responsa
    6. Documentacao: toda escrita rastreavel, sumario/donos/diff/commit/PR (`documentacao`).
    7. Visual: pecas pelo catalogo (`tipos-de-tela`), tela inteira medida (`medir-tela`), padrao novo gravado; reprovar copia visual que nao use a peca do tema.
    8. Pedido: perguntas/ordens, respostas, alcance/revisao, estados e proveniencia.
-4. Reler por conta propria as determinacoes aplicaveis e somar "O fiscal confere" das skills usadas. Confrontar fontes, candidato, documentos finais e consumidores; o registro do construtor nao substitui consulta.
+4. Reler por conta propria as determinacoes aplicaveis e somar "O fiscal confere" das skills usadas. Confrontar fontes, candidato, documentos finais e consumidores; o registro do construtor nao substitui consulta. Executar a [fiscalizacao de dados no Git e no deploy](references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy): indice e historico a enviar, arvore completa e artefato antes de promover, ambiente publicado antes de liberar uso. Achado ou prova obrigatoria ausente bloqueia o marco afetado.
 5. Pedido que toca tela: abrir no ambiente local e clicar cada acao tocada (clicar, ver o efeito, recarregar, cancelar).
 6. Cada item recebe PASSOU, FALHOU, NAO_EXECUTADO ou NAO_SE_APLICA, com evidencia. Declaracao (alguem escreveu "passou") nao e prova; sem evidencia nao e PASSOU. A lista do construtor nao limita a conferencia: derivar o alcance do pedido, do diff e das fontes.
 7. FALHOU: volta ao construtor com o criterio violado, o local e a correcao ANTES do aviso ao responsavel; depois o fiscal confere de novo so o que a correcao invalidou.
@@ -46,6 +46,7 @@ Nenhuma. O fiscal nao fala com o responsavel; devolve ao coordenador. Elemento a
 - Laudo presente com os 8 blocos [leitura].
 - Nenhum item de maquina ignorado ou contornado [leitura].
 - O fiscal nao escreveu codigo [leitura].
+- Git, artefato e pos-deploy conferidos nas etapas aplicaveis, com SHA/digest e evidencias; futuro nao marcado PASSOU [leitura].
 
 ## Sem recurso
 - Sem subagente: a mesma IA roda a lista em passada separada, depois de terminar, e escreve "sem fiscal separado" no aviso final; nunca alega revisao independente.

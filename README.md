@@ -1,6 +1,6 @@
 # Padrao de Desenvolvimento
 
-Versao: 2.3.0
+Versao: 2.4.0
 Repositorio oficial: `romulorenatoss-maker/padrao-desenvolvimento`.
 
 Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar todo pedido numa fila, perguntar antes de criar coisa nova, montar a tela no prototipo local, construir no real so o aprovado, documentar e conferir antes de salvar. Instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
@@ -26,7 +26,8 @@ Sem acesso ou fonte confiavel: declarar NAO_DISPONIVEL e bloquear so a escrita d
 | Para que servem diff, commit e PR; como conferir cada etapa | [Conceitos](skills/salvar-no-git/references/detalhes.md#diff-commit-e-pr-finalidade) e [marcos](skills/salvar-no-git/references/detalhes.md#conferencia-por-etapa) |
 | Pergunta, aprovacao, recusa e retencao da prova | [Proveniencia](skills/fila-de-pedidos/references/detalhes.md#proveniencia-das-decisoes-e-retencao) |
 | O que o fiscal precisa varrer | [Lista transversal](skills/fiscal/references/lista.md#varredura-de-rastreabilidade-e-decisoes) |
-| Alteracoes deste pacote e sua origem | [Entrega 2.3.0](docs/historico-distribuicao.md#entrega-230), [historico](docs/historico-distribuicao.md), [issues](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues), [PRs](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pulls) e [commits](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/commits/main/) |
+| Onde ficam os exemplos da previa e como impedir sua publicacao | [Isolamento de dados](references/DADOS.md#isolamento-de-dados-simulados) e [fiscal no Git/deploy](skills/fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy) |
+| Alteracoes deste pacote e sua origem | [Entrega 2.4.0](docs/historico-distribuicao.md#entrega-240), [historico](docs/historico-distribuicao.md), [issues](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues), [PRs](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pulls) e [commits](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/commits/main/) |
 
 ## Catalogo — fonte unica
 
@@ -46,7 +47,7 @@ A tabela e o catalogo nominal conferido pelo validador: tem exatamente as pastas
 | [prototipo-real](skills/prototipo-real/SKILL.md) | "Construir no real" (a ordem de construir e publicar o aprovado), manutencao | Converter o aprovado: contrato real, manutencao, banco aplicado e deploy conferido. |
 | [construir](skills/construir/SKILL.md) | Implementar, corrigir defeito, remover codigo | Cadeia funcional completa, correcao com reteste e remocao de verdade, no menor lote. |
 | [molde-de-modulo](skills/molde-de-modulo/SKILL.md) | Modulo, arquivo, acao, servico, repositorio, teste ou linguagem nova | Forma unica de modulo por linguagem: arvore, nomes e cadeia tela, acao, servico, repositorio e banco com travas. |
-| [banco-de-dados](skills/banco-de-dados/SKILL.md) | Tabela, coluna, migration, RPC, apagar ou mover dado | Reutilizar o dado existente, migration com rollback, aplicar no local antes e no oficial so com ordem. |
+| [banco-de-dados](skills/banco-de-dados/SKILL.md) | Tabela, coluna, migration, RPC, exemplos locais, apagar ou mover dado | Reuso, migration/rollback e isolamento: exemplos no banco Docker local, fora do Git/build/producao. |
 | [seguranca](skills/seguranca/SKILL.md) | Permissao, login, entrada de dados, upload, segredo, integracao | Triagem de seguranca da tela inteira e controle no servidor, com caso permitido e caso negado. |
 | [leveza](skills/leveza/SKILL.md) | Lista, consulta, aba, script, estilo ou imagem nova ou alterada | Regra leve de desempenho, com limites, para o que e novo ou alterado. |
 | [offline-app](skills/offline-app/SKILL.md) | Offline, app instalavel, APK, atualizacao de app | Perguntas, arvore de decisao de tecnologia, contrato unico, mapa do mobile e atualizacao sem lixo. |
@@ -56,7 +57,7 @@ A tabela e o catalogo nominal conferido pelo validador: tem exatamente as pastas
 | [dividir-agentes](skills/dividir-agentes/SKILL.md) | Dividir o pedido entre agentes; escolher modelo | Bilhete de trabalho, um escritor por arquivo, integrador, entrega unica e modelo barato ou forte. |
 | [duas-ias](skills/duas-ias/SKILL.md) | Outra IA ou sessao na mesma pasta ou arquivo | Registro por arquivo, ensaio vencido, arquivo ocupado e nunca sobrescrever trabalho alheio. |
 | [verificar](skills/verificar/SKILL.md) | Terminar: testar, provar, corrigir | Testar o que foi pedido, provar com evidencia, corrigir e so entao entregar. |
-| [fiscal](skills/fiscal/SKILL.md) | Conferir antes de avisar e antes do commit | Lista padrao unica do que conferir, marcando maquina ou leitura; fiscal separado em modelo barato. |
+| [fiscal](skills/fiscal/SKILL.md) | Conferir antes de avisar/commitar e antes/depois do deploy | Lista unica; fiscal separado; dados simulados fora do Git, artefato e producao, com evidencia por etapa. |
 | [salvar-no-git](skills/salvar-no-git/SKILL.md) | Commit, push, PR (depois do ok) | Commit, push e PR so do aprovado, citando os numeros dos pedidos, sem levar trabalho alheio. |
 | [iniciar-projeto](skills/iniciar-projeto/SKILL.md) | Instalar o padrao; projeto novo; gerar este AGENTS | Gerar o AGENTS pelo modelo, a ponte CLAUDE e os padroes locais, com previa e setup verificavel. |
 | [auditar-projeto](skills/auditar-projeto/SKILL.md) | Varrer o projeto: fora do padrao, lixo, organizacao | Achar o que esta fora do padrao e o que e lixo, com previa e pergunta; nada apagado sem o responsavel ver. |

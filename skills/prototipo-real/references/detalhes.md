@@ -18,7 +18,7 @@ Fiscalizacao do estagio: conferir a revisao servida contra a aprovada/candidata 
 
 Antes da conversao identificar: finalidade, usuario/tarefa, gatilho, campos/origem, validacoes, estados, contrato, autorizacao/escopo, efeitos/consumidores, erros/recuperacao, aceite e impacto pertinentes. Conferir no documento dono a revisao/fontes aprovadas, as identificacoes e regras de cada item do recorte, as simulacoes e os contratos reais correspondentes. Documentacao indispensavel ausente e completada antes da implementacao dependente, sem repetir entrevista resolvida nem copiar regra para um novo dossie.
 
-Direcao dos dados: real -> prototipo, nunca prototipo -> real. Nao transportar contas, usuarios, lancamentos, anexos, IDs, valores de exemplo, fixtures, localStorage/sessionStorage ou banco de prototipo para producao.
+Direcao dos dados: nunca prototipo -> real. Real -> prototipo somente em procedimento de copia autorizado, com protecao/anonimizacao pertinente; nao e permissao automatica para copiar cadastros reais. Nao transportar contas, usuarios, lancamentos, anexos, IDs, valores de exemplo, fixtures, localStorage/sessionStorage ou banco de prototipo para producao. A [classificacao e o isolamento](../../../references/DADOS.md#isolamento-de-dados-simulados) tambem vedam registros demonstrativos no Git.
 
 Campo so vem preenchido no real quando o valor foi efetivamente registrado e continua valido e autorizado; nunca selecionar opcao automaticamente. Sem cadastro real autorizado, mostrar estado vazio. Verificar o cenario sem cadastro e confirmar que nenhum dado do prototipo foi gravado no banco oficial.
 
@@ -29,6 +29,14 @@ Nao apagar proposta aprovada pendente porque outra parte foi publicada.
 Antes de marcar REAL, retirar fontes ficticias da cadeia publicada, testar o backend pertinente e confirmar a separacao de dados. Tudo que nao foi construido, testado ou publicado fica PENDENTE/NAO_VERIFICADO; codigo local pronto nao significa producao ativa.
 
 Copia do prototipo guardada pelo projeto (fonte salva fora do caminho que o real le): na ordem de construir, levar a copia aprovada ao arquivo real e apagar a copia e o seu registro no mesmo lote.
+
+## Fiscalizacao na publicacao
+
+Aplicar a [fiscalizacao de dados no Git e no deploy](../../fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy), com a [classificacao de dados](../../../references/DADOS.md#isolamento-de-dados-simulados). A lista do que vai junto inclui toda a arvore e o historico novo; fontes de prototipo versionadas nao podem conter seus registros. O fiscal precisa de evidencia de origem, destino e conteudo, nao so uma busca por nomes.
+
+Antes do push que publica, conferir fonte, configuracao, migrations e receita do artefato. Depois do build e antes da promocao, conferir a imagem/bundle reais e o digest. Em build remoto, o fluxo deve bloquear a promocao ate essa etapa; sem como separar/promover com seguranca pelo mecanismo autorizado, nao disparar o deploy. Nao afirmar que hook/CI existe porque a skill o exige.
+
+Depois do deploy e antes de desligar a manutencao, o fiscal retorna: SHA/digest efetivamente ativos, banco e perfil corretos, verificacao de proveniencia SOMENTE LEITURA e ausencia de fontes/fallback de demonstracao em respostas e arquivos publicados. Reusar evidencias validas de `verificar`, conferindo sua revisao e cobertura. Sem prova obrigatoria ou com contaminacao, manter a contencao, avisar e corrigir/recuperar no alcance autorizado; nao apagar dados reais nem rodar gerador de exemplo no oficial. Registrar etapa, comandos/resultados sanitizados e limites no historico existente. Push, build e healthcheck isolado nao certificam esta verificacao.
 
 ## Especificacao e visual na conversao
 

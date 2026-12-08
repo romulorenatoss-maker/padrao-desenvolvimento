@@ -10,6 +10,51 @@ Nao usar TRUNCATE, CASCADE, exclusao em massa ou remocao de coluna/tabela como a
 
 Ensaiar transformacao destrutiva no ambiente permitido antes do oficial. Nao aplicar SQL produtivo manualmente para contornar instrumento ausente. Reuso de schema existente nao cria migration artificial.
 
+## Isolamento de dados simulados
+
+Fonte dona: `banco-de-dados`. Aplicar a toda previa, inclusive na porta 8080, e a todo commit, push, build e deploy. O protocolo de conferencia pertence ao [fiscal de dados](../skills/fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy). Esta regra substitui a permissao generica de guardar exemplos em qualquer mecanismo persistente.
+
+### O que pode ser versionado
+
+| Conteudo | Git | Build/artefato de producao e banco oficial |
+|---|---|---|
+| Codigo da aplicacao, schema, migrations e configuracao sem segredo | Sim, revisados | Somente o necessario ao produto; migration nao transporta exemplos |
+| Codigo gerador de exemplos locais, sem base populada embutida | Sim, separado do codigo executavel de producao e com as guardas abaixo | Excluir gerador, dependencias e comandos de demonstracao da cadeia publicada |
+| Entradas minimas sinteticas de testes automatizados | Sim, restritas aos testes e identificadas como tal; nao uma exportacao da previa | Somente no estagio isolado de teste; fora da imagem final, bundle e public/ |
+| Cadastros tecnicos indispensaveis, como codigos de permissao e estados do sistema | Sim, com dono, finalidade e revisao; cadastrar permissao nao concede acesso | Aplicar pelo instrumento de migrations/seed tecnico aprovado, separado do gerador de demonstracao |
+| Registros ficticios da previa: clientes, usuarios, pedidos, saldos, movimentos, anexos de exemplo | Nao, nem em branch de prototipo, arrays JS/PHP, JSON, CSV, SQL ou fontes em docs/prototipo/ | Nunca copiar, sincronizar, restaurar ou usar como fallback |
+| Banco populado, volume Docker, dump, backup, snapshot ou exportacao local | Nao, mesmo ignorado depois de ja rastreado | Nunca incluir no contexto/imagem; recuperacao de dados reais tem fluxo proprio de backup |
+
+Classificar pelo conteudo e finalidade, nao pelo nome `seed`, `fixture`, extensao ou palavra `INSERT`. Exemplos minimos escritos para um teste nao autorizam versionar a base de demonstracao. Layout, rotulos, placeholders e estado vazio nao sao registros de negocio; nao embutir clientes/pedidos falsos como se fossem apenas texto de interface. A ausencia de dados reais produz estado vazio; indisponibilidade produz erro controlado, nunca uma lista ficticia.
+
+### Persistencia e identidade local
+
+Registros simulados persistentes ficam somente no banco de desenvolvimento do Docker local, com volume persistente exclusivo do ambiente/projeto. Reutilizar o banco/schema de ensaio existente quando compativel; nao criar tabela generica nem banco paralelo para cada tela. Arquivos de anexo de ensaio, quando necessarios, usam armazenamento local isolado com metadados no banco, igualmente fora de Git/build/producao.
+
+Conferir a conexao efetiva, identidade do banco, servico/container, volume/montagem e escopo. `localhost`, nome `dev`, porta 8080 ou flag de ambiente, isoladamente, nao provam destino seguro. Nao apontar a previa para banco oficial ou compartilhar volume, credenciais ou recursos externos de producao. Configuracao local e `.env` com valores reais ficam fora do Git; versionar somente modelo sem segredo. Banco local e servicos de ensaio nao ficam expostos publicamente.
+
+Preservar exemplos confirmados ao recarregar, reiniciar e recriar o container com o mesmo volume. Inicializacao idempotente preenche somente o ausente, sem duplicar nem sobrescrever edicoes confirmadas. Reset, `down -v`, limpeza de volume ou substituicao de exemplos exige ordem no alcance pertinente; nunca usar como rotina de deploy. Ensaios temporarios removem somente seus proprios registros, identificados, sem limpar a base demonstrativa preservada.
+
+Antes do aceite visual nao criar schema/API final so para exibir a tela. Sem banco local seguro disponivel, mostrar estrutura/estado vazio e registrar a dependencia para popular exemplos; nao salvar a base em arquivos versionados ou localStorage como atalho. Implantar a persistencia necessaria apenas no alcance autorizado, sem alegar salvamento antes do ensaio. A fonte canonica dos exemplos nao e JSON/JS, localStorage, sessionStorage, IndexedDB ou SQLite no navegador.
+
+O armazenamento offline legitimo do produto continua regido pelo [contrato offline](../skills/desempenho-mobile/references/offline-atualizacao.md#persistencia-e-sessao-local). Ensaio offline pode ter cache/fila local derivado, isolado por ambiente/usuario/empresa e ligado somente ao backend local; nao e fonte alternativa permanente da previa. Trocar de perfil nunca reaponta a fila de teste para producao. Preservar pendencias reais; nao limpar storage global para satisfazer esta regra.
+
+### Geradores e seeds
+
+Gerar exemplos e operacao explicita de desenvolvimento, nunca efeito de abrir uma tela, build, migration, release, start, healthcheck ou banco vazio. Versionar a receita de geracao, sem exportar seus resultados. Antes de qualquer escrita, exigir conjuntamente perfil local/de teste permitido, habilitacao explicita desligada por padrao e identidade efetiva do destino conferida contra o ambiente isolado declarado. Identidade ausente, desconhecida ou de producao recusa antes da mutacao, mesmo com a flag ligada. Nao confiar apenas em `NODE_ENV` ou hostname.
+
+Usar credenciais que nao tenham acesso ao oficial. Marcar a origem/lote dos registros gerados pelo mecanismo existente do projeto e manter consulta de leitura por essa proveniencia, sem inventar colunas em massa. Sem forma confiavel de identificar os exemplos, registrar lacuna e impedir promocao. Testar destino incorreto, configuracao ausente e repeticao em alvos de ensaio isolados, sem executar o gerador contra producao nem enviar mensagens/pagamentos reais.
+
+Seed tecnico de permissoes/estados indispensaveis tem finalidade e autorizacao proprias. Separar seu comando do seed de demonstracao; nenhum comando agregado de migration/deploy chama ambos. Nao renomear clientes/pedidos falsos para "cadastro tecnico" a fim de liberar o deploy.
+
+### Git, build e publicacao
+
+Declarar caminhos locais a excluir em `.gitignore` e nas regras reais do build (`.dockerignore` quando Docker), incluindo volumes via bind mount, dumps, exportacoes e backups. Conferir tambem o indice, arquivos ja rastreados, todos os commits novos a enviar, contexto efetivo, estagios/camadas da imagem, bundles, source maps, arquivos publicos e artefatos baixados pelo build. Ignorar depois nao retira conteudo rastreado nem remove o historico; apagar numa camada posterior nao retira o dado da camada anterior. `[skip render]` nao libera dados no Git nem substitui conferir o gatilho real do deploy.
+
+O fiscal reprova contaminacao em qualquer parte do conteudo a promover, inclusive legado fora do diff. Correcao fica restrita ao alcance autorizado; nao aceitar publicacao contaminada porque o dado e antigo. Se ja entrou no historico, bloquear novo envio/uso da revisao atingida e apresentar saneamento com preservacao; nao reescrever historico, excluir dados ou backups automaticamente. Achado em producao exige conter pelo procedimento vigente e informar o responsavel; preservar provas e dados legitimos, sem limpeza em massa.
+
+No perfil tecnico existente, declarar identidades nao secretas de banco/volume por ambiente, gerador e guardas, origem consultavel dos exemplos, caminhos excluidos, comandos e etapa bloqueante de Git/build/deploy. A fiscalizacao e obrigatoria antes da promocao e depois da publicacao, antes de liberar uso. Sem acesso/prova obrigatoria: NAO_EXECUTADO e marco afetado bloqueado. Documentar nao instala hook/CI: bloqueio automatico so e declarado quando integrado ao fluxo real e ensaiado; conferencia manual precisa cobrir o mesmo alcance.
+
 ## Acesso ao banco: somente pela persistencia do modulo
 
 Consulta, comando SQL, RPC ou chamada ao cliente do banco central ficam somente na camada de persistencia do modulo dono (repository, DAO, gateway ou equivalente idiomatico da stack). Service/regra decide e chama a persistencia; view, controller/action, job, rota e frontend nunca acessam o banco central diretamente. Outro modulo le ou grava pelo contrato publico do dono, nunca pela tabela interna.
@@ -32,7 +77,7 @@ Check de formato roda antes de aplicar, no executor local e no CI quando houver;
 
 ## Prototipo x real nos dados
 
-PROTOTIPO VISUAL: usar simulacao isolada com as assinaturas e retornos previstos. Registrar no dono o modelo, campos, origem, constraints e metodos de leitura/escrita. Antes do aceite nao criar schema ou banco para apresentar a tela.
+PROTOTIPO VISUAL: usar contratos previstos e, para registros demonstrativos, o [isolamento de dados simulados](#isolamento-de-dados-simulados). Registrar no dono o modelo, campos, origem, constraints e metodos de leitura/escrita. Antes do aceite nao criar schema ou banco para apresentar a tela; sem persistencia local segura, mostrar estrutura/estado vazio e registrar a dependencia, sem base ficticia embutida no codigo.
 
 PROTOTIPO FUNCIONAL: apos o aceite, aplicar a [etapa de construcao local](../skills/prototipo/references/detalhes.md#construcao-funcional-local-apos-o-aceite-visual) quando pertinente. Reusar ambiente de ensaio e suas guardas; schema/SQL necessario pode ser construido e ensaiado somente ali, conforme o perfil local. Nenhum dado de ensaio, credencial ou escrita chega ao oficial.
 

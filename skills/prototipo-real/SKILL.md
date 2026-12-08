@@ -15,23 +15,23 @@ Nao e esta ordem: "ficou bom", "aprovado", "vamos para a proxima" (aceite visual
 
 ## Consulte antes
 
-- [PROTOTIPO_REAL](../../references/PROTOTIPO_REAL.md): as seis regras da integracao.
+- [PROTOTIPO_REAL](../../references/PROTOTIPO_REAL.md): regras da integracao.
 - AGENTS do projeto: `AMBIENTE_ALVO`, `DEPLOY`, `PROTECOES_LOCAIS`.
 - Documento da tela aprovada (revisao aprovada, simulacoes e contrato real previsto).
 - `banco-de-dados`: migration, rollback e aplicacao no oficial.
 - `seguranca`: permissao, entrada e segredo da cadeia real. Escrita de codigo e tela: `construir` e as skills de tela.
-- [detalhes](references/detalhes.md): texto completo de cada passo abaixo.
+- [detalhes](references/detalhes.md): passos completos.
 - App, offline ou APK: `offline-app`.
 
 ## Passos
 
 1. Ordem: so comecar com ordem expressa do responsavel para o real. Sem ela, parar e registrar na fila (`fila-de-pedidos`) "aguarda ordem para o real". Tela citada pelo nome: resolver pela tela aprovada no prototipo; perguntar so se houver mais de uma aprovada e nao publicada. Aprovacao citada no pedido com a tela nomeada vale como aceite visual, mesmo com a Evidencia da ficha vazia: gravar a fala literal como Evidencia e nao perguntar de novo.
-2. Carga do deploy: o deploy leva tudo que esta na branch publicada. Listar os commits/pedidos ainda nao publicados e MOSTRAR a lista, com as migrations (aplicadas antes do push, passo 5), antes de escrever no real; a ordem ja manda publicar o aprovado: seguir sem perguntar "publico?". Item sem ok do responsavel (inclui ficha APROVADO_AUTO) nao vai junto: fica fora, ou e confirmado pela pergunta abaixo, feita so quando ele existe ("Esperar" = construir e salvar sem disparar deploy, pela forma que o projeto declara em `DEPLOY`); trabalho de outra IA ou sem ok na mesma pasta entra na lista e fica fora do commit publicado (caminhos exatos, `salvar-no-git`). O laudo do `fiscal` sai antes do push que publica.
-3. Conversao: preservar a decisao aprovada item por item; trocar cada simulacao pelo contrato real; nao copiar dado ficticio (direcao dos dados e sempre real -> prototipo); sem cadastro real, mostrar estado vazio, nunca fallback ficticio. Nada de tela, botao ou regra nova durante a conversao: vale o layout aprovado; ponto fora do tema vira so a pergunta de padronizacao, sem mudar o visual antes da resposta; o que o documento da tela marca fora do lote nao entra sem ordem. Detalhe: "Complementos", "Especificacao e visual na conversao" e "Conexoes funcionais".
+2. Carga do deploy: a branch publicada leva todo o seu conteudo. Listar e MOSTRAR commits/pedidos ainda nao publicados, migrations (aplicar antes do push, passo 5) e trabalho alheio/sem ok na pasta, antes de escrever no real. A ordem ja manda publicar o aprovado: seguir sem perguntar "publico?". Item sem ok do responsavel (inclui APROVADO_AUTO) fica fora, ou e confirmado pela pergunta abaixo, so quando existir. "Esperar" = construir/salvar sem deploy, conforme `DEPLOY`. Trabalho alheio fica fora do commit ate ter alcance e aceite, por caminhos exatos (`salvar-no-git`). O `fiscal` aplica [dados no Git e no deploy](../fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy) antes do push e da promocao do artefato; conferir a arvore completa, nao so o diff. Build remoto exige bloqueio antes de publicar; sem caminho seguro, nao disparar deploy.
+3. Conversao: preservar cada decisao/layout aprovado e trocar simulacao por contrato real. Nao copiar dados ficticios; copia do real exige autorizacao propria. Sem cadastro: estado vazio, nunca fallback ficticio. Nao criar tela, botao ou regra nova; fora do tema/lote fica a pergunta de padronizacao, sem mudar antes da resposta. Detalhes: "Complementos", "Especificacao e visual na conversao" e "Conexoes funcionais".
 4. Modo manutencao: antes da primeira operacao que altera o real (inclusive push com deploy automatico), ligar e conferir o bloqueio (navegador ve a pagina de manutencao, API responde 503), com copia/recuperacao pronta e janela definida. Sem bloqueio e recuperacao testados, nao publicar. A trava dura ate a verificacao final do passo 7; prazo so alerta, nunca reabre sozinho. Detalhe: "Modo manutencao ao mexer no real".
 5. Banco: aplicar a migration no oficial e conferir o resultado antes do push que publica o codigo que depende dela (`banco-de-dados`). Sem migration no lote: registrar "migrations: nenhuma" e conferir pendentes = 0 mesmo assim.
 6. Preservacao por estagio: a tela anterior do real so sai depois do aceite da revisao exata no real; preencher o DE/PARA no documento da tela e retirar no mesmo lote os arquivos e vinculos substituidos, conferindo que nao sobrou residuo. Detalhe: "Preservacao por estagio e retirada apos aceite".
-7. Fechamento: conferir a revisao efetivamente servida no endereco de saude, rodar os testes essenciais e ler de volta o que foi gravado; comparar prototipo x real item por item; item nao construido vira ficha "diferenca prototipo x real a decidir". Relatar separado: construido, testado, publicado. O que nao foi comprovado fica pendente e visivel. So entao desligar a manutencao e conferir o acesso. Falhou: manter a janela, avisar e corrigir ou recuperar. Detalhe: "Fechamento da conversao: prototipo x real" e "Evidencias proporcionais de paridade".
+7. Fechamento: conferir a revisao/digest efetivamente servidos, rodar testes essenciais e ler de volta o que foi gravado; comparar prototipo x real item por item; item nao construido vira ficha "diferenca prototipo x real a decidir". O fiscal retorna no pos-deploy: conferir banco/rotas/artefato por leitura e proveniencia, sem exemplos nem fallback. Achado ou prova obrigatoria ausente bloqueia liberar uso; nao limpar dados reais. Relatar construido, testado e publicado separadamente, com pendencias. So entao desligar a manutencao e conferir o acesso; falhou: manter a janela e corrigir/recuperar. Detalhes: "Fiscalizacao na publicacao" e "Fechamento da conversao: prototipo x real".
 8. Depois: `salvar-no-git`, `verificar` e atualizar a copia do `prototipo` que o projeto mantiver. Mostrar a tela real e pedir o ok pelo `fila-de-pedidos`.
 
 ## Perguntas ao responsavel
@@ -62,7 +62,8 @@ Formato e destinos: `documentacao`.
 - Manutencao ligada antes da primeira alteracao e desligada so apos a verificacao [leitura].
 - Lista do que o deploy leva mostrada antes de escrever no real; item sem ok fora ou confirmado [leitura].
 - Tela anterior retirada so apos o aceite; DE/PARA sem residuo [leitura].
-- Relato separa construido, testado e publicado; pendencia visivel [leitura].
+- Construido, testado e publicado separados; pendencia visivel [leitura].
+- Git/artefato pre-promocao e ambiente/banco pos-deploy sem registros simulados; sem prova, uso bloqueado [leitura].
 
 [maquina*] = verificador que o projeto declara (exemplo: `scripts/aplicar_migration.ps1 -Arquivo pendentes`, saida 0 = nenhuma pendente); sem ele, leitura. Lista completa: `fiscal`.
 
@@ -71,4 +72,4 @@ Formato e destinos: `documentacao`.
 - Sem menu de opcoes: escrever a pergunta com as opcoes numeradas e esperar o numero.
 - Sem hook: rodar a mao o verificador de migration pendente antes do push e anotar a saida; conferir a mao a pagina de manutencao e o 503 antes e depois.
 - Sem subagente: o mesmo executor faz a conferencia do fiscal como etapa separada, depois de construir, relendo a tela real e o endereco de saude.
-- Sem acesso ao real ou ao endereco de saude: declarar NAO_VERIFICADO com o motivo; nao dizer "publicado".
+- Sem acesso ao real: NAO_VERIFICADO, com motivo; nao dizer "publicado".

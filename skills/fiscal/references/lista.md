@@ -1,8 +1,8 @@
 # Lista do fiscal
 
-Lista unica do que conferir no candidato antes do commit. Dona: skill `fiscal`. E um indice de comando e recusa; a regra de cada item mora na skill citada.
+Lista unica do que conferir no candidato antes do commit e nos marcos de build/deploy. Dona: skill `fiscal`. E um indice de comando e recusa; a regra de cada item mora na skill citada.
 
-Consulta: [oito blocos](#1-escopo-e-autoria) · [laudo](#formato-do-laudo) · [conferencia final](#conferencia-obrigatoria-do-fiscal) · [rastreabilidade e decisoes](#varredura-de-rastreabilidade-e-decisoes) · [cobertura da tela](#cobertura-integral-da-tela-por-dominio).
+Consulta: [oito blocos](#1-escopo-e-autoria) · [dados no Git/deploy](#fiscalizacao-de-dados-no-git-e-no-deploy) · [laudo](#formato-do-laudo) · [conferencia final](#conferencia-obrigatoria-do-fiscal) · [rastreabilidade e decisoes](#varredura-de-rastreabilidade-e-decisoes) · [cobertura da tela](#cobertura-integral-da-tela-por-dominio).
 
 ## Como ler
 
@@ -25,6 +25,7 @@ Consulta: [oito blocos](#1-escopo-e-autoria) · [laudo](#formato-do-laudo) · [c
 | 1.5 Arquivo novo previsto e no destino certo | Gate de arquivo novo de `analisar`; destino por `documentacao` | [maquina*] formato e destino; a necessidade e [leitura] | Arquivo novo sem consumidor real ou fora do gate; diretorio vazio | `DOCUMENTO_NOVO_SEM_FORMATO`, `DOCUMENTO_NOVO_SEM_CAMPO`, `ARQUIVO_NOVO_SEM_MAPA` |
 | 1.6 Sem atalho proibido | Historico de comandos e do Git | [leitura] | Pular guarda, amend, force, reset destrutivo, perda de trabalho alheio | `git reflog -5`; `--no-verify`; `RASTRO_LIMPO=1` sem justificativa |
 | 1.7 Pedidos que o commit leva | Resumo do candidato e corpo do commit contra as fichas citadas (`fila-de-pedidos`) | [maquina*] numero com ficha; o resto e [leitura] | Numero sem ficha; ficha sem Evidencia; pedidos de telas diferentes no mesmo commit; arquivo com parte feita e parte por fazer | `git diff --cached --stat`; verificador "numero com ficha" no `commit-msg` (previsto; hoje leitura) |
+| 1.8 Dados simulados fora do Git e do pacote | [Protocolo de dados](#fiscalizacao-de-dados-no-git-e-no-deploy): indice, historico novo, arvore completa, contexto/artefato | [maquina*] onde instrumentado; classificacao e [leitura] | Registro demonstrativo, dump/volume/exportacao, gerador no artefato final ou prova ausente; `.gitignore` sozinho nao libera | Comandos declarados no perfil tecnico; sem verificador, conferencia manual equivalente |
 
 ## 2. Duas IAs
 
@@ -68,6 +69,7 @@ Regra em `banco-de-dados`.
 | 4.3 Onde foi aplicada | Saida do aplicador: pendentes e conferencias | [leitura] | Codigo publicado que depende de migration pendente no banco oficial | `scripts/aplicar_migration.ps1 -Arquivo pendentes` (0 = nenhuma, 7 = ha pendente) |
 | 4.4 Rollback real | Bloco de desfazer e ensaio no banco local | [leitura] | Rollback que nao desfaz o que a migration cria, ou nao ensaiado | Ensaio em `mixupa-proto-db` |
 | 4.5 Estado no documento de dados | Documento de dados contra a saida do aplicador | [leitura] | "Aplicado" escrito sem a saida do aplicador | `docs/modulos/<dono>/dados/` |
+| 4.6 Isolamento e publicacao sem exemplos | Identidade efetiva do banco/volume, guardas do gerador e [pos-deploy](#fiscalizacao-de-dados-no-git-e-no-deploy) | [maquina*] guardas/consultas declaradas; identidade e [leitura] | Previa no oficial, seed de demonstracao no start/migration/deploy, registros de ensaio no real ou prova obrigatoria ausente | Consulta de proveniencia somente leitura e revisao/digest realmente ativo |
 
 ## 5. Teste
 
@@ -78,7 +80,7 @@ Como testar: `verificar`. Aqui o fiscal confere a prova.
 | 5.1 Qual teste rodou, sobre qual revisao | Comando exato, saida e revisao testada | [declaracao] | PASSOU sem saida do comando; teste rodado antes da ultima alteracao do arquivo | `php tests/<arquivo>`; `FECHAMENTO_SEM_RESULTADO` aceita "PASSOU" escrito |
 | 5.2 Cada acao da tela tocada | Clicar, ver o efeito descrito no documento da tela, recarregar e ver que ficou; cancelar e ver que nao gravou; reflexo nas telas consumidoras | [leitura] | Botao, campo ou link que nao faz nada (ou conecta ou sai, com aviso ao responsavel); prova so por aviso de sucesso, print ou simulacao; gravacao sem releitura | Tela aberta na 8080 |
 | 5.3 Cancelar, recusa e permissao negada, onde o contrato exigir | Provocar a condicao e ver o resultado | [leitura] | Regra "se X entao Y" sem X provocado | |
-| 5.4 Dados de ensaio limpos | Identificadores proprios removidos ou rollback confirmado | [leitura] | Dado de ensaio sobrando alem do limite do projeto; dado alheio tocado | No maximo 3 exemplos por tipo |
+| 5.4 Dados de ensaio temporarios limpos | Identificadores proprios removidos ou rollback confirmado; base demonstrativa persistente preservada conforme `banco-de-dados` | [leitura] | Residuo temporario alem do limite; dado alheio ou exemplo confirmado apagado sem ordem | Separar ensaio descartavel dos exemplos locais mantidos para revisao |
 | 5.5 Teste novo entrou na rotina automatica | Lista de testes da rotina | [leitura] | Teste novo fora da lista | `.github/workflows/ci.yml` |
 | 5.6 Offline exercitado | Ambiente local com a rede desligada: executar a acao que grava offline, tocar duas vezes, ver "pendente de envio" e UMA entrada na fila local; fechar e reabrir; religar; conferir UMA gravacao no banco e a fila vazia; repetir o envio e ver que nao duplicou; abrir tela so online e ver a mensagem de indisponivel | [leitura] | Sucesso sem gravacao local; prova so por tela, sem mostrar fila e banco; duplicidade; tela so online que simula dado; carregamento sem fim | Acao `offline_grava`, tela `so_online` |
 | 5.7 Atualizacao sem lixo | Conferir caches/chaves contra mapa e recuperacao; nao recarregar formulario ativo. Preservar IDs/conteudo/estados da fila; consulta de versao ausente nao bloqueia por si capacidade offline autorizada, mas concessao/seguranca valem. Fila antiga tem caminho autenticado compativel ou reconciliacao; falha conserva dados | [leitura] | Descarte de pendencia, retry eterno de recusa definitiva ou promessa de capacidade nao provada | KDS |
@@ -128,6 +130,42 @@ Regra em `fila-de-pedidos`.
 | 8.4 Encerramento pelo marco exigido | Push e integracao/publicacao quando fizerem parte do alcance; proveniencia preservada | [maquina*] se instrumentado; resultado e [leitura] | Ficha encerrada antes do ultimo marco exigido; prova unica apagada; push confundido com merge/deploy | `node scripts/documentacao/lote.js encerrar`; `PUSH_NAO_CONFIRMADO`; `/health.php` |
 | 8.5 Perguntas e decisoes de todo o lote | Criterio aplicavel, pergunta enviada ou ordem previa, original/resposta, alcance/revisao e resultado | [leitura] | Aprovacao inferida; recusado executado; pergunta obrigatoria omitida; resposta de outra revisao; AUTO usado para commit/push | Fila e fonte protegida; contrato de proveniencia |
 
+## Fiscalizacao de dados no Git e no deploy
+
+Classificar pelo [contrato de isolamento de dados simulados](../../../references/DADOS.md#isolamento-de-dados-simulados), dono `banco-de-dados`. A obrigacao vale para o conteudo completo a enviar/publicar, mesmo que o dado nao esteja no diff deste pedido. Nao confundir receita de geracao, entrada minima de teste e cadastro tecnico aprovado com registro operacional de demonstracao. Revisar origem e consumidores; procurar apenas `mock`, `seed` ou nomes de exemplo nao prova ausencia.
+
+### Antes do commit e do push
+
+Identificar repositorio, remoto/ref de destino, indice candidato e base remota efetivamente consultada. Revisar nomes E conteudos do indice inteiro e de cada commit novo a enviar, incluindo arquivos ja rastreados, binarios, dumps compactados, LFS e dependencias por submodulo quando existirem. Um arquivo adicionado e removido antes do ultimo commit continua no historico do push. Base ausente/divergente exige resolver o alcance; nao presumir intervalo vazio nem usar somente `HEAD` como prova.
+
+Comandos de leitura de apoio, com revisoes/caminhos reais e sem imprimir dados privados: `git status --short`, `git ls-files --stage`, `git diff --cached --name-status`, `git diff --cached`, `git log --name-status BASE..CANDIDATO`, `git ls-tree -r --name-only SHA`, `git show SHA:caminho`. `git check-ignore --no-index -v -- caminho` confere a regra de ignore, nao remove rastreamento nem prova exclusao do build. O fiscal relaciona conteudo, origem e destino; uma busca textual isolada nao encerra a conferencia.
+
+Recusar registros simulados embutidos em JS/PHP/JSON/CSV/SQL, bases populadas e copias em documentacao/fontes de prototipo. Conferir `.gitignore` e a seletividade do indice; nao apagar o arquivo local para tira-lo do Git. Dado ja registrado exige saneamento autorizado, sem reescrever historico por conta propria. Declarar o resultado para o indice e o intervalo exatos; mudanca posterior invalida a prova atingida.
+
+### Antes de promover o deploy
+
+Antes do push que pode publicar, revisar a arvore completa candidata, migrations e chamadas transitivas de build/start/release/jobs, configuracao e destino efetivo. Gerador de demonstracao nao entra no caminho produtivo e nao executa por banco vazio ou fallback; seed tecnico revisado segue seu instrumento proprio. Conferir exclusoes do contexto real, inclusive `.dockerignore` quando usado, COPY/ADD, downloads e assets gerados; um teste realizado so no diff nao basta.
+
+Depois de construir e antes de promover, inspecionar o artefato efetivamente produzido, com digest/hash ligado ao SHA: imagem e suas camadas publicadas, bundles, source maps, public/, arquivos gerados e pacotes incorporados. Excluir registros/dumps/volumes e geradores/fixtures exclusivos de teste da saida de producao. Apagar um dump numa camada posterior nao corrige a camada anterior. Configuracao de build limpa sem inspecao da saida nao e prova do artefato.
+
+Se o build acontece remotamente depois do push, separar os marcos: pre-push fiscaliza fonte/receita; o pipeline real precisa pausar/bloquear a promocao ate o exame do artefato. Sem essa etapa, separar construcao e publicacao pelo mecanismo autorizado existente; sem caminho seguro, bloquear o push que dispara publicacao. Nao instalar/desativar pipeline por inferencia. Citar apenas controle observado e ensaiado; Markdown ou flag de skip nao instala bloqueio.
+
+### Depois do deploy, antes de liberar uso
+
+O fiscal confirma ambiente, SHA e digest efetivamente servidos contra o candidato examinado; identifica a conexao ativa, perfil e banco sem expor credenciais. Conferir inicio/release/migrations e logs pertinentes sem vazar conteudo. Executar consultas SOMENTE LEITURA no banco pelos identificadores/proveniencia/lotes de exemplo declarados, incluindo entidades e anexos relevantes; inspecionar respostas reais e rotas/arquivos publicos para descartar fallback ou fontes demonstrativas. Nao inserir um exemplo em producao para testar a proibicao. Nomes genericos como "Teste" sozinhos nao identificam registros apagaveis.
+
+Comparar com a observacao previa quando disponivel, para separar contaminacao preexistente de introduzida pelo deploy; ambas impedem declarar o alcance limpo. Identidade ou proveniencia nao comprovada, consulta incompleta e destino inacessivel ficam NAO_EXECUTADO, nunca PASSOU. Caso sem banco pode ser NAO_SE_APLICA com motivo comprovado somente para a consulta de banco; Git e artefato continuam aplicaveis. Concluir apenas o alcance efetivamente examinado.
+
+Encontrou dados/gerador indevido ou faltou prova obrigatoria: BLOQUEADO no marco afetado, manter a manutencao/contencao prevista por `prototipo-real`, informar o responsavel e devolver ao construtor. Corrigir ou recuperar pela via ja autorizada; nao apagar registros reais, volumes, backups ou historico para aparentar limpeza. Contaminacao no real gera tratamento proprio com identificacao, preservacao e autorizacao para qualquer remocao. Laudo pre-deploy nao substitui este retorno.
+
+### Evidencia e recusas
+
+Registrar na ficha/historico de deploy existente: etapa, ambiente, base/indice/SHA, digest do artefato, banco/volume por identidade nao secreta, consultas/comandos e saidas sanitizadas, cobertura e limites, achados com origem e resultado. Nao copiar registros ou segredos para logs/PR. Usar PASSOU, FALHOU, NAO_EXECUTADO ou NAO_SE_APLICA por etapa; prova pos-deploy ainda futura fica pendente, sem impedir commit seguro sem publicacao.
+
+No laudo de 10 linhas, os blocos 1 e 4 resumem Git/artefato e banco/pos-deploy, apontando para as evidencias existentes. Sem verificador automatico, fazer leitura/inspecao equivalente e declarar a limitacao; cobertura obrigatoria indisponivel bloqueia a promocao. Automacao adotada deve recusar tambem erro de execucao ou falta de artefato, nunca tratar ausencia de resultado como sucesso.
+
+Cenarios de adocao a ensaiar no ambiente local/CI isolado: arquivo ja rastreado apesar do ignore; dump adicionado e apagado em commits anteriores; registro em fonte de prototipo; gerador chamado indiretamente pelo start; dado em camada/bundle; artefato de SHA diferente; gerador apontado a destino de ensaio nao permitido; recusa de configuracao ausente; repeticao sem sobrescrever; volume preservado ao recriar; seed tecnico legitimo; falta de acesso/prova. Nenhum desses negativos autoriza escrita no banco real. Teste textual deste pacote nao executa tais cenarios nos consumidores.
+
 ## Verificadores que mais valem
 
 Sugestao ao projeto: cada um troca um item de leitura por recusa de maquina. O projeto os declara no padrao tecnico; cada verificador novo entra com teste proprio.
@@ -143,6 +181,7 @@ Sugestao ao projeto: cada um troca um item de leitura por recusa de maquina. O p
 | Numero com ficha | Commit que cita pedido sem ficha na fila | 1.7 |
 | Especificacao ausente | Tela nova sem especificacao aprovada no documento da tela (`especificar`) | 1.5 |
 | Mapa parcial | Linha do mapa do mobile alterada pela metade | 3.11 |
+| Isolamento de dados na publicacao | Registros/dumps no indice, historico ou artefato; gerador no caminho produtivo; identidade/prova ausente; consulta pos-deploy com origem de ensaio | 1.8 e 4.6; integrar ao fluxo real e ensaiar antes de declarar bloqueio automatico |
 
 ## Formato do laudo
 
@@ -150,10 +189,10 @@ Ate 10 linhas, devolvidas ao coordenador:
 
 ```
 FISCAL <ia ou "sem fiscal separado"> - candidato <arvore ou SHA> - pedido <numeros> - etapa <ACEITE, COMMIT, PR, INTEGRACAO ou PUBLICACAO>
-1 Escopo/autoria: <estado> - <evidencia>
+1 Escopo/autoria: <estado> - <evidencia, dados no Git/artefato por etapa>
 2 Duas IAs:       <estado> - <registro, trabalho da outra IA, teste vencido>
 3 Codigo:         <estado> - <recusas ou achado com arquivo:linha>
-4 Banco:          <estado> - <migration, pendentes, rollback>
+4 Banco:          <estado> - <migration, pendentes, rollback, isolamento/pos-deploy>
 5 Teste:          <estado> - <comando, resultado, acoes clicadas>
 6 Documentacao:   <estado> - <cobertos/total, lacunas, donos/entrega, diff/commit/PR da etapa>
 7 Visual:         <estado> - <N pontos fora, ok do responsavel sim ou nao>
@@ -177,6 +216,7 @@ substituir checks/revisoes exigidos pelo repositorio.
 - Consultar por conta propria as fontes/revisoes e trechos aplicaveis pela [leitura dirigida](../../analisar/references/detalhes.md#leitura-dirigida). Conferir consulta anterior a escrita; omissao leva a revisao/correcao real, sem inventar evidencia retroativa.
 - Reconciliar determinacoes, codigo, consumidores e documentos finais pela [manutencao do conhecimento](../../../references/DOCUMENTACAO.md#manutencao-e-limpeza-do-conhecimento-vigente). Apos consolidacao documental/aceite, conferir o delta e identificar o candidato completo; alteracao posterior invalida a prova atingida e volta a esta conferencia antes do commit.
 - Executar a [varredura de rastreabilidade e decisoes](#varredura-de-rastreabilidade-e-decisoes) em todo o lote e no marco atual, sem exigir PR/commit futuros nem aceitar cadastro vazio como prova.
+- Executar a [fiscalizacao de dados no Git e no deploy](#fiscalizacao-de-dados-no-git-e-no-deploy) nos marcos pertinentes; conteudo fora do diff tambem pode bloquear a publicacao.
 - Proposta de divergencia visual/documental cobre locais, esperado/observado, fonte, DE/PARA, consumidores/documentos, risco e verificacao. Corrigir o alcance autorizado; achado independente fora dele permanece explicito, sem reprovar ajuste independente nem afirmar tela inteira conforme.
 - Tela ou regra substituida: conferir a revisao de fato servida, a continuidade depois de reabrir e reiniciar, o de-para e os restos; confirmar o estagio autorizado antes de retirar a anterior (`prototipo-real`).
 - Aceite visual: conferir a pergunta de fato enviada, a resposta original do responsavel e a evidencia da mesma revisao. Status ou resumo do executor nao bastam. Alegacao de aceite sem essa cadeia e FALHOU. Espera registrada com honestidade nao e falha nem aceite: a pendencia fica. APROVADO_AUTO (`fila-de-pedidos`, passo 14) tambem nao e aceite nem falha de 7.5 e 8.3: conferir modo ligado no alcance, evidencia e nada commitado, publicado ou retirado da fila.

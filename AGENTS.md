@@ -1,5 +1,7 @@
 # AGENTS.md — Padrao de Desenvolvimento
 
+PROIBICAO DE DADOS SIMULADOS: registros ficticios da previa, bancos populados, dumps, volumes e exportacoes locais nao entram no Git, em nenhuma branch, nem em build, imagem ou producao. Exemplos persistentes ficam somente no banco local do Docker, com volume isolado; porta 8080 nao prova isolamento. Codigo gerador e cadastros tecnicos seguem a classificacao de `banco-de-dados` em references/DADOS.md. O `fiscal` confere indice/historico a enviar, artefato e ambiente publicado; achado ou falta de prova obrigatoria bloqueia o marco afetado. Nao apagar dados reais para corrigir a falha.
+
 PROJETO: Padrao de Desenvolvimento
 REPOSITORIO_OFICIAL: romulorenatoss-maker/padrao-desenvolvimento
 BRANCH_OFICIAL: main

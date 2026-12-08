@@ -392,6 +392,18 @@ def validate(root: Path) -> list[str]:
     if not all(part in central_entry for part in
                ("no inicio de cada lote e retomada", "antes da entrega e do commit")):
         errors.append("AGENTS.md: comportamentos diretos de inicio/fechamento ausentes")
+    # A proibicao precisa abrir ambas as entradas; presenca no fim nao atende.
+    # Esta guarda valida distribuicao textual, nao inspeciona dados de consumidores.
+    data_prohibition = "PROIBICAO DE DADOS SIMULADOS:"
+    for relative in ("AGENTS.md", "templates/AGENTS.md"):
+        entry_text = docs.get(relative, "")
+        paragraphs = re.split(r"\n\s*\n", entry_text.strip())
+        opening = paragraphs[1] if len(paragraphs) > 1 else ""
+        if (not opening.startswith(data_prohibition)
+                or entry_text.count(data_prohibition) != 1
+                or not all(part in opening for part in
+                           ("nao entram no Git", "Docker", "fiscal", "bloqueia"))):
+            errors.append(f"{relative}: proibicao de dados simulados deve abrir o arquivo apos o titulo")
     if not re.search(r"\[README.md\]\(README.md\)", docs.get("INSTALL.md", "")):
         errors.append("INSTALL.md: nao aponta para catalogo central")
     if skill_list.search(docs.get("INSTALL.md", "")):
@@ -477,7 +489,8 @@ def validate(root: Path) -> list[str]:
             errors.append(f"{relative}: ancora para SKILL.md nao permitida")
     # Fonte dona de propriedade/retirada de dados e seus encaminhamentos.
     dados = docs.get("references/DADOS.md", "")
-    for heading in ("## Reutilizacao e propriedade de dados", "## Retirada segura de dados e modulos",
+    for heading in ("## Isolamento de dados simulados",
+                    "## Reutilizacao e propriedade de dados", "## Retirada segura de dados e modulos",
                     "## Perfil de comunicacao e chat"):
         if heading not in dados:
             errors.append(f"references/DADOS.md: secao dona ausente: {heading[3:]}")
@@ -500,6 +513,7 @@ def validate(root: Path) -> list[str]:
                                       "## Referencias por linguagem", "## Molde de modulo",
                                       "## Escrita, indice e rastreabilidade",
                                       "## Padrao de banco", "## Desempenho (regra leve)",
+                                      "### Isolamento de dados simulados",
                                       "### Mapa do mobile", "## Verificacao e fiscal",
                                       "### Fila e registro entre IAs"),
         "templates/PADRAO_VISUAL.md": ("## Entrada unica e indice de consulta",
@@ -522,6 +536,7 @@ def validate(root: Path) -> list[str]:
         "skills/interface/references/detalhes.md": ("## Desktop e mobile no mesmo padrao",
                                                    "## Contrato de listas e carregamento"),
         "skills/fiscal/references/lista.md": ("## Conferencia obrigatoria do fiscal",
+                                             "## Fiscalizacao de dados no Git e no deploy",
                                              "## Varredura de rastreabilidade e decisoes",
                                              "## Cobertura do inventario de desempenho",
                                              "## Cobertura do mapa visual e dos estados",
@@ -568,9 +583,51 @@ def validate(root: Path) -> list[str]:
         ("templates/PADRAO_TECNICO.md", "## Escrita, indice e rastreabilidade",
          "../references/DOCUMENTACAO.md#contrato-comum-de-escrita-e-rastreabilidade"),
     )
+    review_routes += (
+        ("skills/banco-de-dados/SKILL.md", "## Consulte antes",
+         "../../references/DADOS.md#isolamento-de-dados-simulados"),
+        ("skills/prototipo/SKILL.md", "## Consulte antes",
+         "../../references/DADOS.md#isolamento-de-dados-simulados"),
+        ("skills/prototipo/references/detalhes.md", "## Fonte unica ativa da tela local",
+         "../../../references/DADOS.md#isolamento-de-dados-simulados"),
+        ("skills/fiscal/SKILL.md", "## Passos",
+         "references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy"),
+        ("skills/prototipo-real/SKILL.md", "## Passos",
+         "../fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy"),
+        ("skills/salvar-no-git/SKILL.md", "## Passos",
+         "../fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy"),
+        ("skills/salvar-no-git/references/detalhes.md", "## Push",
+         "../../fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy"),
+        ("skills/prototipo-real/references/detalhes.md", "## Fiscalizacao na publicacao",
+         "../../fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy"),
+        ("skills/fiscal/references/lista.md", "## Fiscalizacao de dados no Git e no deploy",
+         "../../../references/DADOS.md#isolamento-de-dados-simulados"),
+        ("templates/PADRAO_TECNICO.md", "### Isolamento de dados simulados",
+         "../references/DADOS.md#isolamento-de-dados-simulados"),
+    )
     for consumer, heading, target in review_routes:
         if f"]({target})" not in document_section(texts.get(consumer, ""), heading):
             errors.append(f"{consumer}: ponte de conferencia ausente em {heading.lstrip('# ')}: {target}")
+    data_rules = (
+        ("references/DADOS.md", "### O que pode ser versionado",
+         ("Codigo gerador", "Entradas minimas", "Cadastros tecnicos", "Registros ficticios", "Banco populado")),
+        ("references/DADOS.md", "### Persistencia e identidade local",
+         ("Docker local", "volume persistente", "conexao efetiva", "estado vazio", "offline")),
+        ("references/DADOS.md", "### Geradores e seeds",
+         ("desligada por padrao", "identidade efetiva", "recusa antes da mutacao", "Seed tecnico")),
+        ("skills/fiscal/references/lista.md", "### Antes do commit e do push",
+         ("indice inteiro", "cada commit novo", "historico do push")),
+        ("skills/fiscal/references/lista.md", "### Antes de promover o deploy",
+         ("arvore completa", "digest/hash", "camadas", "bloquear a promocao")),
+        ("skills/fiscal/references/lista.md", "### Depois do deploy, antes de liberar uso",
+         ("SOMENTE LEITURA", "NAO_EXECUTADO", "BLOQUEADO", "nao apagar registros reais")),
+        ("skills/iniciar-projeto/SKILL.md", "## Passos",
+         ("PROIBICAO DE DADOS SIMULADOS logo apos o titulo",)),
+    )
+    for relative, heading, fragments in data_rules:
+        section = document_section(texts.get(relative, ""), heading).casefold()
+        if not all(fragment.casefold() in section for fragment in fragments):
+            errors.append(f"{relative}: contrato de dados simulados incompleto em {heading.lstrip('# ')}")
     common_trace = document_section(texts.get("references/DOCUMENTACAO.md", ""),
                                     "## Contrato comum de escrita e rastreabilidade")
     for field in ("Identidade e dono", "Finalidade e regra", "Localizacao", "Estado e proveniencia",

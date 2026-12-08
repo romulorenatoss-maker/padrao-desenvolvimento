@@ -88,6 +88,23 @@ Preenchido pelo projeto; o metodo e de `banco-de-dados` e de [DADOS](../referenc
 | Aplicador e check de formato | <comandos reais> |
 | Banco local de ensaio e banco oficial | <onde fica cada um; quem pode aplicar no oficial> |
 
+### Isolamento de dados simulados
+
+Preencher no dono existente conforme [banco-de-dados: isolamento](../references/DADOS.md#isolamento-de-dados-simulados). Registros da previa persistem no banco Docker local; receita de geracao, testes minimos e cadastros tecnicos tem classificacao propria. Nao copiar credenciais, registros ou dumps para este documento.
+
+| Controle | Valor comprovado no projeto |
+|---|---|
+| Identidade local e oficial | <servico/container, banco, escopo, volume/montagem e backend por ambiente; somente identificadores nao secretos> |
+| Persistencia dos exemplos | <volume local exclusivo, ensaio de reload/reinicio/recriacao sem reset e resultado> |
+| Gerador local e guardas | <comando explicito, perfil permitido, habilitacao desligada por padrao, prova da identidade e recusa antes de escrever> |
+| Proveniencia dos exemplos | <mecanismo existente de origem/lote e consultas de leitura que os identificam; lacuna impede certificar promocao> |
+| Seed tecnico autorizado | <cadastros indispensaveis, dono e comando separado do gerador demonstrativo> |
+| Exclusoes | <caminhos locais em .gitignore e regra real de build/.dockerignore; conferir tambem rastreados, historico novo e artefato> |
+| Git e artefato antes da promocao | <comandos, revisoes/digest, etapa que recusa e resultado; build remoto tem barreira antes da publicacao> |
+| Pos-deploy antes de liberar uso | <consulta somente leitura, identidade ativa, rotas/arquivos, resultado e historico existente> |
+
+Sem valor/evidencia: NAO_VERIFICADO, nunca presumir isolamento pela porta 8080. Conferencia manual segue a mesma cobertura; bloqueio automatico exige integracao e ensaio reais no fluxo de deploy.
+
 ## Desempenho (regra leve)
 
 Limites do projeto para codigo novo ou alterado; o metodo e de `leveza`. Sem valor proprio, valem os iniciais da skill.
@@ -207,6 +224,8 @@ Registrar comandos reais por linguagem/efeito, runner/ambiente, referencia do ca
 No registro existente do pedido/laudo: fontes/revisoes e trechos relidos antes da escrita, determinacoes aplicaveis, candidato conferido, documentos finais e indice exato do commit. Delta posterior invalida somente a evidencia atingida. Propostas de divergencia mostram esperado/observado, DE/PARA, consumidores/documentos, risco, alcance autorizado e verificacao; nao declarar conformidade integral com lacunas.
 
 Seguir a [varredura de rastreabilidade e decisoes](../skills/fiscal/references/lista.md#varredura-de-rastreabilidade-e-decisoes), incluindo perguntas/ordens, respostas, alcance/revisao, diff/commit/PR por etapa e preservacao antes da limpeza.
+
+Incluir a [fiscalizacao de dados no Git e no deploy](../skills/fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy): indice/historico a enviar, artefato exato antes de promover e verificacao somente leitura depois do deploy. Achado ou prova obrigatoria ausente bloqueia o marco afetado. Declarar comandos e resultados reais abaixo; nao instalar hook/pipeline apenas preenchendo o modelo.
 
 Manter evidencias no registro existente. Nao criar certificado paralelo nem afirmar que um documento instala ferramentas ou garante obediencia do executor.
 

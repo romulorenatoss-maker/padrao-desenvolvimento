@@ -13,11 +13,12 @@ description: "Use quando for criar ou mudar tabela, coluna, indice, migration, R
 - SQL, RPC, indice, policy ou permissao nova, mesmo em pedido so de tela.
 
 ## Consulte antes
-- [references/DADOS.md](../../references/DADOS.md) do padrao, so a secao do pedido: "Acesso ao banco", "Contrato da migration", "Reutilizacao e propriedade de dados", "Retirada segura de dados e modulos", "Arquivos e integracoes de armazenamento", "Onde calcular" (dentro de "Desempenho e prova de consolidacao").
-- Padrao tecnico do projeto, parte "Padrao de banco": pasta e nome da migration e do rollback, cabecalho, linha de conferencia, nomes de tabela/coluna/indice/funcao/policy, aplicador, check de formato, banco local de ensaio.
+- [references/DADOS.md](../../references/DADOS.md): ler as secoes do efeito (acesso, migration, propriedade/retirada, armazenamento e calculo); reusar os contratos existentes.
+- [Isolamento de dados simulados](../../references/DADOS.md#isolamento-de-dados-simulados): obrigatorio para previa, gerador/seed, Git e deploy.
+- Padrao tecnico, "Padrao de banco": nomes/pastas de migration/rollback, cabecalho/conferencia, objetos, aplicador/check e banco de ensaio.
 - Documento de dados do modulo dono.
-- [references/detalhes.md](references/detalhes.md): redacao completa dos passos 2, 7, 8, 9 e 10.
-- Projeto sem "Padrao de banco": criar essa parte no padrao tecnico antes da primeira migration, a partir do que ja existe. Sem banco: NAO_SE_APLICA.
+- [references/detalhes.md](references/detalhes.md): passos 2, 7, 8, 9 e 10 completos.
+- Sem "Padrao de banco": preencher pelo existente antes da primeira migration. Sem banco: NAO_SE_APLICA.
 
 ## Passos
 1. Achar antes de criar: localizar no schema, contratos e documentacao fonte, significado, identidade, cardinalidade, dono, consumidores e ciclo de vida. Sem acesso ao banco ativo, separar "esta no repositorio" de "confirmado no banco". Campo ou dado novo: conferir o Mapa do mobile (`offline-app`).
@@ -28,9 +29,9 @@ description: "Use quando for criar ou mudar tabela, coluna, indice, migration, R
 6. Rollback obrigatorio, mesmo nome, na pasta de rollback. Se apaga estrutura que pode ter dado, guarda que recusa antes de apagar. Sem volta possivel: declarar `IRREVERSIVEL` com motivo, copia exigida antes e caminho de recuperacao.
 7. Tabela nova: coluna de empresa obrigatoria; RLS e policy na propria migration (`seguranca`); chave estrangeira/unico/check onde a relacao e de identidade; operacao repetivel leva `idempotency_key` com unique; concorrencia leva lock. Modulo real nasce com todos os campos aprovados.
 8. Filtro, ordenacao ou busca nova cita o indice que usa; sem indice, criar na mesma migration ou justificar. Lista pagina no servidor e nao usa `SELECT *` (`leveza`). Valor oficial (total, saldo, estoque) e calculado no servidor/banco, que revalida o que vem do navegador. Permissao nova: semente propria; cadastrar o codigo nao concede acesso.
-9. Aplicar: rodar o check de formato; aplicar no BANCO LOCAL pelo aplicador do projeto; conferir as linhas verdadeiras; ensaiar o rollback no local; so entao mostrar. Divergencia do modelo previsto volta ao dono antes de aplicar. Banco oficial: so com a ordem de construir no real e antes do push que publica (`prototipo-real`), sempre pelo aplicador, nunca SQL manual. Conferencia falsa: parar e reverter. Prototipo: schema so depois do aceite visual e so no ambiente de ensaio (`prototipo`).
+9. Aplicar: rodar o check de formato; aplicar no BANCO LOCAL pelo aplicador do projeto; conferir as linhas verdadeiras; ensaiar o rollback no local; so entao mostrar. Divergencia do modelo previsto volta ao dono antes de aplicar. Banco oficial: so com a ordem de construir no real e antes do push que publica (`prototipo-real`), sempre pelo aplicador, nunca SQL manual. Conferencia falsa: parar e reverter. Prototipo: schema so depois do aceite visual e so no ambiente de ensaio (`prototipo`). Exemplos/geradores seguem o isolamento local; seed tecnico separado de demonstracao.
 10. Apagar ou mudar dado existente: perguntar antes (abaixo). Dizer qual das cinco coisas e: remover vinculo, excluir registro, expurgar conteudo, remover estrutura ou retirar modulo; uma ordem nao autoriza as outras. Antes, listar referencias e o que fica, sai e se desvincula. Proibido como atalho: TRUNCATE, CASCADE, apagar tudo pelo prefixo, desligar constraint ou gatilho. Dado compartilhado fica enquanto houver referencia. Ensaiar no local antes do oficial.
-11. Documentar no mesmo lote (`documentacao`) e registrar o pedido (`fila-de-pedidos`).
+11. Documentar no lote (`documentacao`) e na ficha (`fila-de-pedidos`).
 
 ## Perguntas ao responsavel
 - "Isto apaga ou muda dado que ja existe em [tabela] ([quantos/quais]). Faco?" Opcoes: Nao apagar, so desativar (Recomendado) / Apagar de vez / Outra: descreva.
@@ -55,6 +56,7 @@ Lista completa: `fiscal`.
 - [leitura] "Aplicado" escrito so com a saida do aplicador.
 - [leitura] SQL novo sem escopo de empresa; tabela nova sem RLS/policy.
 - [leitura] Dado duplicado sem decisao registrada; apagou ou mudou dado sem a pergunta respondida.
+- [leitura] Isolamento/guardas; exemplos fora do Git/build/producao.
 (Itens [maquina] dependem de verificador declarado pelo projeto; sem ele, viram [leitura].)
 
 ## Sem recurso

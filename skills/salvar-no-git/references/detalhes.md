@@ -40,7 +40,7 @@ Diff local, diff do indice e diff da PR podem ser diferentes. Ler o conteudo e s
 - Conferir diff completo, indice, arquivos novos e excluidos, dependencias e historico a enviar.
 - Comparar o indice exato a commitar com o candidato identificado na [conferencia obrigatoria do fiscal](../../fiscal/references/lista.md#conferencia-obrigatoria-do-fiscal), incluindo documentos consolidados depois do aceite. Registrar a identidade da arvore/conteudo no mecanismo existente; status "PASSOU" sem correspondencia nao libera.
 - Mudanca posterior no codigo, documento, contrato, referencia determinante, base integrada ou selecao de hunks invalida a prova dependente. Reconciliar o delta com `verificar` e `fiscal` e conferir o candidato resultante antes do commit, sem repetir testes ainda validos. Somente transcricao fiel de decisao ja aprovada nao pede novo aceite; mudanca substantiva segue a autorizacao/aceite pertinente.
-- Incluir so o aprovado e o que ele exige: codigo, fontes de prototipo, documentos, testes e remocoes pertinentes. Fonte unica de prototipo nao e descartavel.
+- Incluir so o aprovado e o que ele exige: codigo, fontes de prototipo sem registros de exemplo, documentos, testes e remocoes pertinentes. Fonte unica de prototipo nao e descartavel. A [classificacao de dados](../../../references/DADOS.md#isolamento-de-dados-simulados) separa codigo gerador, teste minimo, cadastro tecnico e base demonstrativa proibida no Git.
 - Adicionar caminhos explicitos; selecao de hunks so quando permitida pelo contrato, entre unidades completas/aprovadas, com verificacao do candidato exato. Nao usar selecao parcial para contornar arquivo incompleto (`fila-de-pedidos`) ou a exigencia de arquivo compartilhado inteiro (`duas-ias`).
 - Trabalho alheio fora do alcance nao e incluido nem removido.
 - Com outra IA no mesmo arquivo, aplicar a protecao de `duas-ias`: o arquivo inteiro precisa estar completo, integrado, conferido e com os aceites pertinentes; nao separar hunks para deixar parte pendente no disco e publicar o restante. Coordenador reserva a vez do Git, compara pedido, DNA, base/diff atuais e indice; respeita os numeros/tela do lote. Falta de aceite ou conflito com o alcance de entrega bloqueia somente esse arquivo/lote; preservar e resolver a decisao necessaria, sem incluir trabalho alheio por conveniencia nem usar reset/stash. Outros arquivos independentes elegiveis seguem.
@@ -49,6 +49,7 @@ Diff local, diff do indice e diff da PR podem ser diferentes. Ler o conteudo e s
 
 ## Push
 - Branch de entrega autorizada; nunca force-push, bypass de checks ou publicacao implicita.
+- Aplicar a [fiscalizacao de dados no Git e no deploy](../../fiscal/references/lista.md#fiscalizacao-de-dados-no-git-e-no-deploy): conferir todos os commits novos a enviar e a arvore candidata completa, alem do indice. Dump adicionado e removido continua no historico; ignore nao o remove. Achado bloqueia o envio afetado e exige saneamento autorizado, sem reescrever historico por atalho.
 - Prototipo nao vai para branch que dispare deploy. Confirmar a configuracao do destino; nao presumir que branch nova nao publica.
 - Sem remoto, acesso ou destino seguro: BLOQUEADO, lote preservado, sem alegar push.
 - Confirmar a ref remota com o SHA esperado antes de dar baixa no lote. No reinicio, reconciliar registro, Git local e ref remota antes de enviar de novo.
@@ -73,7 +74,7 @@ A mesma entrega avanca com provas que ja podem existir; o fiscal usa esta tabela
 | Commit / push | Commit real e sua arvore/mensagem correspondem ao candidato; autorizacao e destino; confirmar SHA na ref remota. Falha preserva a ficha e o commit existente. |
 | PR / antes da integracao | Repositorio e base/head efetivos, todos os commits e arquivos, diff sem trabalho estranho, documentos/decisoes vinculados, checks e revisoes exigidos no head atual. Nova base/head ou resolucao de conflito invalida a prova atingida. |
 | Integracao | Estado integrado e SHA/intervalo resultante reais, inclusive squash/rebase conforme politica autorizada; conferir conteudo e validacao do resultado. Fechada sem merge nao e integrada. |
-| Publicacao, quando no alcance | Revisao/artefato aplicado, banco e versao ativa no ambiente exigido; conservar prova e recuperacao. Merge/push nao substituem essa verificacao. |
+| Publicacao, quando no alcance | Revisao/artefato aplicado, banco e versao ativa no ambiente exigido; fiscalizacao dos dados antes de promover e depois de publicar, antes de liberar uso; conservar prova e recuperacao. Merge/push nao substituem essa verificacao. |
 
 Encerrar a ficha somente no **ultimo marco exigido pelo alcance autorizado**. Se termina em salvar no remoto, basta o push conferido; se exige integracao ou publicacao, esses marcos tambem precisam de prova. Enquanto faltar, preservar a mesma ficha com a etapa em `O que falta`, sem novo estado global, sem reexecutar commit pronto e sem declarar entregue. Nao acrescentar deploy a um pedido que termina em PR. Autorizacao ja valida continua valida; esta tabela nao cria permissao para escrita externa.
 

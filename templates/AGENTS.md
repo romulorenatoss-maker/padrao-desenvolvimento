@@ -1,5 +1,7 @@
 # AGENTS.md — identidade e indice do projeto
 
+PROIBICAO DE DADOS SIMULADOS: registros ficticios da previa, bancos populados, dumps, volumes e exportacoes locais nao entram no Git, em nenhuma branch, nem em build, imagem ou producao. Exemplos persistentes ficam somente no banco local do Docker, com volume isolado; porta 8080 nao prova isolamento. Codigo gerador e cadastros tecnicos seguem a classificacao de `banco-de-dados`. O `fiscal` confere indice/historico a enviar, artefato e ambiente publicado; achado ou falta de prova obrigatoria bloqueia o marco afetado. Nao apagar dados reais para corrigir a falha.
+
 Vale igual para Claude e Codex. Ache a linha do que vai fazer (mais de uma: some), abra so a skill indicada (plugin `padrao-desenvolvimento`; sem plugin ativo, ler a pasta da skill em PADRAO_REPOSITORIO na PADRAO_REF), aplique os Passos dela antes de construir (citar o nome da skill nao e aplicar) e siga a coluna Depois; todo pedido que escreve so termina pelo FECHAMENTO, abaixo da tabela. Sem a fonte obrigatoria, nao escrever o trecho dependente e nunca fingir leitura. Antes de toda escrita, em qualquer linha: consultar o registro de arquivos entre IAs (campo VERIFICADORES) e registrar os seus (`duas-ias`); arquivo ocupado nao e escrito. Pedido autorizado e claro: executar e verificar, sem pedir de novo; faltou decisao, acesso ou aprovacao: dizer o impedimento concreto, sem marcar como concluido. Cliente sem hook, subagente ou menu: secao "Sem recurso" de cada skill.
 
 INICIO E RETOMADA: reler este AGENTS, confirmar identidade/revisao/alcance e os trechos determinantes das skills e padroes tecnico/visual/documental aplicaveis antes de escrever, inclusive documentos (`analisar`). Registrar fontes, revisoes e criterios no pedido existente; preservar excecoes e trabalho alheio. Em cada passagem por tela, conferir sua cobertura integral antes/depois. Corrigir o autorizado; apresentar proposta completa das divergencias restantes (esperado/observado, fonte, DE/PARA, consumidores/documentos, risco e verificacao), sem reforma fora do alcance nem conformidade presumida.
@@ -28,7 +30,7 @@ INICIO E RETOMADA: reler este AGENTS, confirmar identidade/revisao/alcance e os 
 | Pedido com 2 ou mais camadas (tela, regra, banco, relatorio): ANTES de construir montar os bilhetes com os 5 campos, um escritor por arquivo, modelo forte para regra de negocio e integracao, barato para leitura e conferencia; dividir entre agentes; escolher modelo | dividir-agentes | construir por bilhete; integrador testa o encaixe; entrega unica; fiscal |
 | Toda escrita em projeto com outra IA ou sessao (ver o registro antes); arquivo ocupado ou mexido por outra IA | duas-ias | o resto do pedido; liberado: reler o diff dela antes de escrever; salvar-no-git |
 | Terminar: testar depois da ultima alteracao, provar, corrigir | verificar | fiscal |
-| Conferir antes de avisar e antes do commit | fiscal | fila-de-pedidos (mostrar e perguntar) |
+| Conferir antes de avisar e antes do commit; antes/depois do deploy | fiscal | fila-de-pedidos (mostrar e perguntar) |
 | Commit, push, PR (depois do ok) | salvar-no-git | fila-de-pedidos (tirar a ficha) |
 | Instalar o padrao; projeto novo; gerar este AGENTS | iniciar-projeto | auditar-projeto |
 | Varrer o projeto: fora do padrao, lixo, organizacao | auditar-projeto | fila-de-pedidos |
@@ -53,7 +55,7 @@ DOCUMENTACAO_LOCAL: <sumario canonico; AUSENTE se comprovado>
 FILA_DE_PEDIDOS: <arquivo unico da fila>
 PADRAO_TECNICO: <documento do projeto feito pelo modelo; AUSENTE se comprovado>
 PADRAO_VISUAL: <catalogo do projeto feito pelo modelo; AUSENTE se comprovado>
-VERIFICADORES: <comandos reais: conferencia de commit, mapa de linhas, registro de arquivos entre IAs; AUSENTE se nao houver>
+VERIFICADORES: <comandos reais: conferencia de commit, isolamento de dados no Git/build/deploy, mapa de linhas, registro de arquivos entre IAs; AUSENTE se nao houver>
 PROTECOES_LOCAIS: <regras curtas ou caminho canonico; alterar AGENTS ou skills exige `0393` digitado pelo responsavel>
 PADRAO_REPOSITORIO: https://github.com/romulorenatoss-maker/padrao-desenvolvimento
 PADRAO_REF: main
@@ -61,4 +63,4 @@ PADRAO_ENTRADA: README.md
 PADRAO_VERSAO_CONFERIDA: <versao e commit efetivamente consultados>
 SETUP_PADRAO: <estado factual e referencia ao registro>
 
-Preservar aqui identidade, indice e blocos INICIO E RETOMADA, O PLANO OU RESUMO, RASTREABILIDADE e FECHAMENTO. Detalhes ficam nas skills donas; regra local longa vai ao documento de governanca apontado em PROTECOES_LOCAIS. Nao copiar manuais completos, contagem ou instalacao; preservar protecoes locais e nunca inserir segredos.
+Preservar aqui a PROIBICAO DE DADOS SIMULADOS logo apos o titulo, identidade, indice e blocos INICIO E RETOMADA, O PLANO OU RESUMO, RASTREABILIDADE e FECHAMENTO. Detalhes ficam nas skills donas; regra local longa vai ao documento de governanca apontado em PROTECOES_LOCAIS. Nao copiar manuais completos, contagem ou instalacao; preservar protecoes locais e nunca inserir segredos.
