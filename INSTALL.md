@@ -59,6 +59,10 @@ A sessao deve comprovar a redescoberta. Se nao suportar recarga, reiniciar/abrir
 
 No Codex e em qualquer cliente sem hook, subagente ou menu de opcoes, vale a secao "Sem recurso" de cada skill.
 
+## Adoção do roteiro
+
+Ao comparar o [modelo](templates/AGENTS.md) com a entrada local, preservar a entrevista e o bloco “Roteiro do pedido ao atendimento”. Seguir as proteções da migração. Após recarregar, ensaiar os [caminhos por pedido](skills/analisar/references/detalhes.md#roteiro-do-pedido-ao-atendimento) com uma consulta, uma alteração e um rascunho, sem publicar ou enviar. Confirmar que a alteração ainda percorre as nove validações técnicas. O pacote não ativa canais, cobranças ou atendimento contínuo.
+
 ## Migracao 2.0.0
 
 O AGENTS do projeto passa a ser identidade mais indice: a tabela "Vai fazer, Abra a skill, Depois" do [modelo](templates/AGENTS.md) e copiada inteira e a primeira linha manda toda mensagem do responsavel para a fila. Fila e aceite, pecas e tipos de tela, medicao e mapa visual da tela, prototipo local, fiscal, Git, concorrencia entre IAs, delegacao entre agentes, molde de modulo, banco, mapa de linhas, regra leve e offline ganharam skill propria; o de/para completo esta no [README.md](README.md), bloco "Migracao 2.0.0". Nomes antigos continuam existindo com o assunto titular; nao usar ancora de skill antiga como comando.

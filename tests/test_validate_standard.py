@@ -65,6 +65,28 @@ class DistributionTests(unittest.TestCase):
             ("skills/fiscal/SKILL.md", "nove etapas", "outras etapas", "encaminhamento para as nove etapas"),
         ])
 
+    def test_roteiro_obrigatorio_na_entrada_e_na_instalacao(self):
+        self.assert_reports([
+            (path, "2. Mapear e pesquisar.", "2. Ignorar mapa.", "entrada do roteiro incompleta")
+            for path in ("AGENTS.md", "templates/AGENTS.md")
+        ] + [
+            (path, "Roteiro do pedido ao atendimento, RASTREABILIDADE", "RASTREABILIDADE",
+             "preservar roteiro na instalacao")
+            for path in ("templates/AGENTS.md", "skills/iniciar-projeto/SKILL.md",
+                         "skills/iniciar-projeto/references/detalhes.md")
+        ])
+
+    def test_roteiro_nao_substitui_validacao_nem_encerra_no_primeiro_ok(self):
+        guia = "skills/analisar/references/detalhes.md"
+        self.assert_reports([
+            (guia, "| 6. Construir e provar", "| 7. Construir e provar", "roteiro sem nove passos"),
+            (guia, "### Operações externas e retorno", "### Outro", "roteiro incompleto"),
+            (guia, "### Relação com as nove etapas técnicas", "### Outro", "roteiro incompleto"),
+            ("templates/AGENTS.md", "nove etapas de validação", "outras provas", "entrada do roteiro incompleta"),
+            ("skills/fila-de-pedidos/references/detalhes.md", "Aprovado o resumo antes de editar | ABERTO",
+             "Aprovado o resumo antes de editar | Encerrados", "ciclo da entrada ao encerramento incompleto"),
+        ])
+
     def test_distribution_passes(self):
         self.assertEqual(validate(self.root), [])
 

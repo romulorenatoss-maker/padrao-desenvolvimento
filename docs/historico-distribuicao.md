@@ -2,6 +2,18 @@
 
 [Entrada vigente](../README.md). Registro historico, nao executar como instrucao atual. Para atualizar, seguir a versao vigente e aplicar apenas os recortes ainda pertinentes.
 
+## Entrega 2.6.0
+
+**Decisão e alcance.** [Pedido #96](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues/96). Roteiro de trabalho aprovado para o pacote central e publicação autorizada pelo responsável. SEM_DNA_FUNCIONAL por tratar do método e do auxiliar local, sem mudanças em produtos ou canais de atendimento.
+
+**QUEM e COMMITS.** Assistente ChatGPT principal com revisão independente de leitura. Base fb48bed547ad10e9c0b09b2c47408a598698dc6d. A PR vinculada ao pedido registra o diff, os controles e a revisão integrada.
+
+**FEZ.** O [roteiro do pedido ao atendimento](../skills/analisar/references/detalhes.md#roteiro-do-pedido-ao-atendimento) distingue o que executar e como comprovar cada resultado. O AGENTS central e o modelo apontam para a mesma fonte. A fila mantém os cinco estados, a entrevista de até cinco perguntas e o histórico da entrada ao encerramento. Preservados o mapa de ações, as nove etapas técnicas, o paralelismo, os oito blocos do fiscal e os aceites. O comando local `roteiro` organiza objetivos, sem operar canais ou liberar autorizações.
+
+**CONFERIU e FALTA.** Ver na PR resultados de estrutura, testes, cenários, fiscalização e integração. Para adotar em um projeto, seguir [INSTALL](../INSTALL.md), conferir versão ativa e comparar o modelo com o AGENTS local. Preservar a entrevista, inserir o bloco do roteiro e distinguir o fechamento técnico de entregas sem edição. Manter os pedidos em andamento, respostas, aprovações válidas e regras locais. A atualização de um arquivo protegido exige a autorização correspondente. Ensaiar os caminhos de consulta, construção e conteúdo sem disparar ações reais. A publicação não comprova recarga de clientes nem habilita serviços externos.
+
+**DESFAZER.** Em novo lote versionado e autorizado, reverter somente as alterações da PR e repetir as verificações centrais. Conservar fichas, histórico de decisões, dados e proteções locais.
+
 ## Entrega 2.5.0
 
 **Decisão e alcance.** [Pedido #94](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues/94). O responsável autorizou atualizar e publicar o método central, com instrução de entrada explícita. SEM_DNA_FUNCIONAL por ser uma mudança do pacote, sem edição de aplicações.
