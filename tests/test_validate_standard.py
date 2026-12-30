@@ -56,6 +56,15 @@ class DistributionTests(unittest.TestCase):
                 finally:
                     path.write_text(original, encoding="utf-8")
 
+    def test_nine_steps_and_parallel_checks_must_remain_connected(self):
+        self.assert_reports([
+            ("skills/verificar/SKILL.md", "5. **Validar", "4. **Validar", "nove etapas em ordem"),
+            ("skills/verificar/references/detalhes.md", "| 8. Regressão", "| 7. Regressão",
+             "nove etapas em ordem"),
+            ("skills/verificar/SKILL.md", "em paralelo", "em serie", "regra operacional ausente"),
+            ("skills/fiscal/SKILL.md", "nove etapas", "outras etapas", "encaminhamento para as nove etapas"),
+        ])
+
     def test_distribution_passes(self):
         self.assertEqual(validate(self.root), [])
 

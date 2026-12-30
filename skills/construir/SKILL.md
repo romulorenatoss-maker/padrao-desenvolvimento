@@ -5,7 +5,7 @@ description: "Use quando for implementar, corrigir defeito, ligar tela a regra e
 
 # Construir
 
-Implementar, corrigir defeito e remover codigo de ponta a ponta, no menor lote.
+Seguir `verificar` desde a analise. Construir codigo e testes automaticos juntos.
 
 ## Quando usar
 - "faz", "implementa", "liga essa tela"
@@ -26,7 +26,7 @@ Nao e aqui: guardar ou encerrar pedido -> `fila-de-pedidos`; commit, push, PR ->
 9. [references/detalhes.md](references/detalhes.md) — redacao completa: limpeza, rastreio, reconstrucao fiel, ciclo de correcao e conexoes.
 
 ## Passos
-1. **Lote.** Definir o menor lote coerente que cumpre o pedido inteiro. Nao misturar refatoracao conveniente; nao abrir auditoria global para defeito local; nao reverter trabalho alheio.
+1. **Lote.** Definir o menor lote coerente para o pedido inteiro. Nao misturar refatoracao conveniente; nao abrir auditoria global para defeito local; nao reverter trabalho alheio.
 2. **Reutilizar antes de criar.** Procurar componente, validacao, contrato e controle de acesso ja existentes e usar o do dono. Nada de CRUD completo, dashboard, configuracao, exportar ou abstracao "para o futuro". Arquivo novo so com responsabilidade nova, consumidor real e o gate de `analisar`.
 3. **Capacidade vertical completa.** Entrada/navegacao -> tela/acao -> contrato -> regra/autorizacao -> persistencia -> resposta -> estado e consumidores -> teste e documentacao. Sao responsabilidades, nao camadas: nao criar arquivo vazio para cada seta. Elo obrigatorio faltando = entrega PARCIAL com a pendencia nomeada, nunca "concluido".
 4. **Classificar cada acao:** LOCAL (fechar modal, trocar aba: sem API), NAVEGACAO, CONSULTA ou MUTACAO. Frontend apresenta, servidor decide, banco protege: nunca confiar em campo do cliente para empresa, permissao, preco, saldo, estoque ou propriedade. Sucesso so apos a confirmacao oficial; falha de rede com resultado incerto: reconciliar antes de repetir mutacao critica.
@@ -72,7 +72,7 @@ Nada em arquivo de plano, nota paralela ou memoria. Caminhos sao do projeto; a f
 [maquina*] = verificador declarado pelo projeto (ex.: `node scripts/documentacao/lote.js conferir`); sem ele, e leitura. Lista completa em `fiscal`.
 
 ## Sem recurso
-- **Sem hook ou verificador:** rodar a mao o comando que o projeto declara; nao havendo, buscar por nome, caminho, rota e identificacao do item removido em todo o repositorio e dizer no aviso final "conferido por leitura".
+- **Sem hook:** rodar o comando declarado. Sem busca automatica de remocao, buscar nome, caminho, rota e ID em todo o repositorio e declarar "conferido por leitura". Manter os testes de `verificar`.
 - **Sem subagente:** a mesma IA faz a conferencia em passada separada, depois de terminar a escrita, e o aviso final diz "sem fiscal separado".
 - **Sem menu de opcoes:** escrever a pergunta com as opcoes numeradas (1, 2, 3 e "Outra: descreva") e aguardar o numero.
 - **Sem ambiente para executar:** nao afirmar que funciona; entregar como PARCIAL dizendo o que nao foi exercitado.

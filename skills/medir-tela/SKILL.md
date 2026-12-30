@@ -18,7 +18,7 @@ description: "Use quando alterar qualquer ponto de uma tela que ja existe (campo
 
 ## Passos
 1. Gatilho: pedido que muda um ponto de tela existente. No mesmo turno, abrir a tela no ambiente local e medir a TELA INTEIRA, peca por peca, contra o catalogo, em desktop e em largura de celular.
-2. Fazer o ponto pedido com a peca do catalogo; o alcance da escrita e o pedido. Nunca copiar CSS/markup de outra tela nem dar cor, fonte ou espacamento proprios a peca que ja tem padrao. Peca igual repetida na tela (dois botoes Salvar) e o mesmo ponto: pergunta-se o alcance, nao qual.
+2. Fazer o ponto pedido com a peca do catalogo; o alcance da escrita e o pedido. Nunca copiar CSS/markup de outra tela nem dar cor, fonte ou espacamento proprios a peca que ja tem padrao. Verificar a [utilidade e equivalencia](../especificar/references/detalhes.md#utilidade-e-equivalencia-das-acoes) antes e depois, inclusive em menus. Para pecas com a mesma funcao perguntar so o alcance ainda indefinido. Rotulo igual pode ter alvo ou efeito diferente.
 3. Entregar a lista curta do que esta fora do padrao e perguntar (abaixo); N = pecas fora do catalogo contadas pela propria IA na tela aberta. A pergunta de aceite do pedido (`fila-de-pedidos`) vem antes desta.
 4. "Padronizar a tela inteira" abre ficha nova na fila, com aceite proprio. "Manter por enquanto" vira ficha parada por modulo, oferecida de novo ao passar pela tela.
 5. Atualizar o mapa visual da tela no documento dono: grupos e presenca, contrato visual, selecao, fonte usada, conformidade e evidencia.

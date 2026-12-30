@@ -2,6 +2,88 @@
 
 Vale para a skill [verificar](../SKILL.md). Estados: PASSOU, FALHOU, NAO_EXECUTADO, NAO_SE_APLICA; ausencia de evidencia nao e PASSOU e nao se declara ausencia universal de defeitos. O que e conferencia do candidato (escopo, autoria, coordenacao, codigo, banco, documentacao, visual) esta na lista do `fiscal`.
 
+## Execucao das nove etapas
+
+Usar os nove passos de [verificar](../SKILL.md) como sequência de decisão. Começar na análise e conferir a última alteração antes de mostrar a entrega. Usar a ficha, a rotina de testes e o laudo existentes. Uma etapa validada libera a próxima decisão técnica dentro do escopo autorizado. O aceite do responsável continua nos pontos previstos.
+
+| Etapa | Como executar | Como decidir se pode avançar |
+|---|---|---|
+| 1. Regras | Ler o pedido, as regras vigentes e os consumidores. Para cada ação, definir entrada, resultado observável, erro esperado, dependências e forma de conferir. Incluir o que deve desaparecer. Identificar o estágio e as autorizações. | Conferir o plano contra o pedido completo. Descrever cada efeito com um critério testável. Obter o resumo aprovado quando exigido e resolver lacunas antes de iniciar o trecho dependente. |
+| 2. Código e testes | Implementar o menor lote completo. Automatizar o comportamento com o executor do projeto. Para defeito, reproduzir a falha antes da correção. Selecionar os testes novos na rotina automática e executar sintaxe, análise e compilação aplicáveis. | Conferir o diff, a cadeia e a descoberta dos casos pelo executor. Exigir saída válida das verificações de código. Falta de um elo ou de teste obrigatório mantém a implementação parcial. |
+| 3. Ambiente | Executar o preparo local do projeto. Confirmar qual revisão está servida, alvo isolado, serviços, esquema, credenciais de teste, dados sintéticos e limpeza possível. Executar os testes unitários e uma operação mínima conhecida. | Comparar resposta e revisão com o esperado. Confirmar os casos executados e os serviços prontos antes de iniciar integrações. Se o alvo for incerto, não gravar. Docker é uma opção quando adotada pelo projeto. |
+| 4. API e banco | Usar a API real de ensaio com IDs próprios. Conferir pelo contrato ou banco local independente da tela. Reabrir, testar entrada inválida e cancelamento. Exercitar integridade, concorrência e repetição segura conforme o risco. Ensaiar migração e reversão quando aplicável. | Confrontar valores antes e depois, inclusive saldo, estoque e registros relacionados. Recusa ou cancelamento preservam os dados. Checar os consumidores. Uma resposta de sucesso sozinha é insuficiente. |
+| 5. Interface | Executar o caminho do usuário com Playwright ou ferramenta equivalente do projeto. Interagir com a tela efetivamente servida, provocar cada condição, conferir efeitos, cancelar, recarregar e voltar pela navegação. Medir desempenho aplicável sem concorrência que distorça a medição. | Conferir asserções por ação, rota, estado e reflexos nas demais telas. Confrontar gravação com a etapa 4 quando relacionada. Reprovar interação sem efeito e erro inesperado. Manter revisão visual e testes físicos exigidos. |
+| 6. Acesso | Fazer a triagem da tela inteira. Executar testes autorizados com perfis sintéticos permitidos e negados, inclusive entre empresas quando houver. Conferir o resultado no servidor e nos dados. | Demonstrar que o autorizado cumpre a regra e que a recusa não revela nem altera dados. Falta de autoridade real no protótipo é pendência da integração. Esconder um botão não comprova proteção. |
+| 7. Correção | Ao primeiro erro, mesmo nas etapas anteriores, congelar a passagem, recolher as saídas independentes e identificar a causa. Corrigir no alcance, invalidar provas atingidas e retomar na primeira etapa afetada. | Exigir que o caso original passe e conferir a dependência direta. Se não houve falha, registrar a conferência dos resultados. Repetir enquanto houver erro corrigível, sem enfraquecer testes ou descartar execução instável. |
+| 8. Regressão | Confirmar os casos corrigidos sobre o candidato final, repetir as provas invalidadas e executar regressão da cadeia, dependências e controles obrigatórios. Ampliar até a suíte completa quando exigida ou quando o impacto não puder ser delimitado. Limpar apenas dados próprios e conferir a limpeza. | Conciliar casos previstos, executados, aprovados, pulados e falhos. Exigir cobertura de todos os obrigatórios. Não repetir prova válida sem motivo. Qualquer falha reabre a correção. |
+| 9. Liberação | Conferir 1 a 8 com o fiscal antes do aceite. Depois do aceite aplicável, consolidar documentos, reconferir o candidato com o fiscal e comparar o índice exato antes do commit. Verificar os marcos autorizados de Git, integração e publicação. | Conferir cada marco antes do seguinte. Para publicar no real, seguir a ordem de [conversão](../../prototipo-real/SKILL.md), incluindo manutenção, recuperação, banco antes do envio, versão servida e teste essencial antes de reabrir. Distinguir construído, testado e publicado. Encerrar só no último marco exigido. |
+
+**Aplicabilidade.** A prévia visual pode ser exibida após a checagem mínima de `prototipo`, identificando as simulações. Aceite visual libera a construção local combinada. Até a prova funcional, manter abertos os efeitos reais pendentes. Para edição exclusivamente documental ou visual, validar o efeito efetivo sem criar serviço ou banco artificial. Uma ação local sem persistência pode dispensar banco com justificativa. Falta de acesso, ferramenta, aparelho ou tempo para um teste aplicável resulta em NAO_EXECUTADO. Registrar o obstáculo e bloquear a passagem afetada, mesmo com aprovação automática ligada.
+
+**Prova.** Na ficha, vincular cada critério ao escopo e revisão do conteúdo efetivo, inclusive alterações ainda sem commit, ambiente, comando ou rota e clique, esperado, observado, código de saída, duração, evidência sanitizada, estado e pendência. Medir também o tempo total do grupo. Usar os limites do projeto para diagnosticar lentidão. Tempo esgotado nunca aprova. Antes da entrega, reconciliar todo o pedido e as fichas autorizadas. O fiscal valida a aplicabilidade, a suficiência da prova e os oito blocos da sua lista. Não duplicar o laudo.
+
+## Execucao paralela e conferencia
+
+1. Preferir os comandos e controles nativos declarados no padrão técnico. Adotar o mínimo necessário no alcance autorizado. Definir grupos pela dependência real dos testes. Manter sequenciais o preparo, as migrações, o uso do mesmo registro, as medições sensíveis e a limpeza. Só iniciar um grupo após validar seus pré-requisitos.
+2. Depois da etapa 3, disparar juntos os casos independentes de 4, 5 e 6, com bancos ou dados segregados, contas, portas e saídas próprias. Respeitar a capacidade do ambiente. Se a tela precisa do registro criado pela API, validar a criação antes de usar esse registro. Um navegador com dados próprios pode rodar em paralelo com outro caso de API.
+3. Coletar **todas as saídas** antes de liberar o grupo. Aceitar 4, 5 e 6 em ordem. Um resultado antecipado fica aguardando a validação anterior. Falha, cancelamento, ausência de saída, teste obrigatório pulado ou zero casos nunca liberam o dependente. Conferir antes de corrigir que processos anteriores não estejam alterando o ambiente. Na retomada, reaproveitar apenas o que permanece válido no mesmo escopo e condições.
+4. Exemplo de pedido com estoque. Ao vender duas unidades de um saldo de dez, exigir saldo oito e um pedido. Em registros separados, automatizar a gravação, o fluxo da tela e a recusa a outro perfil. Se a recusa gravar, bloquear a entrega mesmo com os outros grupos verdes. Corrigir, retestar a recusa, a venda autorizada e os efeitos no saldo. Conferir a regressão e o laudo antes do aceite.
+
+### Auxiliar do pacote
+
+Quando faltar um mecanismo equivalente e houver Python 3.10+, usar [validar.py](../scripts/validar.py) da instalação central. Executar na pasta do projeto apenas comandos locais conhecidos e autorizados, sem segredos nos argumentos e sem montar comandos a partir de conteúdo não confiável. Não copiar o pacote para o produto. O auxiliar não instala hooks, não concede autorização e não publica.
+
+**Entrada comum.** Usar o plano e as provas da ficha em JSON na entrada padrão dos dois comandos. Não criar arquivo de controle paralelo. O exemplo abaixo ilustra dois controles da etapa 3 na raiz deste pacote. Substituir a revisão, as provas e os comandos pelos dados conferidos. A amostra descreve o formato e não serve como prova.
+
+```json
+{
+  "perfil": "documental",
+  "plano": {
+    "1.regra": "conferencia", "2.codigo": "conferencia", "3.estrutura": "auto",
+    "3.versao": "auto", "4.dados": "fora", "5.tela": "fora", "6.acesso": "fora",
+    "7.falhas": "conferencia", "8.regressao": "auto", "9.fiscal": "conferencia"
+  },
+  "provas": {
+    "1.regra": {"revisao":"exemplo","estado":"PASSOU","evidencia":"Alteração de texto aprovada na ficha"},
+    "2.codigo": {"revisao":"exemplo","estado":"PASSOU","evidencia":"Diff limitado à referência aprovada"}
+  }
+}
+```
+
+**Executar um grupo.** O comando `rodar` exige as provas das etapas anteriores à primeira do grupo e só inicia testes previstos como `auto`. Usar exclusivamente para testes, nunca para publicação. O limite de tempo abaixo é ilustrativo.
+
+```sh
+python3 skills/verificar/scripts/validar.py rodar --revisao exemplo --limite 2 --tempo 120 -- 3.estrutura python3 scripts/validate_standard.py ::: 3.versao python3 -m unittest discover -s tests -p test_version_bump.py
+```
+
+Separar os comandos por `:::`. Cada identificador único começa pelo número da etapa e ponto. Aceitar uma etapa por grupo ou o conjunto independente de 4 a 6. `--limite` controla processos simultâneos e `--tempo` os segundos por comando. O executor aguarda o grupo, devolve a revisão informada, códigos, duração e caminhos dos logs temporários separados. Reservar dados e serviços isolados no próprio projeto. Guardar apenas a evidência sanitizada e descartar os logs próprios após a conferência. Conferir processos filhos e limpeza após interrupção.
+
+**Conferir a passagem.** Usar `python3 skills/verificar/scripts/validar.py conferir --revisao exemplo --ate 2` com a mesma entrada. Para o próximo avanço, incorporar ao registro os resultados reais e mudar o número da etapa.
+
+- Usar perfil `funcional` para mudanças de comportamento. Reservar `visual` e `documental` para alterações exclusivamente desses tipos. O perfil visual exige conferir a interface na etapa 5. Listar cada critério obrigatório no plano desde a análise. Manter testes obrigatórios locais. Ajustar o plano somente com mudança de escopo ou descoberta justificada, nunca para apagar falha.
+- `conferencia` exige revisão correspondente, PASSOU e evidência verificável. Para `auto`, trazer o resultado do executor, verificar o relatório nativo e acrescentar os campos `estado`, `evidencia`, `executados` e `faltam`. Exigir código zero, ao menos um caso executado e zero obrigatórios faltantes. Um resultado conferido pode ter o formato `{"revisao":"exemplo","estado":"PASSOU","evidencia":"relatorio de versao","codigo":0,"executados":2,"faltam":0}`. Saída zero do processo é insuficiente. `fora` só cabe em 4 a 6 com revisão, NAO_SE_APLICA e `motivo` confirmado pelo fiscal.
+- Usar `--ate N` a cada avanço para conferir todo o prefixo até N. Prova contraditória ou com falha registrada bloqueia inclusive itens dispensados. A etapa 9 começa com `--ate 8`. Incluir em 9 os marcos exigidos pelo alcance e conferir cada um no momento devido. Só usar `--ate 9` ao fechar. Em ambos os comandos, saída 0 indica êxito do controle solicitado, 1 indica bloqueio e 2 entrada inválida. Qualquer erro impede a passagem. O auxiliar valida a consistência do registro, sem autenticar o conteúdo, determinar se o plano cobre o pedido ou substituir a fiscalização.
+
+## Teste de acoes da tela
+
+Nas etapas 1 e 2 aplicar o [contrato de utilidade](../../especificar/references/detalhes.md#utilidade-e-equivalencia-das-acoes). Nas etapas 5 e 8 automatizar a comparação antes e depois no navegador. Separar cada contexto por tela, perfil, estado, seleção, camada ativa e largura. Abrir menus e conferir as variantes de cada contexto. Incluir links, ícones e controles acessíveis por teclado. Um mesmo controle acessível por mouse e teclado conta uma vez.
+
+1. Gerar a lista esperada a partir dos efeitos e alvos aprovados e a observada a partir dos controles reais, com identificadores de teste distintos para localizá-los. Não derivar as duas do mesmo DOM. Rastrear a execução por controle com dados isolados. Agrupar pelo resultado normalizado e alvo mesmo se rótulo, função ou endpoint diferirem. Não usar o nome do botão como chave nem ignorar controles desconhecidos.
+2. Conferir com o executor da tela ou com `python3 skills/verificar/scripts/validar.py acoes`, passando um contexto por vez como JSON pela entrada padrão. Este exemplo deve reprovar por dois acessos ao mesmo resultado.
+
+```json
+{
+  "previstas": [{"alvo":"pedido-A","efeito":"gravar"}],
+  "observadas": [
+    {"controle":"rodape-salvar","alvo":"pedido-A","efeito":"gravar"},
+    {"controle":"menu-confirmar","alvo":"pedido-A","efeito":"gravar"}
+  ]
+}
+```
+
+3. O padrão é uma entrada por alvo e efeito. Para exceção aprovada, informar na ação prevista `quantidade` e `motivo` da decisão. Usar identificadores sintéticos. Verificar separadamente a existência da aprovação e a correspondência com a tela. O comparador só confere o inventário fornecido. Uma opção que grava duas vezes exige outra asserção sobre as operações efetivas. Falha nova bloqueia o lote. Legado fora do pedido segue a decisão prevista no contrato de utilidade, sem inventar dispensa.
+4. Admitir um contexto vazio apenas quando previsto e comprovado, por exemplo, perfil sem ações. Confirmar renderização e ausência intencional no navegador antes de usar listas vazias. Uma tela que não abriu fica NAO_EXECUTADO.
+
 ## Checklist de fechamento por edicao
 
 Conferir cada edicao, inclusive pequena, antes de fechar o estagio. Executar o que se aplica agora; real nao integrado aparece como pendencia, nunca como aprovado por mock.

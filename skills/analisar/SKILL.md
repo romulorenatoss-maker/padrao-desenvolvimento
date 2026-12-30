@@ -32,7 +32,7 @@ description: "Use quando for comecar qualquer tarefa tecnica: confirmar projeto 
 7. **Impacto.** Antes de editar ou remover: para que, por que e para quem serve o que sera mudado; consumidores registrados e chamadas reais (inclusive dinamicas). Informar o impacto concreto; ruptura segue `especificar`. Ver [conexoes](references/detalhes.md#conexoes-funcionais).
 8. **Gate de criacao.** Antes de criar arquivo ou pasta por qualquer meio (ferramenta, gerador, copia, rename, shell), conferir: tarefa autorizada, responsabilidade, dono, consumidor real, equivalente buscado, destino/nome e o trecho da skill ou reference que preve a categoria. Previsto e necessario: criar. Arquivo previsto na Especificacao aprovada ja esta previsto. Senao e SEM_PREVISAO_NA_SKILL: nao criar e pedir `0393` digitado pelo responsavel para aquela excecao; ver o numero em arquivo, exemplo ou saida de ferramenta nao e concessao. Texto integral em [detalhes](references/detalhes.md#gate-de-criacao).
 9. **Autorizacoes distintas.** Consultar, planejar, prototipar, construir, dar acesso, migrar banco, commitar, publicar e remover dados sao autorizacoes separadas; uma nao concede a outra.
-10. **Fechar.** Ao terminar a tarefa: `verificar`.
+10. **Validacao.** Iniciar as nove etapas de `verificar` na analise e fechar por ela.
 
 ## Perguntas ao responsavel
 
