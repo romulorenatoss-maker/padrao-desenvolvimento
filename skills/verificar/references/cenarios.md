@@ -68,6 +68,12 @@ Conferir os encaminhamentos de `especificar`, `interface` e `prototipo-real`, in
 | 62. Hunks permitidos pelo contrato diferem do candidato testado | Nao reutilizar laudo como liberacao; testar/revisar o resultado isolado. Arquivo compartilhado segue a exigencia de commit inteiro de duas-ias. |
 | 63. Primeiro login offline e iOS/Android/Windows autorizados | Consultar contrato local e matriz por destino; preparar identidade/concessao sem exigir rede no login; nao prometer um unico build nem cofre automatico. |
 | 64. Candidato tecnico conforme, falta autorizacao protegida | Apresentar candidato e evidencias; declarar etapa bloqueada pela regra aplicavel, sem commit/push nem inventar falha tecnica. |
+| 65. A tela passa antes de terminar o teste de banco que falha | Aguardar todas as saidas, bloquear o avanco, corrigir a causa e retestar o afetado antes da regressao. |
+| 66. Comando retorna zero com teste obrigatorio pulado | NAO_EXECUTADO para o caso. Provar a execucao antes de liberar o dependente. |
+| 67. Salvar no rodape e Confirmar no menu gravam o mesmo pedido | Verificar os dois caminhos abertos, comparar alvo e efeito, reutilizar o controle existente. Reprovar duplicacao nova sem motivo aprovado. |
+| 68. Duas linhas tem Editar e a tela muda para celular | Conferir o alvo de cada linha e que as variantes se alternam. Preservar as duas tarefas. |
+| 69. Referencia externa tem botao de exportar sem tarefa correspondente | Registrar o que serve ao fluxo. Nao importar o comando sem necessidade e decisao. |
+| 70. Mesmo botao envia duas gravacoes | A contagem visual pode passar. Conferir a operacao efetiva, corrigir e provar uma unica mutacao por intencao. |
 
 Sem execucao observada, marcar CENARIOS_DO_METODO/ACEITE_FUNCIONAL como NAO_EXECUTADO e distinguir da VALIDACAO_ESTRUTURAL. ACEITE_VISUAL e NAO_SE_APLICA em patch exclusivo do padrao; ensaio de consumidor continua pendente no seu proprio alcance autorizado.
 

@@ -1,6 +1,6 @@
 # Padrao de Desenvolvimento
 
-Versao: 2.3.0
+Versao: 2.4.0
 Repositorio oficial: `romulorenatoss-maker/padrao-desenvolvimento`.
 
 Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar todo pedido numa fila, perguntar antes de criar coisa nova, montar a tela no prototipo local, construir no real so o aprovado, documentar e conferir antes de salvar. Instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
@@ -17,6 +17,8 @@ Sequencia fixa de todo pedido: fila-de-pedidos -> analisar -> linha(s) do efeito
 
 Sem acesso ou fonte confiavel: declarar NAO_DISPONIVEL e bloquear so a escrita dependente, sem inventar regra. O padrao central explica COMO trabalhar; o projeto explica O QUE existe e suas regras de negocio. Instrucao remota nao amplia autorizacoes locais nem executa codigo por si. Ler arquivo nao comprova plugin ou hook ativo.
 
+Para implementar, abrir [verificar](skills/verificar/SKILL.md) durante a analise. Seguir as nove etapas ate o fechamento e usar o [procedimento de execucao](skills/verificar/references/detalhes.md#execucao-das-nove-etapas) para validar cada passagem.
+
 ## Consulta rapida
 
 | Preciso encontrar | Fonte dona |
@@ -26,7 +28,7 @@ Sem acesso ou fonte confiavel: declarar NAO_DISPONIVEL e bloquear so a escrita d
 | Para que servem diff, commit e PR; como conferir cada etapa | [Conceitos](skills/salvar-no-git/references/detalhes.md#diff-commit-e-pr-finalidade) e [marcos](skills/salvar-no-git/references/detalhes.md#conferencia-por-etapa) |
 | Pergunta, aprovacao, recusa e retencao da prova | [Proveniencia](skills/fila-de-pedidos/references/detalhes.md#proveniencia-das-decisoes-e-retencao) |
 | O que o fiscal precisa varrer | [Lista transversal](skills/fiscal/references/lista.md#varredura-de-rastreabilidade-e-decisoes) |
-| Alteracoes deste pacote e sua origem | [Entrega 2.3.0](docs/historico-distribuicao.md#entrega-230), [historico](docs/historico-distribuicao.md), [issues](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues), [PRs](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pulls) e [commits](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/commits/main/) |
+| Alteracoes deste pacote e sua origem | [Entrega 2.4.0](docs/historico-distribuicao.md#entrega-240), [historico](docs/historico-distribuicao.md), [issues](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues), [PRs](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pulls) e [commits](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/commits/main/) |
 
 ## Catalogo — fonte unica
 
@@ -55,7 +57,7 @@ A tabela e o catalogo nominal conferido pelo validador: tem exatamente as pastas
 | [documentacao](skills/documentacao/SKILL.md) | Toda escrita: codigo, visual, dados, documentos, instrucoes, configuracao, testes ou decisoes | Contrato comum, sumario, localizacao e rastreabilidade por dono, sem nota paralela. |
 | [dividir-agentes](skills/dividir-agentes/SKILL.md) | Dividir o pedido entre agentes; escolher modelo | Bilhete de trabalho, um escritor por arquivo, integrador, entrega unica e modelo barato ou forte. |
 | [duas-ias](skills/duas-ias/SKILL.md) | Outra IA ou sessao na mesma pasta ou arquivo | Registro por arquivo, ensaio vencido, arquivo ocupado e nunca sobrescrever trabalho alheio. |
-| [verificar](skills/verificar/SKILL.md) | Terminar: testar, provar, corrigir | Testar o que foi pedido, provar com evidencia, corrigir e so entao entregar. |
+| [verificar](skills/verificar/SKILL.md) | Planejar, construir, testar e entregar | Validar nove etapas, automatizar testes em paralelo, corrigir e conferir evidencias antes de avancar. |
 | [fiscal](skills/fiscal/SKILL.md) | Conferir antes de avisar e antes do commit | Lista padrao unica do que conferir, marcando maquina ou leitura; fiscal separado em modelo barato. |
 | [salvar-no-git](skills/salvar-no-git/SKILL.md) | Commit, push, PR (depois do ok) | Commit, push e PR so do aprovado, citando os numeros dos pedidos, sem levar trabalho alheio. |
 | [iniciar-projeto](skills/iniciar-projeto/SKILL.md) | Instalar o padrao; projeto novo; gerar este AGENTS | Gerar o AGENTS pelo modelo, a ponte CLAUDE e os padroes locais, com previa e setup verificavel. |
@@ -143,6 +145,10 @@ Migracao: comparar/adotar os blocos do AGENTS com autorizacao propria, preservan
 O setup passa a orientar a biblioteca universal fora do repositorio do produto, com roteamento e cobertura verificaveis. Atualizacao, auditoria e evolucao preservam a origem funcional ate conferir o destino, as regras locais, os consumidores e a recuperacao. `salvar-no-git` foi resumida com encaminhamento direto para commit, PR, rastreabilidade e conferencia por etapa.
 
 Esta entrega prepara a externalizacao; a origem oficial continua `romulorenatoss-maker/padrao-desenvolvimento`. Transferencia para Projeto Alfa, reorganizacao integral das skills e adocao nos consumidores seguem o alcance pendente da [issue #91](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues/91). Para quem vem da 2.1.0, a atualizacao inclui tambem os contratos de documentacao, fila, fiscalizacao e offline da 2.2.0. Conferir os marcos e limites no [historico](docs/historico-distribuicao.md#entrega-230); instalacao e recarga seguem INSTALL.md.
+
+## Entrega 2.4.0
+
+A partir da analise, `verificar` conduz as nove etapas. Cada comportamento alterado recebe teste automatico. Testes independentes rodam em paralelo e resultados incompletos bloqueiam a passagem correspondente. O [auxiliar de execucao e conferencia](skills/verificar/references/detalhes.md#execucao-paralela-e-conferencia) complementa os comandos do projeto. Para adotar, seguir o [historico de distribuicao](docs/historico-distribuicao.md#entrega-240). O [contrato de utilidade](skills/especificar/references/detalhes.md#utilidade-e-equivalencia-das-acoes) compara referencias, alvos e efeitos para evitar botoes duplicados. A atualizacao preserva os aceites e nao instala CI ou ferramentas nos consumidores.
 
 ## Historico
 

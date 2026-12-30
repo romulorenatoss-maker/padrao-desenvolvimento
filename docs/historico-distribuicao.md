@@ -2,6 +2,18 @@
 
 [Entrada vigente](../README.md). Registro historico, nao executar como instrucao atual. Para atualizar, seguir a versao vigente e aplicar apenas os recortes ainda pertinentes.
 
+## Entrega 2.4.0
+
+**Decisão e alcance.** [Pedido #92](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues/92). Atualização e publicação do padrão central autorizadas pelo responsável na conversa protegida. SEM_DNA_FUNCIONAL por se tratar de método e ferramentas do pacote. Nenhum produto, dado de produção ou permissão foi alterado.
+
+**QUEM e COMMITS.** Assistente ChatGPT principal, com revisão auxiliar somente de leitura. Base fe0084474a7c0450ebfbc2c6d4c4fe73587b7cf8. Consultar a PR vinculada ao pedido para a revisão entregue, diff, controles remotos e integração.
+
+**FEZ.** A validação que se concentrava no fechamento passa a começar na análise. [Verificar](../skills/verificar/SKILL.md) define nove etapas, automação por comportamento, grupos independentes em paralelo, bloqueios e reteste por impacto. O [guia do executor](../skills/verificar/references/detalhes.md#execucao-paralela-e-conferencia) cobre os comandos nativos e o auxiliar opcional. O [contrato de utilidade](../skills/especificar/references/detalhes.md#utilidade-e-equivalencia-das-acoes) orienta a escolha de referências e compara ações pelo alvo e resultado. Os demais donos e modelos encaminham para essas regras. Permanecem a prévia, decisões locais, segurança, oito blocos do fiscal, segundo exame do candidato e marcos autorizados.
+
+**CONFERIU e FALTA.** Consultar resultados da validação estrutural, suíte, cenários do método, revisão e diff na PR. A adoção em clientes é separada. Atualizar e recarregar conforme [INSTALL](../INSTALL.md), identificar o perfil de testes real no documento técnico existente e validar uma passagem e uma recusa locais. Conferir o índice e os blocos protegidos antes de propor a migração. Não substituir AGENTS, instalar ferramentas, criar proteção remota ou aplicar mudanças de produto automaticamente. Sem prova de ativação, manter o estado pendente.
+
+**DESFAZER.** Em novo lote versionado, reverter apenas o delta identificado pela PR e repetir as verificações centrais. Preservar evidências, decisões e proteções dos consumidores.
+
 ## Entrega 2.3.0
 
 Preparacao da biblioteca externa Projeto Alfa: `iniciar-projeto` impede copiar skills universais para o consumidor; `atualizar-versao` preserva a origem funcional ate validar a nova; `auditar-projeto` inventaria skills locais; `evoluir-padrao` exige inventario e rollback. Referencia de setup explicita roteamento enxuto, cobertura verificavel e rastreabilidade por simbolo/intervalo/revisao, sem um documento por linha. `salvar-no-git` fica mais curta, preservando aprovacoes, autoria, protecao de arquivos compartilhados, guardas, SHA remoto e marcos de entrega. A correcao final recompõe a instrucao de hunks e a ponte de conferencia por etapa e mantem `iniciar-projeto` no teto de 80 linhas, sem enfraquecer validadores.

@@ -18,19 +18,19 @@ Nao usar: campo, botao, coluna de lista, texto ou correcao em tela existente (di
 ## Consulte antes
 1. Entrada da tarefa ja feita por `analisar`; ficha do pedido e pedidos da mesma tela: `fila-de-pedidos`.
 2. Documento dono da tela ou da regra (pelo sumario do projeto).
-3. Catalogo de tipos de tela do projeto (`tipos-de-tela`), com a tela de referencia mais parecida aberta no ambiente local.
+3. Catalogo (`tipos-de-tela`) e tela mais parecida aberta no ambiente local.
 4. [references/banco-de-perguntas.md](references/banco-de-perguntas.md): texto pronto das perguntas.
 5. `## Especificacao aprovada` do item: se outra IA ja gravou, nao perguntar de novo; conferir em `duas-ias` se ela ainda esta ativa nos arquivos e construir por ela.
 
 ## Passos
-1. **Preparo.** Marcar cada tema (objetivo, entrada, responsabilidade, regras, informacao, acoes, integracao, visual, aceite) como `RESOLVIDO_PELO_PEDIDO`, `RESOLVIDO_PELO_SISTEMA`, `PRECISA_DECISAO` ou `NAO_SE_APLICA`. So `PRECISA_DECISAO` vira pergunta. Decisao anterior achada: apresentar primeiro, com a fonte.
+1. **Preparo.** Classificar (objetivo, entrada, responsabilidade, regras, informacao, acoes, integracao, visual, aceite) como `RESOLVIDO_PELO_PEDIDO`, `RESOLVIDO_PELO_SISTEMA`, `PRECISA_DECISAO` ou `NAO_SE_APLICA`. So `PRECISA_DECISAO` vira pergunta. Decisao anterior achada: apresentar primeiro, com a fonte.
 2. **Primeira pergunta = tipo de tela** (T1). Antes, abrir a Tabela de tipos de `tipos-de-tela` (references/detalhes.md): a pergunta tipica do tipo entra nas 10; catalogo sem tela molde: perguntar qual e. Pedido sem tela (regra, dado): registrar `NAO_SE_APLICA` e comecar por "Isto entra onde?" (O1).
 3. **Ate 10 perguntas, uma por vez**, com a tela aberta, comecando por "Pedido N: <resumo em uma frase>". Cada pergunta ja traz a resposta tirada da referencia como primeira opcao, com "(Recomendado)": "Em [ref] e assim: [...]. Faco igual?". Zero pergunta em aberto: ir direto ao resumo.
 4. **Escolha das 10.** Classe 1, entra sempre: banco, dinheiro, estoque, permissao, menu e modulo dono (O1), carga da lista ao abrir (Carga), termo de negocio ambiguo (venda, receita), efeito em outro modulo. Classe 2, se sobrar vaga: abas, colunas, filtros, botoes, tela x modal, em um pacote por referencia. Classe 3, nunca: cor, tamanho, posicao, borda. Passou de 10: o resto segue a referencia e aparece em "Assumi igual a".
 5. **Pergunta de corte** (ocupa uma das 10): listar o que a IA pensou em criar sem ser pedido; a recomendada e nao criar. Item nao marcado nao e construido e entra em "NAO vou construir". Nada alem do pedido: declarar no resumo e nao perguntar.
 6. **Resumo (sempre, curto) e ok.** So o ok libera construir no ambiente local; esse ok NAO e o aceite da tela pronta. "Ajustar" refaz so o ponto e repete o resumo. Silencio ou outro assunto nao aprovam.
 7. **Gravar e seguir.** Com o ok, gravar `## Especificacao aprovada` no documento da tela e seguir para `tipos-de-tela` (tela) ou `molde-de-modulo` (modulo, regra, dado) e `construir`.
-8. **Contrato de utilidade.** Todo botao e campo tem tarefa, usuario, rotulo-verbo, efeito e evidencia. `SEM_TAREFA_COMPROVADA` nao entra. Cancelar, voltar, fechar, tentar de novo e acessibilidade entram sem pedido.
+8. **[Utilidade](references/detalhes.md#utilidade-e-equivalencia-das-acoes).** Botao ou campo exige comparar tarefa, usuario, rotulo-verbo, efeito e prova. `SEM_TAREFA_COMPROVADA` nao entra. Cancelar, voltar, fechar, tentar de novo e acessibilidade entram sem pedido.
 9. **Offline ou app.** Nao construir antes: as perguntas e a arvore de tecnologia sao de `offline-app`; o resumo traz tecnologia pela arvore, Mapa do mobile e atualizacao ao entrar; o teto de 10 e do pedido inteiro.
 Duvida bloqueia so a parte dependente. O ok do resumo nao autoriza dado oficial, permissao concedida, commit nem publicacao (`banco-de-dados`, `seguranca`, `salvar-no-git`, `prototipo-real`).
 

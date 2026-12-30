@@ -24,7 +24,7 @@ description: "Use quando o trabalho estiver testado e antes de avisar o responsa
    2. Duas IAs (`duas-ias`).
    3. Codigo: molde (`molde-de-modulo`), nomes, identificacao por `mapa-de-linhas`, remocao sem resto, permissao (`seguranca`), sintaxe, `leveza`.
    4. Banco (`banco-de-dados`).
-   5. Teste.
+   5. Teste. Reconciliar as nove etapas de `verificar` no marco atual. Conferir cada resultado do grupo paralelo, inclusive falha, caso pulado e revisao da prova. Uma pendencia obrigatoria impede o aceite ou a liberacao correspondente.
    6. Documentacao: toda escrita rastreavel, sumario/donos/diff/commit/PR (`documentacao`).
    7. Visual: pecas pelo catalogo (`tipos-de-tela`), tela inteira medida (`medir-tela`), padrao novo gravado; reprovar copia visual que nao use a peca do tema.
    8. Pedido: perguntas/ordens, respostas, alcance/revisao, estados e proveniencia.
@@ -49,6 +49,6 @@ Nenhuma. O fiscal nao fala com o responsavel; devolve ao coordenador. Elemento a
 
 ## Sem recurso
 - Sem subagente: a mesma IA roda a lista em passada separada, depois de terminar, e escreve "sem fiscal separado" no aviso final; nunca alega revisao independente.
-- Sem verificadores no projeto: todos os itens viram leitura e isso e dito no laudo.
+- Sem verificadores no projeto, declarar o alcance da leitura no laudo. Automacao obrigatoria ausente fica NAO_EXECUTADO e bloqueia a entrega afetada.
 - Sem hook: rodar a mao os comandos do padrao tecnico do projeto e colar o codigo de saida no laudo.
 - Sem navegador ou aparelho: item de tela fica NAO_EXECUTADO e a conclusao e limitada a isso.

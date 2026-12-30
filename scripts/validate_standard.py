@@ -63,7 +63,8 @@ FRAGMENTS = {
                  "liberar somente a propria reserva"),
     "fiscal": ("[maquina]", "[leitura]", "references/lista.md", "sem fiscal separado",
                "reprovar copia visual"),
-    "verificar": ("NAO_EXECUTADO",),
+    "verificar": ("NAO_EXECUTADO", "nove etapas", "em paralelo", "scripts/validar.py",
+                  "references/detalhes.md#execucao-das-nove-etapas", "NAO_SE_APLICA"),
     "salvar-no-git": ("Pedido N", "Separar hunks"),
     "atualizar-versao": ("padronizo agora",),
     "leveza": ("select *",),
@@ -440,6 +441,21 @@ def validate(root: Path) -> list[str]:
         for fragment in fragments:
             if fragment.casefold() not in skills.get(name, "").casefold():
                 errors.append(f"{name}: regra operacional ausente: {fragment}")
+    # O contrato escrito e os exemplos devem acompanhar o executor da distribuicao.
+    passos = document_section(skills.get("verificar", ""), "## Passos")
+    guia = texts.get("skills/verificar/references/detalhes.md", "")
+    etapas = document_section(guia, "## Execucao das nove etapas")
+    numeros = [str(n) for n in range(1, 10)]
+    if (re.findall(r"^(\d+)\. \*\*", passos, re.M) != numeros
+            or re.findall(r"^\| (\d+)\. [^|]+ \| [^|]+ \| [^|]+ \|$", etapas, re.M) != numeros):
+        errors.append("verificar: nove etapas em ordem com execucao e criterio de passagem")
+    if not document_section(guia, "## Execucao paralela e conferencia").strip():
+        errors.append("verificar: orientacao do executor ausente")
+    for owner, fragment in (("analisar", "nove etapas"), ("construir", "testes automaticos"),
+                            ("fiscal", "nove etapas"), ("salvar-no-git", "etapa 9"),
+                            ("prototipo-real", "etapa 9"), ("iniciar-projeto", "nove etapas")):
+        if fragment not in skills.get(owner, ""):
+            errors.append(f"{owner}: encaminhamento para as nove etapas ausente")
     # Formato unico das skills proprias; os pacotes importados ficam isentos por lista explicita.
     for name, text in skills.items():
         if name in FORMATO_LIVRE:

@@ -71,12 +71,13 @@ Regra em `banco-de-dados`.
 
 ## 5. Teste
 
-Como testar: `verificar`. Aqui o fiscal confere a prova.
+Conferir [as nove etapas](../../verificar/references/detalhes.md#execucao-das-nove-etapas) contra pedido, diff, revisao, ambiente e consumidores reais. Antes do aceite, validar 1 a 8 e os requisitos de entrada da 9. Na etapa 9 conferir os marcos na ordem em que ocorrem. Nao exigir prova de evento futuro nem dar baixa antecipada. Reprovar lacuna obrigatoria, descarte de falha, resultado parcial de grupo paralelo ou dispensa sem justificativa. Uma rotina presente mas sem execucao dos casos exigidos nao comprova o efeito.
 
 | Item | (a) Como conferir | (b) | (c) Reprova | Exemplo (Mixupa) |
 |---|---|---|---|---|
 | 5.1 Qual teste rodou, sobre qual revisao | Comando exato, saida e revisao testada | [declaracao] | PASSOU sem saida do comando; teste rodado antes da ultima alteracao do arquivo | `php tests/<arquivo>`; `FECHAMENTO_SEM_RESULTADO` aceita "PASSOU" escrito |
 | 5.2 Cada acao da tela tocada | Clicar, ver o efeito descrito no documento da tela, recarregar e ver que ficou; cancelar e ver que nao gravou; reflexo nas telas consumidoras | [leitura] | Botao, campo ou link que nao faz nada (ou conecta ou sai, com aviso ao responsavel); prova so por aviso de sucesso, print ou simulacao; gravacao sem releitura | Tela aberta na 8080 |
+| 5.2a Utilidade e equivalencia | Comparar [efeitos e alvos](../../especificar/references/detalhes.md#utilidade-e-equivalencia-das-acoes) em cada contexto, antes e depois, inclusive menus abertos | [leitura] | Duplicata nova sem justificativa aprovada, controle sem tarefa, acao perdida ou uma intencao com efeito duplicado | Salvar e Confirmar gravam o mesmo pedido |
 | 5.3 Cancelar, recusa e permissao negada, onde o contrato exigir | Provocar a condicao e ver o resultado | [leitura] | Regra "se X entao Y" sem X provocado | |
 | 5.4 Dados de ensaio limpos | Identificadores proprios removidos ou rollback confirmado | [leitura] | Dado de ensaio sobrando alem do limite do projeto; dado alheio tocado | No maximo 3 exemplos por tipo |
 | 5.5 Teste novo entrou na rotina automatica | Lista de testes da rotina | [leitura] | Teste novo fora da lista | `.github/workflows/ci.yml` |

@@ -210,6 +210,12 @@ Seguir a [varredura de rastreabilidade e decisoes](../skills/fiscal/references/l
 
 Manter evidencias no registro existente. Nao criar certificado paralelo nem afirmar que um documento instala ferramentas ou garante obediencia do executor.
 
+Para aplicar [as nove etapas](../skills/verificar/SKILL.md), preencher o perfil no registro existente. Definir preparo e teste de prontidao do ambiente, identificacao da revisao servida, semente sintetica, limpeza, limite de processos e tempo por comando. Indicar o comando normal de regressao e quando ampliar a suite. Conferir o resultado real de cada comando, inclusive uma recusa controlada em ambiente isolado.
+
+| Etapa e criterio | Comando ou conferencia | Depende de | Recursos exclusivos por processo | Saida esperada e local da evidencia | O que impede avancar |
+|---|---|---|---|---|---|
+| <numero e efeito> | <runner e selecao dos casos> | <servico ou caso previo> | <banco, conta, porta, pasta> | <casos, resultado e duracao> | <falha, ausencia ou prova vencida> |
+
 Verificadores que o projeto declara (os mesmos do campo VERIFICADORES do AGENTS); o `fiscal` so marca `[maquina]` no que tem linha aqui.
 
 | Verificador | Comando | O que recusa | Modo (aviso ou bloqueio) |

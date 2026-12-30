@@ -1,48 +1,48 @@
 ---
 name: verificar
-description: "Use quando terminar qualquer tarefa tecnica, antes de avisar que acabou: testar o pedido, guardar a evidencia, corrigir o que falhar e classificar o que nao foi executado."
+description: "Use quando planejar, construir, corrigir, remover ou entregar uma mudanca. Validar as nove etapas, executar testes automaticos em paralelo, corrigir falhas e comprovar cada resultado antes de avancar."
 ---
 
 # Verificar
 
-Estados: PASSOU, FALHOU, NAO_EXECUTADO, NAO_SE_APLICA. Item sem evidencia e NAO_EXECUTADO, nunca PASSOU. Verificar pelo efeito, nao pela quantidade de arquivos. Marca `[maquina*]` = verificador declarado pelo projeto; sem ele, leitura. Detalhe de cada passo: [detalhes](references/detalhes.md).
-
 ## Quando usar
-- Fim de toda construcao, correcao ou remocao.
-- "Testou?", "funciona?", "pode fechar?".
+- Desde a analise, durante a construcao e depois da ultima alteracao de cada entrega. "Testou?", "funciona?", "pode fechar?".
+- Coordenar as nove etapas no pedido existente. Preservar o fluxo de aprovacao, a previa do `prototipo` e as protecoes locais. Sem nove perguntas nem nove arquivos.
 
 ## Consulte antes
-- Ficha do pedido (`fila-de-pedidos`) e a Especificacao aprovada (`especificar`).
-- Padrao tecnico do projeto, secao "Verificacao e fiscal": o projeto declara no AGENTS os comandos reais (Mixupa: `docs/architecture/componentes/sistema.padrao_tecnico.md`).
-- Escopo e arquivos previstos de `analisar`.
-- [references/detalhes.md](references/detalhes.md); [references/cenarios.md](references/cenarios.md) so para ensaiar o metodo.
+- Ficha de `fila-de-pedidos`, escopo e arquivos previstos de `analisar`, regra dona e especificacao aprovada de `especificar`.
+- AGENTS e padrao tecnico, secao "Verificacao e fiscal", com comandos, ambientes e recusas do projeto.
+- [Execucao, evidencias e retorno](references/detalhes.md#execucao-das-nove-etapas), [aceite por efeito](references/detalhes.md#aceite-por-efeito-tabela-integral) e [cenarios](references/cenarios.md) apenas para ensaiar o metodo.
 
 ## Passos
-1. Checklist por edicao: o pedido inteiro foi atendido, nada alem dele, so arquivos previstos. Saida: tabela esperado / observado / evidencia / estado por item do pedido (inclusive o que ele mandou retirar).
-2. Testar o cenario do pedido no ambiente local: executar a acao, ver o efeito, recarregar e ver que ficou; cancelar e ver que nao gravou; onde ha "se X entao Y", provocar X; permissao: um caso permitido e um negado. Sempre depois da ultima alteracao (inclusive a feita ao pegar arquivo antes ocupado por outra IA) e antes de mostrar a tela. Saida: passos feitos.
-3. Teste automatico obrigatorio em correcao de defeito e em acao que grava dinheiro, estoque ou permissao. Saida: o teste e o comando que o roda. [maquina*] o projeto declara o runner.
-4. Evidencia = comando rodado ou rota e clique, com o resultado, sobre o conteudo atual. Aviso na tela, print ou simulacao nao vale. Mudou depois, a evidencia vence. [maquina*] Mixupa: `node scripts/documentacao/lote.js painel <arquivos>`.
-5. Falhou e e corrigivel no alcance: voltar a `construir`, corrigir e retestar so o que foi atingido, sem repeticao sem motivo. Bloqueio externo: registrar o impedimento concreto e o que falta. Antes de resposta final de encerramento ou passagem, reconferir as fichas do alcance: item pronto e autorizado abandonado por entrega parcial reprova e volta a `construir` para corrigir e verificar.
-6. Aceite por efeito (tabela em detalhes): visual `interface`, funcional `especificar`, dados e backup `backup-recuperacao`, seguranca por risco (`seguranca`), desempenho `desempenho-mobile`, documentacao `documentacao`.
-7. Limpar os dados de ensaio criados pela IA (so os proprios, poucos exemplos); sem limpeza segura, registrar e bloquear o fechamento afetado.
-8. Gravar a evidencia na ficha, seguir para `fiscal` e depois para `fila-de-pedidos`: abrir a tela no ambiente local, mostrar e fazer a pergunta de aceite dela antes do aviso final e do commit (aprovacao automatica LIGADA: passo 14 dela, sem pergunta). Ensaio local nunca certifica producao.
+1. **Definir regras e aceite.** Relacionar cada requisito, inclusive retirada, a fonte, entrada, efeito esperado, consumidor e teste. Identificar dependencias e aprovacoes. Em telas, comparar acoes e referencias pelo [contrato de utilidade](../especificar/references/detalhes.md#utilidade-e-equivalencia-das-acoes). Avancar com escopo, criterios verificaveis e decisoes necessarias confirmados.
+2. **Construir codigo e testes.** Com `construir`, implementar a cadeia completa do estagio. Criar ou atualizar teste automatico para cada comportamento novo, alterado ou removido, inclusive defeito, dinheiro, estoque e permissao. Avancar com cadeia conferida, testes na rotina e verificacoes locais de codigo aprovadas.
+3. **Preparar e executar no ambiente de teste.** Acionar o preparo do projeto, confirmar revisao ativa, servicos, isolamento e dados sinteticos. Rodar teste de prontidao e unitarios. Avancar com ambiente correto, respostas esperadas e testes aprovados.
+4. **Validar API e banco.** Exercitar o contrato real local com dados proprios. Gravar, reler, cancelar e confirmar os reflexos nos consumidores. Validar migration e rollback quando houver. Exigir integridade, persistencia e ausencia de gravacao indevida.
+5. **Validar como usuario.** Automatizar o fluxo pela interface no navegador ou dispositivo aplicavel. Clicar cada acao tocada, provocar condicoes, recarregar, reabrir e cancelar. Conferir estados, efeitos e telas dependentes. Exigir o resultado observado em cada cenario. [Testar acoes duplicadas](references/detalhes.md#teste-de-acoes-da-tela) por efeito e alvo.
+6. **Validar permissoes e seguranca.** Aplicar `seguranca` e testar acesso permitido e negado no servidor, inclusive isolamento entre empresas quando houver. Exigir efeito correto no permitido e recusa sem exposicao ou alteracao no negado.
+7. **Identificar e corrigir erros.** Reunir as saidas e comparar esperado e observado por requisito. Ao falhar em qualquer etapa, interromper o avanco imediatamente, reproduzir, corrigir a causa com `construir` e voltar a primeira etapa afetada. So concluir esta etapa sem falha ou lacuna obrigatoria.
+8. **Retestar e verificar regressao.** Confirmar o reteste dos cenarios corrigidos e dependencias atingidas, executar a regressao planejada e todos os controles obrigatorios. Conferir encaixe, desempenho, cobertura e limpeza dos dados proprios. Exigir provas validas do candidato final para todo o alcance.
+9. **Fiscalizar e liberar.** Entregar provas ao `fiscal` e exigir laudo sem pendencia obrigatoria antes do aceite. Seguir `fila-de-pedidos`, `documentacao`, fiscal final e `salvar-no-git` conforme autorizacao. Conferir o indice exato e cada marco exigido. Publicacao segue `prototipo-real`. Ensaio local nunca certifica producao. Encerrar somente com o ultimo marco comprovado.
+
+Validar em ordem. Executar testes automaticos independentes em paralelo dentro da etapa. Depois da etapa 3, iniciar juntos os testes independentes de 4 a 6, com dados e ambientes isolados. Aceitar os resultados em ordem, sem liberar a etapa seguinte por conclusao antecipada. Aguardar todos antes de fechar o bloco. Serializar dependencias. Usar o executor nativo ou o [auxiliar](scripts/validar.py) conforme [instrucoes](references/detalhes.md#execucao-paralela-e-conferencia).
+
+So avancar com PASSOU comprovado em cada item aplicavel. NAO_SE_APLICA exige justificativa por efeito. FALHOU ou NAO_EXECUTADO bloqueia o avanco dependente e a entrega correspondente, inclusive no modo automatico. Continuar o trabalho independente autorizado. Nunca usar simulacao, print ou aviso de sucesso como prova funcional. Mudanca invalida as provas afetadas.
 
 ## Perguntas ao responsavel
-Nenhuma (o aceite e da fila de pedidos).
+Nenhuma propria. Respeitar os aceites de `fila-de-pedidos` e as decisoes de negocio ja registradas.
 
 ## Onde documentar
-- Evidencia (escopo/SHA, ambiente, cenario, comando ou passos, resultado, limites): na ficha do pedido.
-- Estado de implementacao: no documento dono da tela ou regra (`documentacao`).
-- Teste novo e saida: nos destinos previstos do projeto; nunca certificado ou plano paralelo.
+- Na ficha, por etapa e criterio, registrar escopo, revisao, ambiente, cenario, comando ou rota e passos, esperado, observado, saida, duracao, evidencia, estado e limites. Reconciliar todas as fichas do alcance antes de encerrar ou repassar.
+- Estado no documento dono. Testes e saidas nos destinos do projeto. Sem certificado paralelo. Aplicar `interface`, `backup-recuperacao` e `desempenho-mobile` conforme o efeito.
 
 ## O fiscal confere
-- Toda linha do pedido tem evidencia sobre o conteudo atual. [leitura]
-- Ensaio nao vencido. [maquina*]
-- Gravacao relida depois de recarregar. [leitura]
-- Caso negado exercitado. [leitura]
-- Nenhum PASSOU sem saida de comando. [leitura]
+- Pedido inteiro, sem alteracao extra, com as nove etapas e prova atual por item. [leitura]
+- Comandos executados, saidas, casos previstos realmente rodados e recusas respeitadas. [maquina*]
+- Gravacao relida, cancelamento, caso negado, regressao e limpeza confirmados onde aplicaveis. [leitura]
+- Fiscal, aceite e ultimo marco comprovados no estagio correspondente. [leitura]
 
 ## Sem recurso
-- Sem hook ou verificador: rodar o comando a mao e colar a saida na ficha.
-- Sem subagente: a mesma IA refaz a lista em passada separada e declara "sem fiscal separado".
-- Sem menu de opcoes: nao se aplica (nao ha pergunta).
+- [maquina*] depende de verificador do projeto. Sem hook, rodar o comando diretamente e guardar a saida. Se faltar automacao obrigatoria, implementar o minimo autorizado ou marcar NAO_EXECUTADO e explicar o impedimento. Leitura nao substitui execucao.
+- Sem subagente, refazer a lista em passada separada e declarar "sem fiscal separado".
+- Sem menu, seguir o aceite de `fila-de-pedidos` em texto.
