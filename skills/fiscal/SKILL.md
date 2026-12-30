@@ -27,7 +27,7 @@ description: "Use quando o trabalho estiver testado e antes de avisar o responsa
    5. Teste. Reconciliar as nove etapas de `verificar` no marco atual. Conferir cada resultado do grupo paralelo, inclusive falha, caso pulado e revisao da prova. Uma pendencia obrigatoria impede o aceite ou a liberacao correspondente.
    6. Documentacao: toda escrita rastreavel, sumario/donos/diff/commit/PR (`documentacao`).
    7. Visual: pecas pelo catalogo (`tipos-de-tela`), tela inteira medida (`medir-tela`), padrao novo gravado; reprovar copia visual que nao use a peca do tema.
-   8. Pedido: perguntas/ordens, respostas, alcance/revisao, estados e proveniencia.
+   8. Pedido conforme [roteiro](../analisar/references/detalhes.md#roteiro-do-pedido-ao-atendimento). Conferir perguntas, ordens, respostas, alcance, revisão, estados, proveniência e prova por destino.
 4. Reler por conta propria as determinacoes aplicaveis e somar "O fiscal confere" das skills usadas. Confrontar fontes, candidato, documentos finais e consumidores; o registro do construtor nao substitui consulta.
 5. Pedido que toca tela: abrir no ambiente local e clicar cada acao tocada (clicar, ver o efeito, recarregar, cancelar).
 6. Cada item recebe PASSOU, FALHOU, NAO_EXECUTADO ou NAO_SE_APLICA, com evidencia. Declaracao (alguem escreveu "passou") nao e prova; sem evidencia nao e PASSOU. A lista do construtor nao limita a conferencia: derivar o alcance do pedido, do diff e das fontes.

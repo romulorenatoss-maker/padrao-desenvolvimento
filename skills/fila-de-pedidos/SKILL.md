@@ -14,22 +14,22 @@ description: "Use quando chegar qualquer mensagem do responsavel, ao retomar tra
 
 - Campo `FILA_DE_PEDIDOS` do AGENTS do projeto: arquivo unico da fila.
 - `DOCUMENTACAO_LOCAL`: documento dono do que a mensagem cita.
-- `references/detalhes.md`: passos, modelo, cenarios e proveniencia das decisoes/retencao.
+- [Detalhes e canais](references/detalhes.md#entrega-por-resultado).
 
 ## Passos
 
 1. FILA PRIMEIRO: a cada mensagem, procurar na fila (tela, modulo, palavras e sinonimos, `## Sistema`, `## Encerrados`) e depois na documentacao local; ler a linha `Aprovacao automatica:` no topo (passo 14).
 2. Ja existe: repetir o que consta (numero, frase, estado), lido da ficha ou do documento, nunca da memoria, e atualizar ou remover essa ficha, sem criar outra; decisao ja documentada: citar e nao perguntar de novo. Novo pedido: criar ficha antes de agir. Pergunta de estado sem registro: dizer "nao esta registrado", sem ficha. Dado ausente vai em `Dependencias`. Respeitar o limite de `especificar`.
 3. Numero: ficha nova = 1 + o maior entre `Ultimo numero usado: N` (primeira linha, regravada na hora) e o maior `### Pedido N`; linha ausente ou errada: corrigir no ato e avisar; numero nunca e reaproveitado nem ganha letra. Fichas sob `## <Modulo>` (geral em `## Sistema`; mais de um: `a definir`); `## Encerrados` no fim.
-4. Ficha: `### Pedido N — titulo curto` e os campos fixos `Modulo`, `Tela/aba` (rotulo e rota, ou Sistema), `Plano` (PROTOTIPO | REAL; sem ordem para o real: PROTOTIPO), `Pedido do dono` (frase dele), `Alcance e autorizacao`, `Dependencias`, `Estado`, `Evidencia`, `Resposta do dono`, `Documento dono`, `O que falta`. Tela incerta entra na entrevista.
+4. Ficha: `### Pedido N — titulo curto` e os campos fixos `Modulo`, `Tela/aba` (rotulo e rota, ou Sistema), `Plano` (no produto, PROTOTIPO salvo ordem REAL), `Pedido do dono` (frase dele), `Alcance e autorizacao`, `Dependencias`, `Estado`, `Evidencia`, `Resposta do dono`, `Documento dono`, `O que falta`. Tela incerta entra na entrevista quando aplicável.
 5. Estados, so estes: ABERTO, FEITO_AGUARDA_OK, APROVADO_FALTA_DOCUMENTAR, A_CONFIRMAR, APROVADO_AUTO (so pelo passo 14). Parado: `O que falta` comeca com PAUSADO, BLOQUEADO ou RESPOSTA DO DONO e espera liberacao. A_CONFIRMAR: provar (git, tela, documento); sem prova, perguntar.
 6. Afirmar em uma linha: `Fila: Pedido N criado` | `... ja existia (voce pediu X): atualizei Y` | `... removido (motivo)` | `Fila: nada a registrar (so pergunta)`.
 7. Mensagem no meio da tarefa nao interrompe; classificar: (a) sem relacao: responder curto e seguir; (b) ajuste do atual: incorporar na ficha e citar no aviso final; (c) pedido novo: ficha nova, sem perguntas agora, e seguir a tarefa; (d) "para", "desfaz" ou contradicao: unica que interrompe (ponto seguro, liberar registros, confirmar). Duvida entre b e c: c.
 8. Antes de toda tarefa: fazer no mesmo lote as fichas ABERTO e APROVADO_FALTA_DOCUMENTAR da mesma tela e as de Sistema (nao as paradas; data ou ordem do responsavel prevalece); citar as que ficaram. Depois `analisar`. Criar ou mudar tela ou função exige `especificar`.
-9. Terminou: `verificar` e `fiscal`. Modo automatico LIGADO no alcance: passo 14. Senao: FEITO_AGUARDA_OK; abrir a tela no ambiente local, perguntar um pedido por vez e gravar `perguntado em DD/MM`. Enquanto espera, seguir os pedidos que nao dependem da resposta, sem trocar a tela mostrada; mexer no mesmo local reabre o aceite. Prosseguir nas fichas executáveis. Só bloquear dependentes de decisão, aceite ou recurso. Só análise não autoriza corrigir. Nao prometer atividade em segundo plano.
+9. Conferir por efeito. No projeto, `verificar` e `fiscal`. AUTO local: passo 14. Senao: FEITO_AGUARDA_OK; abrir a tela local se aplicável, perguntar um pedido por vez e gravar `perguntado em DD/MM`. Enquanto espera, seguir os pedidos que nao dependem da resposta, sem trocar a tela mostrada; mexer no mesmo local reabre o aceite. Prosseguir nas fichas executáveis. Só bloquear dependentes de decisão, aceite ou recurso. Só análise não autoriza corrigir. Nao prometer atividade em segundo plano.
 10. So o ok do responsavel aprova (APROVADO_AUTO nao e ok dele): silencio, outro assunto, "mostrado" ou teste passando nao aprovam; fala que ja aprova ("esta bom") vale; aceite visual nao fecha o funcional pendente. Gravar fala literal e data em `Resposta do dono`. Pediu alteracao: ABERTO.
-11. Aprovado: APROVADO_FALTA_DOCUMENTAR -> `documentacao` -> `fiscal` final -> `salvar-no-git` -> push e marcos exigidos conferidos -> Encerrados, com proveniencia preservada (referencia).
-12. Pedido incompleto: nao mostrado = continua ABERTO (feito em Evidencia, resto em `O que falta`); aprovado em parte = a N fecha so com o aprovado e o resto vira "continuacao do Pedido N". Parcial e por arquivo inteiro e nao e aprovado nem publicavel.
+11. Aprovado: APROVADO_FALTA_DOCUMENTAR -> `documentacao` -> `fiscal` final -> `salvar-no-git` e push quando cabíveis -> marcos exigidos conferidos -> Encerrados, com proveniencia preservada (referencia).
+12. Pedido incompleto: sem apresentação, ABERTO. Marco pendente mantém a ficha. Só separar entrega parcial aprovada expressamente, com continuação do Pedido N. Arquivo parcial não é aprovável nem publicável.
 13. Mudanca de ideia: identificar a decisao anterior, a nova e os locais atingidos; destino dos anteriores nao dito: perguntar remover, transferir ou manter. Local fora do alcance: pergunta de escopo antes de tocar. Fila e pergunta aberta so neste arquivo.
 14. APROVACAO AUTOMATICA: desligada por padrao; so o responsavel liga (pedido, modulo ou projeto) e desliga. Segunda linha da fila: `Aprovacao automatica: LIGADA desde DD/MM, alcance: X` ou `DESLIGADA` (sem linha = DESLIGADA); vale entre sessoes e IAs. LIGADA, so no alcance: perguntas de antes de construir continuam; no fechamento, com `verificar` depois da ultima alteracao e `fiscal` sem reprovacao, nao perguntar se esta boa (vale sobre o FECHAMENTO do AGENTS): APROVADO_AUTO, `Resposta do dono: AUTO em DD/MM`, evidencia, e seguir. Falhou: corrigir; sem conserto, ABERTO com motivo. So local: nunca automatico commit, push, publicar ou construir no real, migration no banco oficial, apagar dado ou arquivo, alterar AGENTS ou skill, gravar peca como tema padrao, criar conta ou gasto. Desligar nao apaga marcas. Revisao com o modo DESLIGADO: uma por vez; ok dele: marca AUTO vira MANUAL (vista por ele), APROVADO_FALTA_DOCUMENTAR e passo 11; ajuste: ABERTO. Casos em references/detalhes.md.
 
@@ -53,7 +53,7 @@ description: "Use quando chegar qualquer mensagem do responsavel, ao retomar tra
 
 - FEITO_AGUARDA_OK tem `perguntado em` ou consta em "Aguardam seu ok" no aviso final [leitura]
 - Encerramento com marcos exigidos e proveniencia; cancelamento conforme referencia [leitura]
-- Numero citado no commit, formato da ficha e `Ultimo numero usado` (VERIFICADORES; sem ele, leitura) [maquina]
+- Número citado se houver commit, ficha e `Ultimo numero usado` (VERIFICADORES; sem ele, leitura) [maquina]
 - APROVADO_AUTO so com o modo ligado naquele alcance, com evidencia e sem commit [leitura]
 - Resposta com a linha `Fila:` [leitura]
 

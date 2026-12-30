@@ -2,6 +2,77 @@
 
 Texto integral das regras que a skill [analisar](../SKILL.md) resume. Abrir so a secao apontada.
 
+## Roteiro do pedido ao atendimento
+
+Depois de `fila-de-pedidos`, transformar o pedido em um resultado observável. Identificar quem vai usar, qual decisão falta e até onde a execução foi autorizada. Fazer só o que cabe no alcance. Uma entrega pode exigir mais de um caminho. Um efeito posterior nunca é consequência automática do anterior.
+
+### Como executar e validar cada passo
+
+| Passo do roteiro | Como executar | Evidência para seguir ou encerrar |
+|---|---|---|
+| 1. Entender | Descrever em uma frase a pessoa, o problema, o momento e o resultado. Separar pedido, hipótese e restrição. Identificar se a pessoa quer uma análise, uma proposta, uma mudança, uma publicação ou atendimento. | Objetivo e último marco solicitados, ou dúvida de finalidade a esclarecer após a leitura inicial. |
+| 2. Mapear e pesquisar | Conferir a solução interna mais próxima. Em paralelo, levantar ações e contratos, consultar fontes e pesquisar referências públicas pertinentes. Comparar o que acontece antes, durante e depois da ação. | Origem, função, destino, duplicidades, lacunas e opções fundamentadas. Em análise sem edição, apresentar achados e encerrar. |
+| 3. Entrevistar | Se houver construção ou mudança de tela ou função, seguir a [entrevista no chat](../../especificar/references/detalhes.md#entrevista-no-chat). Se o objetivo estiver incerto, começar pela finalidade. Nas demais entregas, esclarecer só dúvidas necessárias. | Uma contagem por pedido. Reservar a confirmação para o passo 4. Com tudo definido, fazer só essa confirmação quando obrigatória. |
+| 4. Planejar e confirmar | Mostrar o fluxo, o que manter, mover, criar ou excluir, quem usa, dados, efeitos, erro, cancelamento e como testar. Para comunicação, definir oferta, público, destino e limite de atuação. | Resumo aprovado antes de implementar. Em pedido só de plano, entregar a proposta e parar. Confirmar cada operação externa no alcance da autorização já recebida ou manter a operação pendente. |
+| 5. Desenhar e editar | Desenhar o percurso e os estados. Reaproveitar componentes e preservar exceções. No protótipo local, mostrar a prévia quando aplicável. Em conteúdo, adaptar texto e formato ao canal. | Distinguir demonstração, ligação real e pendência. Conferir o que será visto e o que o clique fará. Obter o aceite aplicável. Rascunho termina sem envio. |
+| 6. Construir e provar | Implementar somente o delta aprovado. Testar a cadeia completa e comparar o mapa antes e depois. Para candidato existente, reconferir revisão e provas sem reconstruir. | Provar o resultado, operação única, recusa, falha e recuperação. Corrigir e retestar falhas. Respeitar os nove controles técnicos desde a análise até a entrega. |
+| 7. Publicar e conferir | Identificar destino, revisão, autorização e recuperação. Usar `salvar-no-git` para Git e `prototipo-real` para implantação. Confrontar o entregue com o aprovado e repetir o caminho essencial no destino aplicável. | Para Git, conferir commit, branch, integração e verificações exigidas. Para o produto, conferir versão servida e teste no ambiente publicado. Uma prova não cobre o outro destino. |
+| 8. Postar ou anunciar | Somente a pedido. Conferir a disponibilidade da oferta e a página de destino. Validar conteúdo e autorização do canal. Separar postagem orgânica de mídia paga. | Conferir registro ou URL e estado real no canal. Em mídia paga, verificar também conta, período, público, orçamento aprovado e situação da campanha. Informar se ficou em revisão ou agendada. |
+| 9. Atender e melhorar | Delimitar canal, assunto e responsável. Consultar fontes autorizadas, responder no alcance permitido ou encaminhar. Medir o resultado se solicitado e houver dados. | Evidência de resposta ou encaminhamento, indicador com fonte e período ou limitação explícita. Sugerir melhorias sem iniciar mudanças não solicitadas. |
+
+### Escolha do caminho
+
+Para combinar objetivos, unir os passos em ordem e aplicar cada requisito uma vez ao mesmo escopo. Por exemplo, criar uma tela e publicar o código reúne `tela` e `git`. A divulgação só entra com pedido próprio. Ao escolher um objetivo, classificar pelo efeito real. Não usar “plano” ou “rascunho” para disfarçar alteração de produto. Na dúvida sobre o sentido de “publicar”, esclarecer o destino antes da operação.
+
+| Objetivo | Passos | Validação técnica | Resultado e limite |
+|---|---|---|---|
+| `analise` | 1,2 | — | Diagnóstico, comparação ou pesquisa, sem edição. |
+| `plano` | 1,2,4 | — | Recomendação com alternativas, sem implementação. |
+| `prototipo` | 1,2,3,4,5,6 | 1–9 | Prévia local autorizada e verificada, sem produção. |
+| `tela` | 1,2,3,4,5,6 | 1–9 | Alteração de tela, modal, botão ou texto, inclusive correção. |
+| `funcao` | 1,2,3,4,6 | 1–9 | Função ou regra sem interface. Somar `tela` para efeito visual. |
+| `manutencao` | 1,2,4,6 | 1–9 | Manutenção técnica ou documental sem criação ou mudança de tela ou função de produto. |
+| `git` | 1,2,4,6,7 | 1–9 | Entregar a revisão aprovada no Git conforme marcos pedidos. |
+| `implantar` | 1,2,4,6,7 | 1–9 | Implantar o aprovado no ambiente autorizado. |
+| `rascunho` | 1,2,4,5 | — | Preparar uma peça ou resposta. Não enviar. |
+| `postar` | 1,2,4,5,8 | — | Postar em canal autorizado, sem impulsionar. |
+| `anunciar` | 1,2,4,5,8 | — | Operar mídia paga somente com autorização de investimento. |
+| `atender` | 1,2,4,9 | — | Responder ou encaminhar no canal autorizado. |
+| `medir` | 1,2,9 | — | Analisar resultados existentes sem falar com clientes. |
+
+A coluna técnica indica se o pedido exige as nove etapas de `verificar` no projeto. O traço só vale sem intervenção técnica. Se for necessário criar uma integração, instrumentar métricas, editar arquivos do projeto ou mudar uma página, separar a mudança, confirmar o alcance e aplicar o caminho técnico. Em tarefas sem alteração de produto, perguntas adicionais só quando houver lacuna, dentro do mesmo limite. Manter todas as autorizações e verificações aplicáveis.
+
+### Pesquisa e entrevista
+
+- Para fluxo novo, escolha de comportamento ou pedido expresso de pesquisa, buscar na web dois ou três exemplos públicos pertinentes quando disponíveis. Começar pelo problema da pessoa. Priorizar documentação oficial, demonstrações e fluxos comparáveis. Registrar fonte, link, data, resultado observado, limitações, o que aproveitar e o que descartar. Se só houver uma fonte útil, dizer isso. Uma captura prova só o que está visível.
+- Em correção objetiva com referência vigente, verificar o contrato atual. Evitar pesquisa sem utilidade. Respeitar restrições de navegação e nunca enviar a buscadores nomes de clientes, dados internos, código privado ou segredos. Se a pesquisa necessária falhar, declarar a lacuna e seguir só com o que independe dela. Para design, manter o [método de pesquisa visual](../../interface/references/design-metodo.md#sequencia-obrigatoria).
+- A cada passagem, aplicar o [mapa de ações](../../medir-tela/references/detalhes.md#mapa-de-acoes). Seguir cada controle até a função e o efeito. Conferir menus, atalhos, telas consumidoras, dados, perfis e estados. Verificar se o recurso já existe. Propor a menor mudança útil sem copiar ações externas ou remover um controle por conta própria.
+- Passos 3 e 4 compartilham até cinco perguntas no chat, incluindo a confirmação. Usar opções reais com consequências. Reunir as independentes, adaptar as dependentes e preservar a contagem entre agentes e sessões. Em caso de ajuste na quinta, apresentar a revisão como informação e aguardar aprovação espontânea. Cancelamento expresso encerra sem executar. Silêncio e modo automático não aprovam o resumo. Aceites da entrega e autorizações operacionais continuam distintos.
+
+### Relação com as nove etapas técnicas
+
+O roteiro escolhe **o que entregar**. As [nove etapas técnicas](../../verificar/references/detalhes.md#execucao-das-nove-etapas) determinam **qual prova permite avançar**. Começar a etapa técnica 1 durante o entendimento e concluir as decisões antes de editar. Nos passos 5 e 6, seguir as etapas técnicas de código, ambiente, API e banco, interface, acesso, correção e regressão conforme o efeito. Conservar a prévia, a fiscalização e os aceites exigidos em cada estágio. O passo 7 respeita a etapa técnica 9, inclusive fiscalização antes da liberação, conferência do candidato final, autorização e prova posterior de cada marco. Sem publicação solicitada, a etapa 9 continua obrigatória até o último marco do escopo.
+
+Rodar testes independentes em paralelo com dados isolados. Após validar a etapa técnica 3, os grupos independentes de 4 a 6 podem começar juntos. Aceitar resultados em ordem. Falha ou prova obrigatória ausente bloqueia o trecho dependente. Corrigir, repetir desde a primeira prova afetada e justificar qualquer inaplicabilidade permitida. Um passo geral concluído nunca dispensa uma etapa técnica.
+
+### Operações externas e retorno
+
+- Confirmar conta, destinatário ou público, canal, conteúdo e ação autorizados. A ordem de construir no real mantém o sentido de `prototipo-real`. Não acrescentar nova confirmação para o que já foi autorizado. Preservar manutenção, recuperação, ordem das migrações e verificação do ambiente. Publicar no GitHub não autoriza uma campanha.
+- Antes de divulgar, conferir se a promessa corresponde à versão disponível para aquele público. Testar o link no celular, inclusive com sessão encerrada e retorno após login quando aplicável. Se falhar, manter como rascunho. Somente uma ordem explícita de envio permite contato externo. Ao retomar após falha ou resposta incerta, consultar o estado no canal antes de repetir.
+- Mídia paga exige autorização explícita do gasto, conta, criativo, destino, público, período e limite com moeda e base diária ou total. Sem algum deles, não ativar nem gastar. Uma prévia, uma campanha enviada à revisão e uma campanha ativa têm resultados diferentes. Registrar a evidência correspondente.
+- No atendimento, distinguir preparar resposta de enviá-la. Usar dados mínimos em canal privado autorizado. Sem fonte para resolver o caso, encaminhar à pessoa responsável quando autorizado ou informar a pendência. Nunca inferir cobrança, estorno ou resolução. Não prometer atendimento contínuo sem integração ativa e verificada, responsável e limites de operação.
+- Ao medir, informar fonte, público, período e cálculo. Comparar períodos equivalentes quando possível. Dado ausente não é zero. Registrar o que ocorreu e o que falta na [mesma ficha](../../fila-de-pedidos/references/detalhes.md#entrega-por-resultado). Concluir somente após o último marco solicitado e comprovado. Reabrir só o trecho afetado por nova evidência.
+
+### Exemplo para ensaio
+
+Pedido fictício de “Pedir novamente”. Se “Repetir” já leva os itens ao carrinho, mostrar o achado. Oferecer mover ou renomear o controle. Na entrevista, esclarecer pedido inteiro ou itens escolhidos, localização do comando, tratamento de indisponibilidade e carrinho já preenchido. Na confirmação, mostrar o preço aplicável, o destino e os efeitos excluídos. Com o fluxo de revisão no carrinho aprovado, provar seleção, duplo toque, item indisponível, mudança de preço, acesso negado, desistência e ausência de cobrança ou envio à produção nesse clique.
+
+Somente se também solicitado, preparar a divulgação, testar o retorno ao histórico após login e confirmar o canal. Uma dúvida sobre cobrança segue para consulta privada autorizada. Para avaliação de resultado, comparar inícios da repetição, chegadas ao carrinho, compras concluídas e erros. Não inferir que o cliente comprou a partir de um clique.
+
+### Auxiliar de planejamento
+
+Quando útil, executar `python3 skills/verificar/scripts/validar.py roteiro` com um objeto JSON na entrada padrão, por exemplo `{"objetivos":["tela","git"]}`. O resultado ordena os passos, aponta os controles técnicos, a entrevista obrigatória e as operações com autorização própria. Para divulgar e atender, informar expressamente esses objetivos. O auxiliar apenas planeja. Não executa ações externas, não comprova autorização nem substitui os comandos `entrevista`, `mapear`, `acoes`, `rodar` e `conferir` ou a leitura do pedido. Objetivo desconhecido ou entrada ambígua deve ser corrigido antes de usar o plano.
+
 ## Cobertura integral da tela por dominio
 
 Em toda criacao, edicao, correcao, remocao ou revisao de tela ou de uma de suas funcoes, reconciliar antes e depois a cobertura da TELA INTEIRA, inclusive capacidades preexistentes fora do diff. Aplicar tambem quando uma dependencia alterada atingir a tela. O recorte da escrita nao limita a descoberta e a triagem da pagina trabalhada; esta obrigacao complementa a leitura dirigida e os testes proporcionais. Passagem significa trabalho da IA/fiscal, nao navegacao do usuario; nao instalar scanner nem custo no runtime do app.

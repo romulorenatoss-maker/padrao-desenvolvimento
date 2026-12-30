@@ -15,6 +15,35 @@ import tempfile
 import time
 
 
+# Perfis do roteiro de analisar. Estes passos não são os números dos testes técnicos.
+CAMINHOS = {
+    "analise": "12", "plano": "124", "prototipo": "123456", "tela": "123456",
+    "funcao": "12346", "manutencao": "1246", "git": "12467", "implantar": "12467",
+    "rascunho": "1245", "postar": "12458", "anunciar": "12458",
+    "atender": "1249", "medir": "129",
+}
+
+
+def roteiro(dados):
+    """Compõe o plano solicitado. Não lê mensagens, concede permissão ou executa ações."""
+    if not isinstance(dados, dict) or set(dados) != {"objetivos"}:
+        raise ValueError("informe apenas objetivos")
+    objetivos = dados["objetivos"]
+    if (not isinstance(objetivos, list) or not objetivos
+            or not all(isinstance(o, str) and o in CAMINHOS for o in objetivos)
+            or len(objetivos) != len(set(objetivos))):
+        raise ValueError("use objetivos conhecidos e distintos")
+    passos = sorted({int(n) for o in objetivos for n in CAMINHOS[o]})
+    operacoes = ("git", "implantar", "postar", "anunciar", "atender")
+    return {
+        "modo": "planejamento",
+        "passos": passos,
+        "entrevista_obrigatoria": 3 in passos,
+        "validacoes_tecnicas": list(range(1, 10)) if 6 in passos else [],
+        "exigem_autorizacao_propria": [o for o in operacoes if o in objetivos],
+    }
+
+
 def objeto(pares):
     dados = {}
     for chave, valor in pares:
@@ -261,6 +290,7 @@ def executar(nome, comando, pasta, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="acao", required=True)
+    sub.add_parser("roteiro", help="planejar os passos pelos objetivos, sem executar ações")
     sub.add_parser("acoes", help="comparar acoes de um contexto por alvo e efeito")
     sub.add_parser("mapear", help="inventariar candidatos do HTML local sanitizado")
     chat = sub.add_parser("entrevista", help="conferir finalidade e aceite antes de editar")
@@ -276,6 +306,9 @@ def main():
     args = parser.parse_args()
     try:
         dados = json.load(sys.stdin, object_pairs_hook=objeto)
+        if args.acao == "roteiro":
+            print(json.dumps(roteiro(dados)))
+            return 0
         if args.acao == "mapear":
             resultado = mapear(dados)
             print(json.dumps(resultado))

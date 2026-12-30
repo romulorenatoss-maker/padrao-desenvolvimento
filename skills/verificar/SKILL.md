@@ -7,7 +7,7 @@ description: "Use quando planejar, construir, corrigir, remover ou entregar uma 
 
 ## Quando usar
 - Desde a analise, durante a construcao e depois da ultima alteracao de cada entrega. "Testou?", "funciona?", "pode fechar?".
-- Coordenar as nove etapas no pedido existente. Preservar o fluxo de aprovacao, a previa do `prototipo` e as protecoes locais. Sem nove perguntas nem nove arquivos.
+- O [roteiro por pedido](../analisar/references/detalhes.md#roteiro-do-pedido-ao-atendimento) define o alcance. Coordenar as nove etapas no pedido existente. Preservar o fluxo de aprovacao, a previa do `prototipo` e as protecoes locais. Sem nove perguntas nem nove arquivos.
 
 ## Consulte antes
 - Ficha de `fila-de-pedidos`, escopo e arquivos previstos de `analisar`, regra dona e especificacao aprovada de `especificar`.
@@ -24,6 +24,8 @@ description: "Use quando planejar, construir, corrigir, remover ou entregar uma 
 7. **Identificar e corrigir erros.** Reunir as saidas e comparar esperado e observado por requisito. Ao falhar em qualquer etapa, interromper o avanco imediatamente, reproduzir, corrigir a causa com `construir` e voltar a primeira etapa afetada. So concluir esta etapa sem falha ou lacuna obrigatoria.
 8. **Retestar e verificar regressao.** Confirmar o reteste dos cenarios corrigidos e dependencias atingidas, executar a regressao planejada e todos os controles obrigatorios. Conferir encaixe, desempenho, cobertura e limpeza dos dados proprios. Exigir provas validas do candidato final para todo o alcance.
 9. **Fiscalizar e liberar.** Entregar provas ao `fiscal` e exigir laudo sem pendencia obrigatoria antes do aceite. Seguir `fila-de-pedidos`, `documentacao`, fiscal final e `salvar-no-git` conforme autorizacao. Conferir o indice exato e cada marco exigido. Publicacao segue `prototipo-real`. Ensaio local nunca certifica producao. Encerrar somente com o ultimo marco comprovado.
+
+O passo 6 do roteiro usa as provas iniciadas na análise. O passo 7 respeita a etapa técnica 9 e confirma o destino autorizado. Nenhum passo do roteiro substitui a validação técnica.
 
 Validar em ordem. Executar testes automaticos independentes em paralelo dentro da etapa. Depois da etapa 3, iniciar juntos os testes independentes de 4 a 6, com dados e ambientes isolados. Aceitar os resultados em ordem, sem liberar a etapa seguinte por conclusao antecipada. Aguardar todos antes de fechar o bloco. Serializar dependencias. Usar o executor nativo ou o [auxiliar](scripts/validar.py) conforme [instrucoes](references/detalhes.md#execucao-paralela-e-conferencia).
 

@@ -4,6 +4,8 @@ Vale para a skill [verificar](../SKILL.md). Estados: PASSOU, FALHOU, NAO_EXECUTA
 
 ## Execucao das nove etapas
 
+O [roteiro do pedido ao atendimento](../../analisar/references/detalhes.md#roteiro-do-pedido-ao-atendimento) seleciona os resultados do pedido. Qualquer intervenção no projeto mantém aqui todas as nove etapas técnicas, inclusive quando o pedido também envolve divulgação. Começar na análise e acompanhar até o último marco técnico autorizado. A comprovação de uma ação externa fica no destino correspondente.
+
 Usar os nove passos de [verificar](../SKILL.md) como sequência de decisão. Começar na análise e conferir a última alteração antes de mostrar a entrega. Usar a ficha, a rotina de testes e o laudo existentes. Uma etapa validada libera a próxima decisão técnica dentro do escopo autorizado. O aceite do responsável continua nos pontos previstos.
 
 | Etapa | Como executar | Como decidir se pode avançar |

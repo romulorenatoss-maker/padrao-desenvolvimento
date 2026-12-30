@@ -71,7 +71,7 @@ FRAGMENTS = {
     "leveza": ("select *",),
     "iniciar-projeto": ("FONTE_CONSULTADA", "INSTALADO", "ATIVO", "DNA_ID"),
     "prototipo": ("Nao criar HTML avulso", "dados ficticios"),
-    "analisar": ("cobertura integral da tela por dominio",),
+    "analisar": ("cobertura integral da tela por dominio", "references/detalhes.md#roteiro-do-pedido-ao-atendimento"),
 }
 DOCS = ("README.md", "INSTALL.md", "AGENTS.md", "templates/AGENTS.md", "templates/CLAUDE.md",
         "references/ARQUITETURA.md", "references/DOCUMENTACAO.md", "references/DADOS.md",
@@ -442,6 +442,36 @@ def validate(root: Path) -> list[str]:
         for fragment in fragments:
             if fragment.casefold() not in skills.get(name, "").casefold():
                 errors.append(f"{name}: regra operacional ausente: {fragment}")
+    # O roteiro escolhe o trabalho. As nove etapas técnicas são validadas separadamente.
+    titulos = ("Entender", "Mapear e pesquisar", "Entrevistar", "Planejar e confirmar",
+               "Desenhar e editar", "Construir e provar", "Publicar e conferir",
+               "Postar ou anunciar", "Atender e melhorar")
+    nomes = [f"{i}. {titulo}" for i, titulo in enumerate(titulos, 1)]
+    rota = document_section(texts.get("skills/analisar/references/detalhes.md", ""),
+                            "## Roteiro do pedido ao atendimento")
+    tabela = document_section(rota, "### Como executar e validar cada passo")
+    if re.findall(r"^\| (\d+\. [^|\n]+) \| [^|\n]+ \| [^|\n]+ \|$", tabela, re.M) != nomes:
+        errors.append("analisar: roteiro sem nove passos em ordem com execucao e prova")
+    for trecho in ("### Escolha do caminho", "### Pesquisa e entrevista", "### Operações externas e retorno",
+                   "### Relação com as nove etapas técnicas", "### Auxiliar de planejamento"):
+        if not document_section(rota, trecho).strip():
+            errors.append(f"analisar: roteiro incompleto em {trecho}")
+    for path in ("AGENTS.md", "templates/AGENTS.md"):
+        linha = next((ln for ln in texts.get(path, "").splitlines()
+                      if ln.startswith("**Roteiro do pedido ao atendimento.**")), "")
+        if (". ".join(nomes) not in linha or "nove etapas de validação" not in linha
+                or "último marco autorizado" not in linha or "`analisar`" not in linha):
+            errors.append(f"{path}: entrada do roteiro incompleta")
+    for path in ("templates/AGENTS.md", "skills/iniciar-projeto/SKILL.md",
+                 "skills/iniciar-projeto/references/detalhes.md"):
+        if "O PLANO OU RESUMO, Roteiro do pedido ao atendimento, RASTREABILIDADE" not in texts.get(path, ""):
+            errors.append(f"{path}: preservar roteiro na instalacao")
+    ciclo = document_section(texts.get("skills/fila-de-pedidos/references/detalhes.md", ""),
+                             "### Da entrada ao encerramento")
+    if not all(t in ciclo for t in ("antes da investigação", "Aprovado o resumo antes de editar | ABERTO",
+                                    "FEITO_AGUARDA_OK", "APROVADO_FALTA_DOCUMENTAR",
+                                    "Último marco solicitado comprovado", "Encerrados")):
+        errors.append("fila-de-pedidos: ciclo da entrada ao encerramento incompleto")
     # Impedir que uma entrada antiga dispense a entrevista ou reabra o limite anterior.
     for path in ("AGENTS.md", "templates/AGENTS.md"):
         bloco = next((ln for ln in texts.get(path, "").splitlines()

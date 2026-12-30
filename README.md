@@ -1,6 +1,6 @@
 # Padrao de Desenvolvimento
 
-Versao: 2.5.0
+Versao: 2.6.0
 Repositorio oficial: `romulorenatoss-maker/padrao-desenvolvimento`.
 
 Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar todo pedido numa fila, perguntar a finalidade antes de criar ou alterar uma tela, montar a tela no prototipo local, construir no real so o aprovado, documentar e conferir antes de salvar. Instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
@@ -13,7 +13,9 @@ Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar tod
 4. Indice: achar a linha do que vai fazer, abrir so a skill indicada e terminar pela coluna Depois. Mais de um efeito: somar as linhas. Fechar por `verificar` e `fiscal`, mostrar e perguntar; so o ok do responsavel aprova (a aprovacao automatica que ele ligar, em `fila-de-pedidos`, adia a pergunta e nao libera commit nem publicacao).
 5. Inicio e retomada: reler AGENTS e trechos determinantes das skills/fontes aplicaveis antes de escrever, inclusive documentos; identificar revisao e criterios no pedido existente (`analisar`). Corrigir o autorizado e apresentar proposta completa das divergencias restantes, sem confundir cobertura da tela com conformidade comprovada.
 
-Sequencia fixa de todo pedido: fila-de-pedidos -> analisar -> linha(s) do efeito -> verificar -> fiscal -> mostrar "Pedido N: voce pediu X" e colher o aceite aplicavel -> documentacao -> fiscal do candidato final (inclusive delta documental) -> salvar-no-git (indice exato conferido) -> push e demais marcos exigidos conferidos -> preservar proveniencia e tirar da fila. Mudanca posterior invalida somente a prova atingida; registro factual ocorre durante o trabalho. Uma regra em Markdown nao instala hook de commit.
+O [roteiro do pedido ao atendimento](skills/analisar/references/detalhes.md#roteiro-do-pedido-ao-atendimento) seleciona o caminho após a entrada na fila. Entender, mapear e pesquisar, entrevistar, planejar e confirmar, desenhar e editar, construir e provar, publicar e conferir, postar ou anunciar, atender e melhorar. Aplicar os passos pertinentes. Em consulta, encerrar com o diagnóstico. Em conteúdo ou operação de canal, conferir a entrega no destino pedido. Em pedido misto, comprovar cada efeito.
+
+Sequencia fixa de toda escrita no projeto: fila-de-pedidos -> analisar -> linha(s) do efeito -> verificar -> fiscal -> mostrar "Pedido N: voce pediu X" e colher o aceite aplicavel -> documentacao -> fiscal do candidato final (inclusive delta documental) -> salvar-no-git (indice exato conferido) -> push quando aplicável e demais marcos exigidos conferidos -> preservar proveniencia e tirar da fila. Mudanca posterior invalida somente a prova atingida; registro factual ocorre durante o trabalho. Uma regra em Markdown nao instala hook de commit.
 
 Sem acesso ou fonte confiavel: declarar NAO_DISPONIVEL e bloquear so a escrita dependente, sem inventar regra. O padrao central explica COMO trabalhar; o projeto explica O QUE existe e suas regras de negocio. Instrucao remota nao amplia autorizacoes locais nem executa codigo por si. Ler arquivo nao comprova plugin ou hook ativo.
 
@@ -28,16 +30,16 @@ Para implementar, abrir [verificar](skills/verificar/SKILL.md) durante a analise
 | Para que servem diff, commit e PR; como conferir cada etapa | [Conceitos](skills/salvar-no-git/references/detalhes.md#diff-commit-e-pr-finalidade) e [marcos](skills/salvar-no-git/references/detalhes.md#conferencia-por-etapa) |
 | Pergunta, aprovacao, recusa e retencao da prova | [Proveniencia](skills/fila-de-pedidos/references/detalhes.md#proveniencia-das-decisoes-e-retencao) |
 | O que o fiscal precisa varrer | [Lista transversal](skills/fiscal/references/lista.md#varredura-de-rastreabilidade-e-decisoes) |
-| Alteracoes deste pacote e sua origem | [Entrega 2.5.0](docs/historico-distribuicao.md#entrega-250), [historico](docs/historico-distribuicao.md), [issues](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues), [PRs](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pulls) e [commits](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/commits/main/) |
+| Alteracoes deste pacote e sua origem | [Entrega 2.6.0](docs/historico-distribuicao.md#entrega-260), [historico](docs/historico-distribuicao.md), [issues](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues), [PRs](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pulls) e [commits](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/commits/main/) |
 
 ## Catalogo — fonte unica
 
-A tabela e o catalogo nominal conferido pelo validador: tem exatamente as pastas de `skills/` e os mesmos nomes do indice do modelo de AGENTS. O projeto preserva o indice e os blocos essenciais de inicio, pergunta de finalidade no chat, plano, rastreabilidade e fechamento do modelo diretamente no AGENTS; os detalhes ficam nas skills donas. Nao copiar o manual completo, contagem de skills ou comando de instalacao.
+A tabela e o catalogo nominal conferido pelo validador: tem exatamente as pastas de `skills/` e os mesmos nomes do indice do modelo de AGENTS. O projeto preserva o indice e os blocos essenciais de inicio, pergunta de finalidade no chat, plano, roteiro do pedido ao atendimento, rastreabilidade e fechamento do modelo diretamente no AGENTS; os detalhes ficam nas skills donas. Nao copiar o manual completo, contagem de skills ou comando de instalacao.
 
 | Skill | Quando consultar | Responsabilidade |
 |---|---|---|
 | [fila-de-pedidos](skills/fila-de-pedidos/SKILL.md) | Toda mensagem do responsavel (fila primeiro) | Guardar, achar, atualizar e encerrar todo pedido; ficha numerada; aceite so pelo ok do responsavel. |
-| [analisar](skills/analisar/SKILL.md) | Comecar qualquer tarefa (projeto, versao, o que ler, impacto, arquivo novo) | Identidade, leitura minima, cobertura integral da tela por dominio, impacto e gate de arquivo novo. |
+| [analisar](skills/analisar/SKILL.md) | Comecar qualquer tarefa, inclusive pesquisa, divulgação ou atendimento | Selecionar o roteiro por resultado, confirmar identidade, fontes, cobertura, impacto e previsão de arquivos. |
 | [atualizar-versao](skills/atualizar-versao/SKILL.md) | Versao do padrao diferente ou recem-atualizada | Comparar a versao instalada com a oficial, atualizar e oferecer a padronizacao do que a versao nova determina. |
 | [especificar](skills/especificar/SKILL.md) | Toda construção ou alteração de tela ou função | Entrevista obrigatória no chat com alternativas e até 5 perguntas incluindo o ok do resumo. |
 | [tipos-de-tela](skills/tipos-de-tela/SKILL.md) | Tela, aba, modal, lista, menu, botao ou peca nova | Catalogo de pecas e de tipos de tela com molde aprovado; tela nova copia o molde e muda so os dados. |
@@ -153,6 +155,10 @@ A partir da analise, `verificar` conduz as nove etapas. Cada comportamento alter
 ## Entrega 2.5.0
 
 A [entrevista no chat](skills/especificar/references/detalhes.md#entrevista-no-chat) começa após o [mapa de ações](skills/medir-tela/references/detalhes.md#mapa-de-acoes). Toda criação ou alteração de tela ou função exige confirmar a finalidade antes de implementar. A confirmação conta no limite, inclusive em pedidos de app ou offline. Mesmo uma correção pontual recebe uma pergunta de confirmação quando a finalidade já está clara. A primeira das nove etapas confere o mapa e a decisão. O [histórico](docs/historico-distribuicao.md#entrega-250) explica como adotar o modelo de entrada e testar os controles.
+
+## Entrega 2.6.0
+
+Os nove passos do [roteiro geral](skills/analisar/references/detalhes.md#roteiro-do-pedido-ao-atendimento) convivem com as [nove etapas técnicas](skills/verificar/references/detalhes.md#execucao-das-nove-etapas). A [ficha única](skills/fila-de-pedidos/references/detalhes.md#da-entrada-ao-encerramento) acompanha perguntas, respostas e provas até o último marco. A adoção do bloco nos projetos segue o [histórico de distribuição](docs/historico-distribuicao.md#entrega-260).
 
 ## Historico
 

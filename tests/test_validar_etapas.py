@@ -49,6 +49,65 @@ class TestValidarEtapas(unittest.TestCase):
         return self.cli(esperado, dados, "rodar", "--revisao", "r1", "--tempo", str(tempo),
                         "--limite", "2", "--", *cmds)
 
+    def planejar(self, *objetivos):
+        return self.cli(0, {"objetivos": objetivos}, "roteiro")
+
+    def test_roteiro_sincronizado_com_todos_os_caminhos_documentados(self):
+        guia = (ROOT / "skills/analisar/references/detalhes.md").read_text(encoding="utf-8")
+        linhas = re.findall(r"^\| `([a-z]+)` \| ([1-9,]+) \| (1–9|—) \|", guia, re.M)
+        self.assertEqual(len(linhas), 13)
+        self.assertEqual(len({nome for nome, _, _ in linhas}), len(linhas))
+        for nome, passos, tecnica in linhas:
+            with self.subTest(nome=nome):
+                r = self.planejar(nome)
+                self.assertEqual(r["modo"], "planejamento")
+                self.assertEqual(r["passos"], [int(n) for n in passos.split(",")])
+                self.assertEqual(r["validacoes_tecnicas"], list(range(1, 10)) if tecnica == "1–9" else [])
+
+    def test_analise_plano_e_rascunho_terminam_sem_acao_externa(self):
+        for objetivo, passos in (("analise", [1, 2]), ("plano", [1, 2, 4]), ("rascunho", [1, 2, 4, 5])):
+            r = self.planejar(objetivo)
+            self.assertEqual(r["passos"], passos)
+            self.assertFalse(r["entrevista_obrigatoria"])
+            self.assertFalse(r["exigem_autorizacao_propria"])
+            self.assertFalse(r["validacoes_tecnicas"])
+
+    def test_tela_funcao_e_prototipo_exigem_entrevista_e_nove_validacoes(self):
+        for nome in ("tela", "funcao", "prototipo"):
+            r = self.planejar(nome)
+            self.assertTrue(r["entrevista_obrigatoria"])
+            self.assertEqual(r["validacoes_tecnicas"], list(range(1, 10)))
+            self.assertNotIn(7, r["passos"])
+            self.assertNotIn(8, r["passos"])
+
+    def test_roteiro_git_nao_implica_implantar_ou_anunciar(self):
+        r = self.planejar("git", "manutencao")
+        self.assertEqual(r["passos"], [1, 2, 4, 6, 7])
+        self.assertEqual(r["exigem_autorizacao_propria"], ["git"])
+        self.assertEqual(r["validacoes_tecnicas"], list(range(1, 10)))
+        self.assertEqual(self.planejar("implantar")["exigem_autorizacao_propria"], ["implantar"])
+
+    def test_misto_une_passos_sem_reiniciar_entrevista_ou_conceder_autorizacao(self):
+        r = self.planejar("tela", "implantar", "postar", "atender")
+        self.assertEqual(r, self.planejar("atender", "postar", "implantar", "tela"))
+        self.assertEqual(r["passos"], list(range(1, 10)))
+        self.assertEqual(r["validacoes_tecnicas"], list(range(1, 10)))
+        self.assertTrue(r["entrevista_obrigatoria"])
+        self.assertEqual(r["exigem_autorizacao_propria"], ["implantar", "postar", "atender"])
+        self.assertEqual(list(self.cwd.iterdir()), [])
+
+    def test_medir_nao_contata_e_postar_nao_gasta(self):
+        for nome in ("postar", "anunciar", "atender", "medir"):
+            r = self.planejar(nome)
+            self.assertEqual(r["exigem_autorizacao_propria"], [] if nome == "medir" else [nome])
+            self.assertEqual(r["validacoes_tecnicas"], [])
+
+    def test_roteiro_rejeita_pedido_malformado_e_comando(self):
+        for valor in (None, [], ["tela", "tela"], ["indefinido"], ["postar", {}], "git"):
+            self.cli(2, {"objetivos": valor}, "roteiro")
+        self.cli(2, {"objetivos": ["anunciar"], "executar": True}, "roteiro")
+        self.assertEqual(list(self.cwd.iterdir()), [])
+
     def test_nove_etapas_e_revisao(self):
         dados = candidato()
         self.assertFalse(self.conferir(0, dados)["bloqueios"])
