@@ -2,6 +2,18 @@
 
 [Entrada vigente](../README.md). Registro historico, nao executar como instrucao atual. Para atualizar, seguir a versao vigente e aplicar apenas os recortes ainda pertinentes.
 
+## Entrega 2.5.0
+
+**Decisão e alcance.** [Pedido #94](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues/94). O responsável autorizou atualizar e publicar o método central, com instrução de entrada explícita. SEM_DNA_FUNCIONAL por ser uma mudança do pacote, sem edição de aplicações.
+
+**QUEM e COMMITS.** Assistente ChatGPT principal com revisão auxiliar de leitura. Base 49a1ddad2f8d57dd61648421d90c99550cb151bb. A PR vinculada ao pedido registra a revisão entregue, o diff e a integração.
+
+**FEZ.** Antes, um botão novo em tela existente podia seguir como ajuste direto. Agora a entrada central e o [modelo dos projetos](../templates/AGENTS.md) exigem confirmar a finalidade de cada construção ou alteração de tela ou função, inclusive correções de texto e aparência, pela [entrevista no chat](../skills/especificar/references/detalhes.md#entrevista-no-chat). O limite inclui o resumo e todas as especialidades. A cada passagem a IA deve mapear as ações e comparar função, utilidade, alvo e efeito. A primeira das nove etapas verifica essa preparação. O [auxiliar local](../skills/verificar/references/detalhes.md#coleta-automatica-de-controles) confere o material recebido. Permanecem a fila, o teste real das ligações, a execução paralela, os aceites, os oito blocos de fiscalização e as proteções de publicação.
+
+**CONFERIU e FALTA.** Consultar na PR os resultados estruturais, cenários, suíte, fiscalização e controles remotos. Para adotar, seguir [INSTALL](../INSTALL.md), recarregar e conferir a versão ativa. Comparar o AGENTS do consumidor com o modelo, preservar regras e decisões locais e obter a autorização própria quando exigida. Incorporar o bloco de entrevista e atualizar as rotas de criação e medição. Manter contagem e aprovações vigentes nas retomadas. Ensaiar botão novo, confirmação antes de uma correção, equivalência por efeito e recusa na confirmação. A publicação central não reescreve consumidores, instala monitor ou comprova ativação em outra sessão.
+
+**DESFAZER.** Em nova versão autorizada, reverter só o delta da PR e repetir as verificações centrais. Preservar os contratos aprovados, mapas, registros e proteções locais.
+
 ## Entrega 2.4.0
 
 **Decisão e alcance.** [Pedido #92](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues/92). Atualização e publicação do padrão central autorizadas pelo responsável na conversa protegida. SEM_DNA_FUNCIONAL por se tratar de método e ferramentas do pacote. Nenhum produto, dado de produção ou permissão foi alterado.

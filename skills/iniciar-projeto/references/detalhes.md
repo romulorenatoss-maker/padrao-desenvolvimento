@@ -62,7 +62,7 @@ Gravar so o fato ocorrido. ANALISADO nao diz que o sistema esta corrigido. O val
 
 AGENTS = identidade + comportamentos essenciais de entrada/fechamento + indice.
 
-- Preservar diretamente no AGENTS os blocos do modelo INICIO E RETOMADA, O PLANO OU RESUMO, RASTREABILIDADE e FECHAMENTO: releitura das determinacoes aplicaveis, respeito ao alcance/trabalho alheio, execucao verificada e conferencia do candidato final antes do commit, rastreabilidade de toda escrita e prova das decisoes ate o marco exigido. Nao mover esses gatilhos para uma referencia que a IA possa deixar de abrir.
+- Preservar diretamente no AGENTS os blocos do modelo INICIO E RETOMADA, pergunta de finalidade no chat, O PLANO OU RESUMO, RASTREABILIDADE e FECHAMENTO: releitura das determinacoes aplicaveis, respeito ao alcance/trabalho alheio, execucao verificada e conferencia do candidato final antes do commit, rastreabilidade de toda escrita e prova das decisoes ate o marco exigido. Nao mover esses gatilhos para uma referencia que a IA possa deixar de abrir.
 - Ao adotar em projeto existente, atualizar apenas a entrada autorizada, sem substituir protecoes locais nem copiar a skill.
 
 - Identidade: nome, repositorio, branch, pasta, ambiente, referencia publica do banco (nunca chave), deploy, sumario local, protecoes locais curtas, repositorio/ref/entrada do padrao, versao conferida, SETUP_PADRAO.

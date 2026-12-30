@@ -23,9 +23,9 @@ ROUTES = {
     "atualizar-versao": ("fila-de-pedidos", "auditar-projeto", "iniciar-projeto"),
     "especificar": ("tipos-de-tela", "fila-de-pedidos", "construir", "offline-app"),
     "tipos-de-tela": ("interface", "medir-tela", "especificar", "fiscal"),
-    "medir-tela": ("tipos-de-tela", "interface", "fila-de-pedidos"),
+    "medir-tela": ("tipos-de-tela", "interface", "fila-de-pedidos", "especificar"),
     "interface": ("tipos-de-tela", "medir-tela", "motion-principles", "desempenho-mobile"),
-    "prototipo": ("prototipo-real", "tipos-de-tela", "fila-de-pedidos"),
+    "prototipo": ("prototipo-real", "tipos-de-tela", "fila-de-pedidos", "medir-tela", "especificar"),
     "prototipo-real": ("prototipo", "banco-de-dados", "seguranca", "salvar-no-git", "verificar"),
     "construir": ("analisar", "especificar", "molde-de-modulo", "mapa-de-linhas", "verificar", "leveza",
                   "interface", "desempenho-mobile"),
@@ -52,7 +52,8 @@ FRAGMENTS = {
     "fila-de-pedidos": ("Ultimo numero usado", "ABERTO", "FEITO_AGUARDA_OK", "APROVADO_FALTA_DOCUMENTAR",
                         "A_CONFIRMAR", "APROVADO_AUTO", "voce pediu", "Fila:", "references/detalhes.md"),
     "especificar": ("precisa existir agora", "Vou construir", "NAO vou construir",
-                    "references/banco-de-perguntas.md"),
+                    "references/banco-de-perguntas.md", "No máximo 5 perguntas por pedido",
+                    "Confirmar sempre a finalidade", "inclusive no protótipo"),
     "tipos-de-tela": ("Gravo como padrao", "references/detalhes.md"),
     "medir-tela": ("Padronizo a tela inteira", "EDICAO_PEQUENA"),
     "molde-de-modulo": ("references/detalhes.md",),
@@ -441,6 +442,22 @@ def validate(root: Path) -> list[str]:
         for fragment in fragments:
             if fragment.casefold() not in skills.get(name, "").casefold():
                 errors.append(f"{name}: regra operacional ausente: {fragment}")
+    # Impedir que uma entrada antiga dispense a entrevista ou reabra o limite anterior.
+    for path in ("AGENTS.md", "templates/AGENTS.md"):
+        bloco = next((ln for ln in texts.get(path, "").splitlines()
+                      if ln.startswith("**Antes de criar algo ou alterar qualquer tela,")), "")
+        if not all(s in bloco for s in ("perguntar a finalidade no chat", "correção", "remoção",
+                                        "No máximo 5 perguntas por pedido", "confirmação do resumo",
+                                        "Sem aprovação explícita do resumo vigente, não implementar")):
+            errors.append(f"{path}: entrevista de finalidade incompleta")
+    for path in ("templates/AGENTS.md", "skills/iniciar-projeto/SKILL.md",
+                 "skills/iniciar-projeto/references/detalhes.md"):
+        if "INICIO E RETOMADA, pergunta de finalidade no chat, O PLANO OU RESUMO" not in texts.get(path, ""):
+            errors.append(f"{path}: preservar entrevista na instalacao")
+    for path, body in texts.items():
+        if path == "README.md" or path.startswith(("skills/especificar/", "skills/offline-app/")):
+            if re.search(r"\b(?:10 perguntas|teto de 10|contagem de 10|escolha das 10)\b", body, re.I):
+                errors.append(f"{path}: limite antigo de perguntas")
     # O contrato escrito e os exemplos devem acompanhar o executor da distribuicao.
     passos = document_section(skills.get("verificar", ""), "## Passos")
     guia = texts.get("skills/verificar/references/detalhes.md", "")

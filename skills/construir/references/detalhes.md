@@ -58,7 +58,7 @@ Requisito/identificacao -> dono -> codigo e assets -> entrada/contrato/RPC -> da
 
 ## Entrada obrigatoria e construcao conectada
 
-- Pedido direto e claro ja autoriza construir no ambiente local de prototipo: dizer o entendimento em uma frase e executar na mesma sessao, sem parar em promessa ou pergunta de inicio. Correcao fiel ao contrato usa o caminho curto de `especificar`; nao dispensa a leitura.
+- Toda criação ou alteração de tela ou função passa antes pela entrevista e resumo aprovado de `especificar`, inclusive ajuste, correção, remoção e protótipo. Reutilizar a confirmação vigente do mesmo pedido durante o ciclo de correções.
 - Decisao ou autorizacao ausente bloqueia so a parte dependente; o trecho independente segue.
 - Cada elemento novo ou alterado tem tarefa e efeito definidos. Nao fabricar botao, aba, campo ou funcao para parecer completo.
 - Localizar contratos, dados e consumidores reais antes de conectar. Capacidade ausente nasce no dono correto com necessidade aprovada, nunca como modulo paralelo. Preservar a compatibilidade dos consumidores.

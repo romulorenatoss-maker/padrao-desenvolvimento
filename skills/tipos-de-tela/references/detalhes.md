@@ -56,7 +56,7 @@ Regras da referencia:
 - Padroes por tarefa (os tipos de tela) compoem o mesmo sistema. Excecao e desvio da referencia aprovada, nao variacao de layout ja prevista.
 - Nao construir catalogo inteiro para uma unica funcao. Com referencia aprovada: reutilizar, sem reabrir perguntas resolvidas.
 
-Faltando referencia ou escolha indispensavel, seguir [proposta estrutural](#proposta-estrutural-quando-falta-referencia). Havendo referencia suficiente, executar o alcance ja autorizado sem nova entrevista. Registrar o percurso pela [consulta e justificativa](#consulta-e-justificativa-antes-da-escrita); o `fiscal` confere a origem da escolha, nao so a existencia de um link.
+Faltando referencia ou escolha indispensavel, seguir [proposta estrutural](#proposta-estrutural-quando-falta-referencia). Referência suficiente resolve o molde. Continua obrigatória a confirmação da finalidade do pedido por `especificar`. Registrar o percurso pela [consulta e justificativa](#consulta-e-justificativa-antes-da-escrita); o `fiscal` confere a origem da escolha, nao so a existencia de um link.
 
 ## Catalogo local e promocao de uma peca
 
@@ -126,7 +126,7 @@ Sem resolver a referencia de uma parte dependente, nao inventar sua identidade p
 
 Quando a consulta nao acha tipo/composicao aprovada compativel:
 
-1. Coisa nova passa antes por `especificar`; a pergunta que depende de tipo sem referencia diz isso no texto e nao marca "(Recomendado)" por referencia.
+1. Criação ou alteração passa antes por `especificar`; a pergunta que depende de tipo sem referencia diz isso no texto e nao marca "(Recomendado)" por referencia.
 2. Construir o recorte no ambiente local com uma estrutura concreta: ordem e posicao de titulo/subtitulo, abas, contexto/acoes, busca/filtros, conteudo e rodape conforme a tarefa. Usar as pecas existentes mesmo quando a composicao e nova; nao adicionar controle sem finalidade so para preencher a estrutura.
 3. Mostrar e fazer a pergunta 1 da skill, dizendo o que foi reutilizado, o que e novo, a adaptacao de largura/modo e o motivo.
 4. Se o responsavel indicar uma tela como exemplo: consultar sua fonte/revisao, explicitar o que sera herdado e perguntar so a lacuna que restar. Referencia inacessivel: obter a fonte/recorte necessario, sem alegar que nao existe nem inventar seu conteudo.

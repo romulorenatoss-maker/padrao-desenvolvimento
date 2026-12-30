@@ -21,7 +21,7 @@ description: "Use quando pedir offline, app Android/iOS/Windows, instalacao ou a
 ## Passos
 1. Offline/app/update -> fechar as decisoes ausentes e o resumo de `especificar`; respeitar respostas e autorizacoes ja dadas. Tela sem offline autorizado nasce `so_online`; login offline autorizado valida usuario/senha localmente, inclusive primeiro uso provisionado.
 2. Antes de perguntar -> abrir references/detalhes.md e ler o documento da tela, a linha dela no mapa e o padrao tecnico (sem dono de offline: criar a secao no padrao tecnico); pergunta ja respondida em documento ou no proprio pedido nao e feita.
-3. Resolver as 4 perguntas (mais 1 se incluir celular), uma por vez, e fechar o resumo de `especificar`: tecnologia por destino, nivel e motivo; Mapa do mobile (ausente = item a criar); atualizacao ao entrar. Destino ja dito: primeira resposta traz a escolha fundamentada; perguntar so o restante.
+3. Checar os temas aplicáveis no pacote único de `especificar` e fechar o resumo: tecnologia por destino, nivel e motivo; Mapa do mobile (ausente = item a criar); atualizacao ao entrar. Destino ja dito: primeira resposta traz a escolha fundamentada; perguntar so o restante.
 4. TECNOLOGIA -> aplicar a arvore por destino: nivel 1 navegador; nivel 2 casca com UI compartilhada e adaptadores; nivel 3 outra linguagem, so com decisao no padrao tecnico. Conferir cofre, persistencia, hardware e build de cada destino; subir de nivel por requisito ou evidencia, nunca por moda.
 5. CONTRATO UNICO -> a regra oficial e a do servidor, que revalida tudo que o aparelho envia; copia de regra em outra linguagem so com linha no mapa e arquivo de exemplos (entrada -> resultado) que roda em todas as linguagens; tela chama regra, regra pede ao adaptador; condicao de plataforma so em adaptador; app fala so com a API do sistema (pastas e nomes: `molde-de-modulo`).
 6. MAPA DO MOBILE -> uma linha por campo/regra compartilhado; ler a linha e resolver o alcance entre copias (nao repetir autorizacao ja dada). Copia nova entra no mesmo lote; chave local declara usuario/empresa e "quando apaga". Registrar provisionamento, concessao local, recibos, conflitos e atribuicao pelo contrato de `desempenho-mobile`.
@@ -31,7 +31,7 @@ description: "Use quando pedir offline, app Android/iOS/Windows, instalacao ou a
 10. Peca visual sem referencia (tela "Atualizando", aviso de pendente, faixa sem rede) -> construir, mostrar e perguntar se grava como padrao (`tipos-de-tela`).
 
 ## Perguntas ao responsavel
-Uma por vez; a primeira opcao e a que o documento da tela indicar; sempre com "Outra: descreva".
+Alternativas, sem bloco adicional. Só lacunas no limite de `especificar`, inclusive mapa. Fonte primeiro e opção livre.
 
 1. "Onde isso vai ser usado?" (pode marcar mais de um) - Tablet ou computador pelo navegador / Celular Android / Computador Windows com icone proprio / iPhone.
 2. "Quanto tempo essa pessoa fica sem internet de uma vez?" - Alguns minutos / O dia inteiro / Varios dias.

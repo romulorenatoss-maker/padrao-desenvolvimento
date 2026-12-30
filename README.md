@@ -1,9 +1,9 @@
 # Padrao de Desenvolvimento
 
-Versao: 2.4.0
+Versao: 2.5.0
 Repositorio oficial: `romulorenatoss-maker/padrao-desenvolvimento`.
 
-Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar todo pedido numa fila, perguntar antes de criar coisa nova, montar a tela no prototipo local, construir no real so o aprovado, documentar e conferir antes de salvar. Instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
+Orienta IAs (Claude, Codex ou outra) a trabalhar com o mesmo metodo: guardar todo pedido numa fila, perguntar a finalidade antes de criar ou alterar uma tela, montar a tela no prototipo local, construir no real so o aprovado, documentar e conferir antes de salvar. Instrucoes de skill nao garantem obediencia perfeita nem ausencia de erros.
 
 ## Entrada — o que a IA faz primeiro
 
@@ -28,20 +28,20 @@ Para implementar, abrir [verificar](skills/verificar/SKILL.md) durante a analise
 | Para que servem diff, commit e PR; como conferir cada etapa | [Conceitos](skills/salvar-no-git/references/detalhes.md#diff-commit-e-pr-finalidade) e [marcos](skills/salvar-no-git/references/detalhes.md#conferencia-por-etapa) |
 | Pergunta, aprovacao, recusa e retencao da prova | [Proveniencia](skills/fila-de-pedidos/references/detalhes.md#proveniencia-das-decisoes-e-retencao) |
 | O que o fiscal precisa varrer | [Lista transversal](skills/fiscal/references/lista.md#varredura-de-rastreabilidade-e-decisoes) |
-| Alteracoes deste pacote e sua origem | [Entrega 2.4.0](docs/historico-distribuicao.md#entrega-240), [historico](docs/historico-distribuicao.md), [issues](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues), [PRs](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pulls) e [commits](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/commits/main/) |
+| Alteracoes deste pacote e sua origem | [Entrega 2.5.0](docs/historico-distribuicao.md#entrega-250), [historico](docs/historico-distribuicao.md), [issues](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/issues), [PRs](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/pulls) e [commits](https://github.com/romulorenatoss-maker/padrao-desenvolvimento/commits/main/) |
 
 ## Catalogo — fonte unica
 
-A tabela e o catalogo nominal conferido pelo validador: tem exatamente as pastas de `skills/` e os mesmos nomes do indice do modelo de AGENTS. O projeto preserva o indice e os blocos essenciais de inicio, plano, rastreabilidade e fechamento do modelo diretamente no AGENTS; os detalhes ficam nas skills donas. Nao copiar o manual completo, contagem de skills ou comando de instalacao.
+A tabela e o catalogo nominal conferido pelo validador: tem exatamente as pastas de `skills/` e os mesmos nomes do indice do modelo de AGENTS. O projeto preserva o indice e os blocos essenciais de inicio, pergunta de finalidade no chat, plano, rastreabilidade e fechamento do modelo diretamente no AGENTS; os detalhes ficam nas skills donas. Nao copiar o manual completo, contagem de skills ou comando de instalacao.
 
 | Skill | Quando consultar | Responsabilidade |
 |---|---|---|
 | [fila-de-pedidos](skills/fila-de-pedidos/SKILL.md) | Toda mensagem do responsavel (fila primeiro) | Guardar, achar, atualizar e encerrar todo pedido; ficha numerada; aceite so pelo ok do responsavel. |
 | [analisar](skills/analisar/SKILL.md) | Comecar qualquer tarefa (projeto, versao, o que ler, impacto, arquivo novo) | Identidade, leitura minima, cobertura integral da tela por dominio, impacto e gate de arquivo novo. |
 | [atualizar-versao](skills/atualizar-versao/SKILL.md) | Versao do padrao diferente ou recem-atualizada | Comparar a versao instalada com a oficial, atualizar e oferecer a padronizacao do que a versao nova determina. |
-| [especificar](skills/especificar/SKILL.md) | Criar coisa nova: tela, aba, modal, relatorio, regra, tabela, engrenagem, ligacao entre modulos | Ate 10 perguntas com opcoes, pergunta de corte e resumo vou/nao vou construir antes de construir. |
+| [especificar](skills/especificar/SKILL.md) | Toda construção ou alteração de tela ou função | Entrevista obrigatória no chat com alternativas e até 5 perguntas incluindo o ok do resumo. |
 | [tipos-de-tela](skills/tipos-de-tela/SKILL.md) | Tela, aba, modal, lista, menu, botao ou peca nova | Catalogo de pecas e de tipos de tela com molde aprovado; tela nova copia o molde e muda so os dados. |
-| [medir-tela](skills/medir-tela/SKILL.md) | Mudar um ponto de tela que ja existe; padronizar tela | Medir a tela inteira contra o catalogo, fazer o ponto e propor padronizar; mapa visual da tela. |
+| [medir-tela](skills/medir-tela/SKILL.md) | Cada passagem por tela, aba ou modal | Mapear ações, ligações e duplicidades, medir a tela e propor ajustes. |
 | [interface](skills/interface/SKILL.md) | Visual sem referencia, tema, site, loja, ferramenta de design | Metodo de design e tema do sistema, estados, listas, acervo de design e MCPs comuns a Claude e Codex. |
 | [motion-principles](skills/motion-principles/SKILL.md) | Animacao, transicao, carregamento com movimento | Pacote importado de movimento, com licenca propria, acessibilidade e movimento com finalidade. |
 | [prototipo](skills/prototipo/SKILL.md) | Montar ou revisar tela no prototipo local | Montar e revisar tela no ambiente local, na fonte unica ativa, com dados ficticios e sem publicar. |
@@ -149,6 +149,10 @@ Esta entrega prepara a externalizacao; a origem oficial continua `romulorenatoss
 ## Entrega 2.4.0
 
 A partir da analise, `verificar` conduz as nove etapas. Cada comportamento alterado recebe teste automatico. Testes independentes rodam em paralelo e resultados incompletos bloqueiam a passagem correspondente. O [auxiliar de execucao e conferencia](skills/verificar/references/detalhes.md#execucao-paralela-e-conferencia) complementa os comandos do projeto. Para adotar, seguir o [historico de distribuicao](docs/historico-distribuicao.md#entrega-240). O [contrato de utilidade](skills/especificar/references/detalhes.md#utilidade-e-equivalencia-das-acoes) compara referencias, alvos e efeitos para evitar botoes duplicados. A atualizacao preserva os aceites e nao instala CI ou ferramentas nos consumidores.
+
+## Entrega 2.5.0
+
+A [entrevista no chat](skills/especificar/references/detalhes.md#entrevista-no-chat) começa após o [mapa de ações](skills/medir-tela/references/detalhes.md#mapa-de-acoes). Toda criação ou alteração de tela ou função exige confirmar a finalidade antes de implementar. A confirmação conta no limite, inclusive em pedidos de app ou offline. Mesmo uma correção pontual recebe uma pergunta de confirmação quando a finalidade já está clara. A primeira das nove etapas confere o mapa e a decisão. O [histórico](docs/historico-distribuicao.md#entrega-250) explica como adotar o modelo de entrada e testar os controles.
 
 ## Historico
 

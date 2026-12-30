@@ -1,76 +1,63 @@
 ---
 name: especificar
-description: 'Use quando o pedido criar algo que ainda nao existe (tela, aba, modal, relatorio, tabela, regra, engrenagem, ligacao entre modulos, offline): perguntar antes, com opcoes prontas, e so construir com o ok do resumo.'
+description: 'Use quando o pedido criar algo ou mudar uma tela ou função, inclusive para corrigir ou remover. Investigue as ações, ofereça possibilidades no chat e aguarde a aprovação antes de construir.'
 ---
 
 # Especificar
 
-Redacao completa: [references/detalhes.md](references/detalhes.md).
+[Detalhes e exemplos](references/detalhes.md).
 
 ## Quando usar
-- "Quero uma tela de...", "cria um relatorio", "faz uma aba para...".
-- "A partir de agora, quando X entao Y."
-- "Liga o modulo A no B", "isso precisa funcionar sem internet".
-E novo somente se cria item de menu, rota, aba, modal, relatorio, tabela ou coluna de banco, regra, engrenagem ou efeito em outro modulo que ainda nao existe.
 
-Nao usar: campo, botao, coluna de lista, texto ou correcao em tela existente (direto por `medir-tela` e `construir`); decisao ja escrita no documento dono, na fila ou no catalogo (citar a fonte e construir); pedido de ideia ou analise (so proposta).
+- Toda construção ou alteração de tela ou função exige entrevista no chat. Inclui tela, aba, modal, botão, link, filtro, campo, coluna, relatório, menu, regra, tabela, engrenagem, integração, app ou comportamento novo em algo existente, inclusive no protótipo.
+- Inclui ajustar texto, aparência ou posição, corrigir defeito, remover, padronizar e alterar indiretamente por regra, dado ou componente compartilhado. Perguntar a finalidade mesmo em edição pequena. Só análise ou ideia sem execução entrega a proposta sem exigir entrevista.
+- Retomada do mesmo pedido com resumo já aprovado e vigente mantém o ok. Cada novo pedido de mudança tem seu próprio pacote, mesmo com referência pronta.
 
 ## Consulte antes
-1. Entrada da tarefa ja feita por `analisar`; ficha do pedido e pedidos da mesma tela: `fila-de-pedidos`.
-2. Documento dono da tela ou da regra (pelo sumario do projeto).
-3. Catalogo (`tipos-de-tela`) e tela mais parecida aberta no ambiente local.
-4. [references/banco-de-perguntas.md](references/banco-de-perguntas.md): texto pronto das perguntas.
-5. `## Especificacao aprovada` do item: se outra IA ja gravou, nao perguntar de novo; conferir em `duas-ias` se ela ainda esta ativa nos arquivos e construir por ela.
+
+1. Entrada de `analisar`, ficha e respostas em `fila-de-pedidos`, inclusive trabalho de outra IA em `duas-ias`.
+2. Documento dono, contratos, código, dados, permissões e consumidores.
+3. Catálogo de `tipos-de-tela`, tela atual e referência local mais próxima.
+4. [Banco de perguntas](references/banco-de-perguntas.md) e, quando aplicável, árvore de `offline-app`.
 
 ## Passos
-1. **Preparo.** Classificar (objetivo, entrada, responsabilidade, regras, informacao, acoes, integracao, visual, aceite) como `RESOLVIDO_PELO_PEDIDO`, `RESOLVIDO_PELO_SISTEMA`, `PRECISA_DECISAO` ou `NAO_SE_APLICA`. So `PRECISA_DECISAO` vira pergunta. Decisao anterior achada: apresentar primeiro, com a fonte.
-2. **Primeira pergunta = tipo de tela** (T1). Antes, abrir a Tabela de tipos de `tipos-de-tela` (references/detalhes.md): a pergunta tipica do tipo entra nas 10; catalogo sem tela molde: perguntar qual e. Pedido sem tela (regra, dado): registrar `NAO_SE_APLICA` e comecar por "Isto entra onde?" (O1).
-3. **Ate 10 perguntas, uma por vez**, com a tela aberta, comecando por "Pedido N: <resumo em uma frase>". Cada pergunta ja traz a resposta tirada da referencia como primeira opcao, com "(Recomendado)": "Em [ref] e assim: [...]. Faco igual?". Zero pergunta em aberto: ir direto ao resumo.
-4. **Escolha das 10.** Classe 1, entra sempre: banco, dinheiro, estoque, permissao, menu e modulo dono (O1), carga da lista ao abrir (Carga), termo de negocio ambiguo (venda, receita), efeito em outro modulo. Classe 2, se sobrar vaga: abas, colunas, filtros, botoes, tela x modal, em um pacote por referencia. Classe 3, nunca: cor, tamanho, posicao, borda. Passou de 10: o resto segue a referencia e aparece em "Assumi igual a".
-5. **Pergunta de corte** (ocupa uma das 10): listar o que a IA pensou em criar sem ser pedido; a recomendada e nao criar. Item nao marcado nao e construido e entra em "NAO vou construir". Nada alem do pedido: declarar no resumo e nao perguntar.
-6. **Resumo (sempre, curto) e ok.** So o ok libera construir no ambiente local; esse ok NAO e o aceite da tela pronta. "Ajustar" refaz so o ponto e repete o resumo. Silencio ou outro assunto nao aprovam.
-7. **Gravar e seguir.** Com o ok, gravar `## Especificacao aprovada` no documento da tela e seguir para `tipos-de-tela` (tela) ou `molde-de-modulo` (modulo, regra, dado) e `construir`.
-8. **[Utilidade](references/detalhes.md#utilidade-e-equivalencia-das-acoes).** Botao ou campo exige comparar tarefa, usuario, rotulo-verbo, efeito e prova. `SEM_TAREFA_COMPROVADA` nao entra. Cancelar, voltar, fechar, tentar de novo e acessibilidade entram sem pedido.
-9. **Offline ou app.** Nao construir antes: as perguntas e a arvore de tecnologia sao de `offline-app`; o resumo traz tecnologia pela arvore, Mapa do mobile e atualizacao ao entrar; o teto de 10 e do pedido inteiro.
-Duvida bloqueia so a parte dependente. O ok do resumo nao autoriza dado oficial, permissao concedida, commit nem publicacao (`banco-de-dados`, `seguranca`, `salvar-no-git`, `prototipo-real`).
+
+1. **Mapear antes de propor.** Em cada passagem, levantar automaticamente todas as ações da tela, abas e modais com `medir-tela`. Rastrear até o resultado. Para tela inédita, mapear entrada e referência e separar o proposto. Repetir na entrega.
+2. **Comparar.** Seguir o [contrato de utilidade](references/detalhes.md#utilidade-e-equivalencia-das-acoes). Informar no chat o que já existe, o que parece duplicado, sem tarefa ou sem ligação, com evidência e recomendação. Não apagar legado nem criar mais um atalho por conta própria.
+3. **Preparar o pacote.** Conferir objetivo, entrada, responsabilidade, informação, regras, ações, integrações, visual e aceite. Marcar RESOLVIDO_PELO_PEDIDO, RESOLVIDO_PELO_SISTEMA, PRECISA_DECISAO, NAO_SE_APLICA ou NAO_DESCOBERTO. Citar decisões e fontes. Converter só as dúvidas de negócio em escolhas concretas.
+4. **Entrevistar.** No máximo 5 perguntas por pedido, incluindo corte e aprovação do resumo. Reservar a última para o resumo. Até quatro decisões, uma por pergunta. Mostrar juntas no chat as independentes, adaptar as dependentes à resposta. Contar também as de outras skills, agentes e retomadas. Seguir o [roteiro](references/detalhes.md#entrevista-no-chat).
+5. **Escolher.** Priorizar o resultado desejado, o que ver e como operar, quais comandos fazem sentido e onde cada um atua. Explicar consequências e riscos. Não deduzir acesso, dinheiro, estoque, exclusão, destino ou dado oficial. Usar tipo, molde, carga, mapa e corte como verificações internas quando resolvidos.
+6. **Confirmar sempre a finalidade.** Se o resultado desejado for incerto, a primeira pergunta esclarece a tarefa. Mesmo com tudo definido, enviar uma pergunta com a solução concreta e opções de confirmar, ajustar ou cancelar. Sem ok expresso do resumo vigente, não construir. Ajuste invalida o trecho e consome o saldo ao reconfirmar. Nunca fazer sexta pergunta. No limite, registrar o que falta e aguardar manifestação espontânea. Só liberar parte independente explicitamente aprovada.
+7. **Gravar e seguir.** Com o ok, atualizar a especificação antes do primeiro arquivo da construção. Seguir por `tipos-de-tela` ou `molde-de-modulo` e `construir`. O ok local é distinto de aceite da entrega, permissão, banco oficial, commit e publicação.
 
 ## Perguntas ao responsavel
-**T1 (primeira).** "Pedido N: [resumo]. Que tipo de tela e esta?"
-- [tipo da referencia mais parecida], igual a [tela ref] (Recomendado) / [outro tipo do catalogo] / Nao e tela: e regra ou dado / Outra: descreva
-**Carga (sempre, em lista ou relatorio).** "Quanto de [lista] aparece ao abrir?" - Primeira pagina, 50 linhas (Recomendado) / So depois de filtrar / Tudo / Outra: descreva
-**Corte.** "Pensei em incluir isto, que voce nao pediu: [lista]. Isso precisa existir agora?"
-- Nenhum, so o que pedi (Recomendado) / [uma opcao por item] / Outra: descreva
-**Resumo.** "Entendi assim:
-- Vou construir: [tela/aba/modal, com as acoes].
-- Ao salvar: [o que grava e o que gera em outro modulo]. Ao cancelar/desfazer: [efeito].
-- Quem pode: [perfis].
-- De onde vem o dado: [origem].
-- Assumi igual a [ref]: [itens nao perguntados].
-- NAO vou construir: [itens cortados].
-- Vou documentar em: [documento dono]. O fiscal confere: [itens verificaveis].
-Esta certo?"
-- Construir assim (Recomendado) / Ajustar um ponto: diga / Cancelar / Outra: descreva
-Demais perguntas: copiar de `references/banco-de-perguntas.md`, trocando [ref] pelo nome real.
+
+Abrir com “Pedido N — [objetivo]. Encontrei [função e efeito].” Usar a caixa de perguntas do chat, numerar n/5 e aceitar resposta livre. Mostrar opções reais, recomendação fundamentada primeiro e consequência em linguagem simples.
+
+- “O que você quer conseguir em [local]?” Oferecer as alternativas viáveis descobertas, como consultar ou também editar.
+- “Como prefere fazer isso?” Indicar tela, aba ou modal e o conteúdo essencial de cada caminho.
+- “Qual ação deve ficar disponível em [estado]?” Mostrar o que dá para reutilizar.
+- “Ao [ação], o que deve acontecer em [destino]?” Explicar o que muda e o que permanece.
+- Corte opcional, no lugar de uma decisão. “Isso precisa existir agora?” Recomendar manter só o pedido.
+- Resumo obrigatório. “Para [finalidade], vou fazer o seguinte. Vou construir [fluxo, campos e perfis]. [Botão] → [função e destino] → [resultado]. [Origem, falha, cancelar e desfazer]. Assumi igual a [referência]. NAO vou construir [cortes]. Registro em [dono] e confiro [teste]. É esse o resultado que você quer que eu implemente?” Oferecer Construir assim / Ajustar / Cancelar.
+
+Para ajuste simples, resumir em uma frase. “Para evitar confundir salvar com enviar, vou mudar ‘Confirmar’ para ‘Salvar rascunho’ e manter a gravação sem envio. É esse o resultado que você quer?” Confirmar / Ajustar / Cancelar. Se a finalidade for desconhecida, esclarecer antes de oferecer o resumo.
 
 ## Onde documentar
-| Coisa | Destino |
+
+| Informação | Destino |
 |---|---|
-| Resumo aprovado de tela, aba ou modal | Secao de titulo fixo `## Especificacao aprovada` no documento da tela; uma subsecao `### <aba ou modal>` por item, substituida no lugar, nunca duplicada |
-| Resumo aprovado de regra ou dado | Mesma secao, no documento dono da regra |
-| Conteudo da secao | Primeira linha "Pedido N, DD/MM/AAAA"; o resumo; a tabela `Acao \| O que faz \| Efeito em outro modulo \| Como confiro`, uma linha por botao, filtro ou link |
-| Pergunta pendente, item "depois", feito ou nao feito | Ficha do pedido em `fila-de-pedidos` ("depois" = ficha nova); nenhum arquivo por tarefa |
-| Documento de tela nova e seus indices | `documentacao` |
+| Resumo aprovado | `## Especificacao aprovada` no documento da tela ou regra. Primeira linha “Pedido N, DD/MM/AAAA”. Atualizar no lugar, uma subseção por aba ou modal. |
+| Cada ação, filtro ou link | Tabela `Acao \| O que faz \| Efeito em outro modulo \| Como confiro`, ligada ao mapa da tela. |
+| Contagem, respostas, pendências e estado | Ficha existente em `fila-de-pedidos`. “Depois” vira ficha própria quando pedido. Sem arquivo por tarefa. Documento novo segue `documentacao`. |
 
 ## O fiscal confere
-- Cada linha de "Vou construir" existe no ambiente local e faz o que a tabela diz. [leitura]
-- Nada de "NAO vou construir" aparece no diff. [leitura]
-- A secao `## Especificacao aprovada` existe para tela nova. [maquina*] (verificador do projeto; sem ele, leitura)
-- Nenhum botao ou campo sem efeito ou sem tarefa. [leitura]
-- Foram no maximo 10 perguntas, a primeira foi o tipo de tela e houve ok ao resumo antes do primeiro arquivo escrito. [leitura]
-Fechamento: `verificar` e `fiscal`.
+
+- Mapa anterior e final, opções derivadas das fontes, contagem e ok antes da construção em toda criação ou mudança, inclusive pontual. [leitura]
+- Especificação vigente, cada ação útil ligada ao resultado e testada, nenhum corte no diff. [leitura] [maquina*] quando disponível
+Fechar por `verificar` e `fiscal`.
 
 ## Sem recurso
-- **Sem menu de opcoes:** opcoes numeradas (1, 2, 3 e "Outra: descreva"), respondidas pelo numero.
-- **Sem escolha multipla (pergunta de corte):** itens numerados e "responda os numeros, ou 0".
-- **Sem navegador ou tela aberta:** citar a referencia pelo nome e documento e dizer "nao abri a tela"; nao marcar recomendado sem ler a referencia.
-- **Sem subagente:** a mesma IA faz o preparo e a conferencia do fiscal em passada separada e avisa "sem fiscal separado".
+
+- Sem caixa de opções, numerar no próprio chat e oferecer “Outra resposta”. Corte múltiplo aceita números ou zero.
+- Sem navegador, declarar o limite. Usar fontes acessíveis, sem alegar prova visual ou recomendar referência não lida. Sem subagente, fazer passada separada e informar “sem fiscal separado”.
