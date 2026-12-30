@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
@@ -29,6 +30,106 @@ def texto(valor):
 
 def identificador(nome):
     return re.fullmatch(r"[1-9]\.[a-z0-9][a-z0-9_-]{0,62}", nome)
+
+
+class Controles(HTMLParser):
+    """Coleta passiva de um recorte do DOM, sem executar código ou copiar valores."""
+
+    PAPEIS = set(("button link menuitem menuitemcheckbox menuitemradio tab switch checkbox "
+                  "radio combobox option slider spinbutton textbox searchbox treeitem").split())
+
+    def __init__(self):
+        super().__init__()
+        self.itens = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        papeis = (a.get("role") or "").lower().split()
+        if tag == "input" and (a.get("type") or "").lower() == "hidden":
+            return
+        if not (tag in {"button", "input", "textarea", "select", "summary"}
+                or (tag in {"a", "area"} and "href" in a)
+                or self.PAPEIS.intersection(papeis)
+                or {"data-controle", "data-action", "onclick", "onchange", "onkeydown",
+                    "onsubmit", "aria-haspopup", "aria-keyshortcuts", "contenteditable",
+                    "tabindex"}.intersection(a)):
+            return
+        nome = a.get("data-controle") or a.get("data-testid") or ""
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", nome):
+            nome = f"@{len(self.itens) + 1}"
+        self.itens.append({"controle": nome, "tag": tag})
+
+
+def mapear(dados):
+    """Cruza candidatos do DOM com a investigação de uma única situação da tela."""
+    if not isinstance(dados, dict) or set(dados) - {"html", "vinculos"} or not texto(dados.get("html")):
+        raise ValueError("informe html de um contexto")
+    vinculos = dados.get("vinculos", {})
+    if not isinstance(vinculos, dict) or not all(isinstance(v, dict) for v in vinculos.values()):
+        raise ValueError("vinculos invalidos")
+    if any("sem_efeito" in v and type(v["sem_efeito"]) is not bool for v in vinculos.values()):
+        raise ValueError("sem_efeito requer booleano")
+    dom = Controles()
+    dom.feed(dados["html"])
+    dom.close()
+    nomes = Counter(item["controle"] for item in dom.itens)
+    grupos = {}
+    for item in dom.itens:
+        nome = item["controle"]
+        v = vinculos.get(nome, {})
+        alertas = item["alertas"] = []
+        if nomes[nome] > 1:
+            alertas.append("IDENTIFICADOR_REPETIDO")
+            continue
+        if not v:
+            alertas.append("NAO_VERIFICADO")
+            continue
+        if not texto(v.get("tarefa")):
+            alertas.append("SEM_TAREFA_COMPROVADA")
+        if not texto(v.get("prova")):
+            alertas.append("NAO_VERIFICADO")
+        if v.get("sem_efeito") is True and texto(v.get("prova")):
+            alertas.append("SEM_EFEITO")
+            continue
+        if not all(texto(v.get(k)) for k in ("funcao", "destino", "alvo", "efeito")):
+            alertas.append("VINCULO_INCOMPLETO")
+        if texto(v.get("alvo")) and texto(v.get("efeito")):
+            chave = (v["alvo"].strip(), v["efeito"].strip())
+            grupos.setdefault(chave, []).append(item)
+    for grupo in grupos.values():
+        if len(grupo) > 1:
+            for item in grupo:
+                item["alertas"].append("POSSIVEL_DUPLICATA")
+    sem_controle = len(set(vinculos) - set(nomes))
+    return {"controles": dom.itens, "vinculos_sem_controle": sem_controle,
+            "revisar": not dom.itens or bool(sem_controle) or any(i["alertas"] for i in dom.itens)}
+
+
+def entrevista(dados, revisao):
+    """Confere o registro sem inferir intenção, analisar mensagens ou conceder aprovação."""
+    if (not isinstance(dados, dict) or not isinstance(dados.get("perguntas"), list)
+            or not isinstance(dados.get("pendencias"), list)):
+        raise ValueError("informe perguntas e pendencias do escopo")
+    perguntas = dados["perguntas"]
+    bloqueios = []
+    if not texto(dados.get("finalidade")):
+        bloqueios.append("FINALIDADE_AUSENTE")
+    if dados["pendencias"]:
+        bloqueios.append("DECISAO_PENDENTE")
+    if not 1 <= len(perguntas) <= 5:
+        bloqueios.append("CONTAGEM_INVALIDA")
+    for p in perguntas:
+        if not isinstance(p, dict) or p.get("tipo") not in ("decisao", "resumo"):
+            raise ValueError("esperada decisao ou resumo")
+        if p["tipo"] == "decisao" and p.get("resposta") != "respondida":
+            bloqueios.append("RESPOSTA_PENDENTE")
+        if p["tipo"] == "resumo" and p.get("resposta") not in ("aprovado", "ajustar"):
+            bloqueios.append("RESUMO_NAO_APROVADO")
+    ultimo = perguntas[-1] if perguntas else {}
+    aprovado = ultimo.get("tipo") == "resumo" and ultimo.get("resposta") == "aprovado"
+    if not aprovado or ultimo.get("revisao") != revisao or not texto(ultimo.get("evidencia")):
+        bloqueios.append("SEM_OK_VIGENTE")
+    return bloqueios
 
 
 def acoes(dados):
@@ -161,6 +262,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="acao", required=True)
     sub.add_parser("acoes", help="comparar acoes de um contexto por alvo e efeito")
+    sub.add_parser("mapear", help="inventariar candidatos do HTML local sanitizado")
+    chat = sub.add_parser("entrevista", help="conferir finalidade e aceite antes de editar")
+    chat.add_argument("--revisao", required=True)
     rodar = sub.add_parser("rodar", help="somente comandos locais autorizados")
     checar = sub.add_parser("conferir", help="ler JSON da entrada padrao")
     for comando in (rodar, checar):
@@ -172,12 +276,20 @@ def main():
     args = parser.parse_args()
     try:
         dados = json.load(sys.stdin, object_pairs_hook=objeto)
+        if args.acao == "mapear":
+            resultado = mapear(dados)
+            print(json.dumps(resultado))
+            return int(resultado["revisar"])
         if args.acao == "acoes":
             divergencias = acoes(dados)
             print(json.dumps({"divergencias": divergencias}))
             return int(bool(divergencias))
         if not texto(args.revisao):
             raise ValueError("revisao vazia")
+        if args.acao == "entrevista":
+            bloqueios = entrevista(dados, args.revisao)
+            print(json.dumps({"total": len(dados["perguntas"]), "bloqueios": bloqueios}))
+            return int(bool(bloqueios))
         if args.acao == "conferir":
             bloqueios = conferir(dados, args.revisao, args.ate)
             print(json.dumps({"ate": args.ate, "bloqueios": bloqueios}))

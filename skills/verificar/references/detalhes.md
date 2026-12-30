@@ -8,7 +8,7 @@ Usar os nove passos de [verificar](../SKILL.md) como sequência de decisão. Com
 
 | Etapa | Como executar | Como decidir se pode avançar |
 |---|---|---|
-| 1. Regras | Ler o pedido, as regras vigentes e os consumidores. Para cada ação, definir entrada, resultado observável, erro esperado, dependências e forma de conferir. Incluir o que deve desaparecer. Identificar o estágio e as autorizações. | Conferir o plano contra o pedido completo. Descrever cada efeito com um critério testável. Obter o resumo aprovado quando exigido e resolver lacunas antes de iniciar o trecho dependente. |
+| 1. Regras | Ler o pedido, as regras vigentes e os consumidores. Para cada ação, definir entrada, resultado observável, erro esperado, dependências e forma de conferir. Incluir o que deve desaparecer. Identificar o estágio e as autorizações. | Conferir o plano contra o pedido completo. Descrever cada efeito com um critério testável. Conferir a [entrevista](#controle-da-entrevista) de toda criação ou alteração de tela ou função e resolver lacunas antes de iniciar o trecho dependente. |
 | 2. Código e testes | Implementar o menor lote completo. Automatizar o comportamento com o executor do projeto. Para defeito, reproduzir a falha antes da correção. Selecionar os testes novos na rotina automática e executar sintaxe, análise e compilação aplicáveis. | Conferir o diff, a cadeia e a descoberta dos casos pelo executor. Exigir saída válida das verificações de código. Falta de um elo ou de teste obrigatório mantém a implementação parcial. |
 | 3. Ambiente | Executar o preparo local do projeto. Confirmar qual revisão está servida, alvo isolado, serviços, esquema, credenciais de teste, dados sintéticos e limpeza possível. Executar os testes unitários e uma operação mínima conhecida. | Comparar resposta e revisão com o esperado. Confirmar os casos executados e os serviços prontos antes de iniciar integrações. Se o alvo for incerto, não gravar. Docker é uma opção quando adotada pelo projeto. |
 | 4. API e banco | Usar a API real de ensaio com IDs próprios. Conferir pelo contrato ou banco local independente da tela. Reabrir, testar entrada inválida e cancelamento. Exercitar integridade, concorrência e repetição segura conforme o risco. Ensaiar migração e reversão quando aplicável. | Confrontar valores antes e depois, inclusive saldo, estoque e registros relacionados. Recusa ou cancelamento preservam os dados. Checar os consumidores. Uma resposta de sucesso sozinha é insuficiente. |
@@ -83,6 +83,45 @@ Nas etapas 1 e 2 aplicar o [contrato de utilidade](../../especificar/references/
 
 3. O padrão é uma entrada por alvo e efeito. Para exceção aprovada, informar na ação prevista `quantidade` e `motivo` da decisão. Usar identificadores sintéticos. Verificar separadamente a existência da aprovação e a correspondência com a tela. O comparador só confere o inventário fornecido. Uma opção que grava duas vezes exige outra asserção sobre as operações efetivas. Falha nova bloqueia o lote. Legado fora do pedido segue a decisão prevista no contrato de utilidade, sem inventar dispensa.
 4. Admitir um contexto vazio apenas quando previsto e comprovado, por exemplo, perfil sem ações. Confirmar renderização e ausência intencional no navegador antes de usar listas vazias. Uma tela que não abriu fica NAO_EXECUTADO.
+
+## Coleta automatica de controles
+
+Ao entrar ou voltar à tela, seguir o [mapa de ações](../../medir-tela/references/detalhes.md#mapa-de-acoes). Com a ferramenta local de testes, obter um recorte sanitizado do HTML renderizado de cada contexto ativo. Excluir valores, URLs reais, identificadores pessoais, texto de negócio e scripts. No recorte, conservar atributos de interação com valores sintéticos. Manter identificadores de teste únicos por controle. Não salvar o HTML no repositório. Complementar com a árvore de acessibilidade, código e testes de execução, inclusive delegação de eventos, formulários, teclado, componentes encapsulados e frames autorizados.
+
+Usar o executor do projeto ou passar um objeto por vez pela entrada padrão de `python3 skills/verificar/scripts/validar.py mapear`. Com apenas `html`, o auxiliar enumera candidatos. Ele não abre sites, executa scripts ou clica. Reconhece controles nativos, links, papéis e sinais de interação. Um candidato por elemento. Usa `data-controle` ou `data-testid` sintético. Na falta deles, @1, @2 etc. são posições válidas só no mesmo recorte. Acrescentar `data-controle` na cópia de teste para controles descobertos apenas pelo código ou por outros meios. Não alterar o produto para isso.
+
+Em seguida cruzar com os `vinculos` apurados de forma independente na mesma captura. A IA rastreia o evento até a função, o destino e o resultado, sem inferir comportamento de um rótulo. Informar tarefa, função, destino, alvo, efeito normalizado e referência da prova sanitizada por controle. Para ausência de efeito comprovada, usar `sem_efeito` verdadeiro com prova. Este exemplo deve sinalizar dois acessos equivalentes e um controle sem verificação.
+
+```json
+{
+  "html":"<button data-testid='salvar'>Salvar</button><a href='#' data-controle='confirmar'>Confirmar</a><span role='button'></span>",
+  "vinculos":{
+    "salvar":{"tarefa":"salvar pedido","funcao":"salvar","destino":"pedidos","alvo":"A","efeito":"gravar","prova":"teste-1"},
+    "confirmar":{"tarefa":"salvar pedido","funcao":"confirmar","destino":"pedidos","alvo":"A","efeito":"gravar","prova":"teste-2"}
+  }
+}
+```
+
+Saída 1 exige investigação, inclusive captura vazia, controle desconhecido, vínculo sem controle, identificador repetido, tarefa ausente, ligação incompleta ou possível duplicidade. O retorno 0 apenas indica consistência do recorte. Resultado 2 indica entrada inválida. Identificar duplicidades pelo mesmo alvo e efeito dentro do contexto. Reconciliar alertas e exceções reais pelo [teste de ações](#teste-de-acoes-da-tela) e pelo contrato de utilidade. Uma captura parcial, HTML oculto ou elemento sem evento explícito não demonstra ausência de ligação. Registrar legado fora do escopo separadamente. Não dar como resolvido o que continuar sem prova.
+
+## Controle da entrevista
+
+Etapa 1, antes de criar algo ou alterar uma tela ou função, até mesmo um texto. Verificar a [entrevista no chat](../../especificar/references/detalhes.md#entrevista-no-chat) e a aprovação contra a fonte protegida. Usar o controle do projeto ou `python3 skills/verificar/scripts/validar.py entrevista --revisao r1`. Entrada padrão com todos os itens enviados no mesmo pedido, inclusive em sessões anteriores. Não copiar conversas privadas. A revisão identifica o escopo e o resumo apresentados, não a versão do plugin.
+
+```json
+{
+  "finalidade":"Distinguir salvar rascunho de enviar",
+  "perguntas":[
+    {"tipo":"decisao","resposta":"respondida"},
+    {"tipo":"resumo","resposta":"aprovado","revisao":"r1","evidencia":"registro-12"}
+  ],
+  "pendencias":[]
+}
+```
+
+Cada pergunta enviada conta uma vez. Usar `decisao` inclusive para corte e `resumo` para confirmação. Preservar recusas e pedidos de ajuste. O último resumo deve estar aprovado explicitamente na revisão atual, com referência à evidência. Em ajuste na quinta, manter o bloqueio. Se houver aprovação espontânea posterior, registrar no mesmo item de confirmação o resultado atualizado e a prova do novo resumo, preservando o histórico real na ficha. Não gerar pergunta adicional. Incluir em `pendencias` as lacunas do escopo que se pretende executar. A consulta sem edição não exige esse controle.
+
+Saída 0 confere apenas a consistência do registro. O fiscal confere autenticidade, sequência, finalidade, opções, cobertura, efeitos e ausência de perguntas escondidas. Saída 1 indica bloqueio e 2 erro de entrada. Não iniciar implementação dependente com falha ou aprovação ausente. O auxiliar não intercepta edições nem autoriza mudanças por conta própria.
 
 ## Checklist de fechamento por edicao
 
@@ -174,5 +213,5 @@ Conferencia nos dois sentidos: requisito sem entrega e elemento sem tarefa compr
 ## Conexoes funcionais
 
 - Gate por ligacao: testar entrada, contrato, persistencia aplicavel, consumidor e os reflexos de edicao e cancelamento, preservando o que nao foi autorizado.
-- Botao sem acao, contrato sem chamada e chamada sem efeito reprovam. Distinguir simulacao, real, aceite visual e NAO_EXECUTADO. Nada sem ligacao: ou conecta ou sai, com aviso ao responsavel.
+- Botao sem acao, contrato sem chamada e chamada sem efeito reprovam. Distinguir simulacao, real, aceite visual e NAO_EXECUTADO. Corrigir no alcance aprovado. Sinalizar legado fora do pedido e preservar até decisão.
 - Fonte dona dos estados, da auditoria seletiva e dos cenarios de aceite: a rastreabilidade bidirecional em `documentacao`; nao duplicar aqui.

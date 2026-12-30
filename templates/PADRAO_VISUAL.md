@@ -165,6 +165,7 @@ Preencher no TELA.md/dono de cada tela, conforme [mapa documentado](../skills/me
 
 | Campo do mapa | Registro necessario |
 |---|---|
+| Ações | Vincular o [mapa de ações](../skills/medir-tela/references/detalhes.md#mapa-de-acoes) por contexto à especificação e às provas existentes. |
 | Identidade e cobertura | Tela/rota, plano, revisao das fontes, composicao adotada e partes inventariadas ou ainda nao verificadas. |
 | Grupos e presenca | Percurso de todos os grupos do indice: PRESENTE com locais/estados, AUSENTE com fundamento ou NAO_VERIFICADO com limite. Inacessivel/oculto por estado nao significa ausente; distinguir descoberta de conformidade. |
 | Regiao/local e responsabilidade | Hierarquia/localizador real e finalidade da parte; incluir overlays/estados acionados, sem ID por pixel ou registro de dados. |

@@ -25,7 +25,7 @@ Prototipo especifica a mudanca; nao comprova backend, seguranca nem publicacao. 
 
 1. Confirmar a instancia e a fonte ativa: qual arquivo (view, JS, CSS) o endereco local realmente carrega. Todas as IAs usam a mesma fonte; pasta compartilhada nao basta se cada acesso carrega copia diferente. Fonte indisponivel: informar o impedimento, nunca servir copia antiga.
 2. Front-end primeiro na fonte ativa: tela dentro da casca do sistema, com o menu. Nao criar HTML avulso, segunda tela, overlay nem trocar a porta. Usar dados ficticios poucos e rotulados, isolados, nunca copiados ao real.
-3. Leitura proporcional: abrir so o documento e o DNA da tela; nao criar banco, API nem regra final para poder mostrar.
+3. Antes da prévia, conferir documento e DNA, mapear ações por `medir-tela` e exigir a entrevista de `especificar` para toda criação ou mudança de tela ou função. Não criar banco, API ou regra final para mostrar.
 4. Revisao rapida: construir o delta, mostrar a tela renderizada na mesma aba, ajustar; documentar em paralelo no documento dono. Aceite so pelo ok do responsavel (`fila-de-pedidos`); silencio ou outro assunto nao aprovam.
 5. Depois do aceite visual: construcao funcional LOCAL do escopo combinado (regra, banco local, ensaio na mesma fonte). Estados: `EM_CONSTRUCAO_LOCAL` -> `EM_ENSAIO_LOCAL` -> `PROTOTIPO_APROVADO_TESTADO`. Ainda nao e o real.
 6. Antes de fechar o prototipo: conferir a tela inteira (estados, permissoes, campos) e deixar visiveis as pendencias por tela e aba (lacuna do real vira pendencia com criterio de aceite, nao NAO_SE_APLICA).
@@ -35,7 +35,7 @@ Prototipo especifica a mudanca; nao comprova backend, seguranca nem publicacao. 
 
 ## Perguntas ao responsavel
 
-Nenhuma. (Aceite e a pergunta "Pedido N: voce pediu X. Esta boa a tela?" seguem `fila-de-pedidos`.)
+As de `especificar` para criação e alterações. (Aceite e a pergunta "Pedido N: voce pediu X. Esta boa a tela?" seguem `fila-de-pedidos`.)
 
 ## Onde documentar
 

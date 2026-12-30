@@ -16,7 +16,7 @@ Nao e aqui: guardar ou encerrar pedido -> `fila-de-pedidos`; commit, push, PR ->
 
 ## Consulte antes
 1. `analisar` — identidade, leitura minima, impacto na tela inteira e gate de arquivo novo.
-2. `especificar` — coisa nova so se constroi com a Especificacao aprovada.
+2. `especificar` — entrevista e ok antes de criar ou alterar tela ou função.
 3. `molde-de-modulo` — forma, nomes e a cadeia tela -> acao -> servico -> repositorio -> banco com as travas.
 4. `interface` e as skills de tela (`tipos-de-tela`, `medir-tela`, `prototipo`) — quando ha efeito visual.
 5. `leveza` — em todo codigo novo ou alterado.
@@ -33,7 +33,7 @@ Nao e aqui: guardar ou encerrar pedido -> `fila-de-pedidos`; commit, push, PR ->
 5. **Defeito.** Reproduzir -> achar a menor cadeia responsavel -> corrigir a causa -> repetir o mesmo cenario -> conferir a dependencia direta. Regra escrita diferente do codigo: parar esse trecho e fazer a pergunta 1 antes de corrigir.
 6. **Ciclo ate o aceite.** Construir -> executar -> observar -> corrigir -> repetir. Erro corrigivel no alcance nao vira pendencia nem pedido de "continue". Parar so a parte dependente e so por decisao de negocio ausente, autorizacao especifica, aceite aguardado ou recurso externo indisponivel, dizendo o impedimento concreto (detalhes.md, "Ciclo de correcao ate o aceite").
 7. **Remover e apagar de verdade.** Nunca esconder por estilo, flag, condicao ou comentario; nunca criar copia `old`, `backup` ou `v2`. Antes, mapear os consumidores (rotas, menu, chamadas, contratos, permissao, dados, documentos, inventario, testes); consumidor atingido: pergunta 2. Trocar algo tira o codigo antigo no mesmo lote. Dado persistente, migration publicada e auditoria nunca saem por limpeza de codigo (`banco-de-dados`). Detalhes: "Limpeza e classificacao de orfaos".
-8. **Sem ligacao.** Botao, campo ou link que nao faz nada: conecta ou sai, avisando o responsavel. Remover um botao necessario nao corrige a implementacao dele.
+8. **Sem ligacao.** Corrigir só o autorizado. Não apagar legado ou inventar destino. Remover botão necessário não corrige sua implementação.
 9. **Reconstrucao fiel de modulo.** Confirmar origem/revisao, destino e alcance; seguir o guia de reconstrucao do projeto e a ordem das dependencias (detalhes.md, "Reconstrucao fiel de modulo").
 10. **Depois.** `mapa-de-linhas` nos arquivos tocados, `documentacao` no documento dono, e fechar por `verificar`.
 

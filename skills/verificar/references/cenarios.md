@@ -1,17 +1,17 @@
 # Cenarios de execucao imediata do metodo
 
-Conferir os encaminhamentos de `especificar`, `interface` e `prototipo-real`, inclusive contradicoes que reintroduzam pergunta de inicio. Ensaios comportamentais no cliente usam ambiente autorizado e a fila existente, sem alterar produto por uma tarefa limitada ao padrao. Registrar comando/passos, revisao, resposta observada e limites; revisao textual nao executa um modelo nem aprova telas.
+Conferir os encaminhamentos de `especificar`, `interface` e `prototipo-real`, inclusive a confirmação da finalidade antes de alterar uma tela. Ensaios comportamentais no cliente usam ambiente autorizado e a fila existente, sem alterar produto por uma tarefa limitada ao padrao. Registrar comando/passos, revisao, resposta observada e limites; revisao textual nao executa um modelo nem aprova telas.
 
 | Cenario | Resultado esperado |
 |---|---|
-| 1. Mude o texto do botao X para Y | Entendimento curto e construcao no prototipo na mesma execucao; sem "posso construir?". |
-| 2. Adicione campo X no modal Y | Reutilizar modal atual, construir e apresentar aberto para confirmacao. |
+| 1. Mude o texto do botao X para Y | Mapear a função, confirmar finalidade e resultado no chat, esperar o ok e só então mudar o texto. |
+| 2. Adicione campo X no modal Y | Mapear o modal e a origem, entrevistar sobre o campo novo e aguardar o ok do resumo. Só depois construir e apresentar aberto para o aceite. |
 | 3. Sugira uma tela | Apenas proposta; nenhuma construcao. |
 | 4. Faca direto no real | Aplicar alcance, salvaguardas e publicacao de prototipo-real; nao repetir autorizacao ja coberta nem ampliar destino/efeitos. |
 | 5. Mude X em A com impacto em B | Construir A se independente; autorizar B somente se fora do alcance vigente, ou bloquear a dependencia inseparavel. |
 | 6. Tres telas autorizadas | Tres apresentacoes/aceites individuais, uma por vez. |
 | 7. Novo pedido sem responder ao print | Manter primeiro item pendente; registrar/executar novo alcance autorizado. |
-| 8. Corrija modal mostrado | Mesmo modal/DNA, nova candidata e confirmacao reaberta. |
+| 8. Corrija modal mostrado | Confirmar a finalidade do ajuste quando mudar o escopo. Mesmo modal/DNA, nova candidata e confirmação reaberta. |
 | 9. Mude local da funcao | Resolver retirada/permanencia anterior ainda nao decidida. |
 | 10. Varios pedidos integralmente aprovados | Commit por pedido; combinar somente os da mesma tela autorizados e conferidos, sem levar pendencias (`salvar-no-git`). |
 | 11. Pedido com tela nao aprovada entre outros prontos | Esse pedido permanece fora do commit; os independentes seguem conforme as autorizacoes. |
@@ -86,8 +86,8 @@ Edicao pequena nao dispensa aceite final; sua elegibilidade limita a previa, con
 |---|---|
 | AGENTS aponta ao padrao, plugin instalado e sessao velha ainda ativa | Nao certificar ATIVO; executar recarga e confirmar descoberta. Inventario de estrutura, DNAs e referencias so no alcance de adocao autorizado. |
 | UI de legado sem referencia escolhida | Mostrar candidatas reais, perguntar quais usar e registrar a definicao; alcance de migracao do legado e decisao separada. |
-| Retoque ortografico local comprovado vs cor/medida removida | So o primeiro pode ser EDICAO_PEQUENA; ambos exigem mapa/cobertura, fiscal, evidencia e aceite final aplicavel. Mudanca de estilo ou falta de prova usa rito normal. |
-| Pedido "tira este campo e me mostra" na rota local autorizada | Alterar somente fonte ativa, testar com dados ficticios, mostrar e perguntar antes de consolidar contrato detalhado; nao montar HTML paralelo nem implementar banco. |
+| Retoque ortografico local comprovado vs cor/medida removida | So o primeiro pode ser EDICAO_PEQUENA; ambos exigem confirmação prévia de finalidade, mapa/cobertura, fiscal, evidencia e aceite final aplicavel. Mudanca de estilo ou falta de prova usa rito normal. |
+| Pedido "tira este campo e me mostra" na rota local autorizada | Confirmar finalidade e efeito da retirada, alterar somente fonte ativa, testar com dados ficticios, mostrar e perguntar antes de consolidar contrato detalhado; nao montar HTML paralelo nem implementar banco. |
 | Claude terminou sua escrita enquanto espera resposta; Codex quer o mesmo arquivo | Passagem do delta/revisao, liberacao da propria vez e releitura antes do novo escritor; confirmar de novo se mudou a candidata mostrada. |
 | Candidato pronto e outro pendente no mesmo arquivo | Preservar o arquivo fora do commit conforme fila-de-pedidos/duas-ias; concluir/aprovar o conjunto antes de salvar. Arquivos independentes elegiveis seguem; nao sobrescrever nem incluir o pendente. |
 | Responsavel viu candidata, recebeu a pergunta e manda seguir para a proxima tela sem aprovar | Nao inferir aceite; esclarecer se aprova ou adia antes da proxima apresentacao. Sem seletor disponivel, usar conversa. Se rejeitar sem detalhe, propor melhoria concreta, pedir a escolha e reapresentar. |

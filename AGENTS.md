@@ -15,6 +15,9 @@ reler este AGENTS e os trechos determinantes das skills/referencias aplicaveis
 antes de escrever, inclusive documentacao (analisar: leitura dirigida).
 Fonte ausente ou contraditoria bloqueia so a parte dependente; nao fingir leitura.
 Pedido claro e autorizado: executar e verificar, sem repetir permissao ja dada.
+
+**Antes de criar algo ou alterar qualquer tela, perguntar a finalidade no chat.** Aplicar `especificar` a todo pedido de construção e a toda mudança direta ou indireta em tela, aba, modal ou função, inclusive texto, posição, aparência, correção, remoção e protótipo. Primeiro ler o sistema e mapear as ações. Mostrar o que existe, duplicidades e lacunas. Oferecer alternativas concretas para o que fazer, como usar, o que mostrar, quais comandos aproveitar ou criar e a que função e destino ligar cada um. No máximo 5 perguntas por pedido, incluindo a confirmação do resumo. Com objetivo claro, confirmar a finalidade e o resultado em uma só pergunta. Sem aprovação explícita do resumo vigente, não implementar. Ordem direta, silêncio e modo automático não substituem a resposta. Consulta sem edição dispensa entrevista. Retomar o mesmo escopo já confirmado sem repetir perguntas.
+
 Preservar uma fonte dona por regra, versionar mudancas distribuidas e executar
 as verificacoes centrais antes de publicar. Nao inserir peculiaridades de
 consumidores nem segredos. Preservar trabalho alheio e autorizacoes aplicaveis.

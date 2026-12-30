@@ -525,6 +525,33 @@ class DistributionTests(unittest.TestCase):
             for name in ("analisar", "iniciar-projeto", "verificar")
         ])
 
+    def test_finalidade_obrigatoria_nas_duas_entradas(self):
+        self.assert_reports([
+            (path, termo, "removido", f"{path}: entrevista de finalidade incompleta")
+            for path in ("AGENTS.md", "templates/AGENTS.md")
+            for termo in ("perguntar a finalidade no chat", "No máximo 5 perguntas por pedido",
+                          "Sem aprovação explícita do resumo vigente, não implementar", "correção")
+        ])
+
+    def test_entrevista_persiste_na_instalacao_do_modelo(self):
+        self.assert_reports([
+            (path, "pergunta de finalidade no chat,", "", "preservar entrevista na instalacao")
+            for path in ("templates/AGENTS.md", "skills/iniciar-projeto/SKILL.md",
+                         "skills/iniciar-projeto/references/detalhes.md")
+        ])
+
+    def test_entrevista_unica_inclusive_offline_e_prototipo(self):
+        self.assert_reports([
+            ("skills/especificar/SKILL.md", "No máximo 5 perguntas por pedido", "até 10 perguntas",
+             "especificar: regra operacional ausente"),
+            ("skills/offline-app/references/detalhes.md", "entrevista única", "teto de 10",
+             "limite antigo de perguntas"),
+            ("skills/prototipo/SKILL.md", "`especificar`", "sem pergunta",
+             "roteamento: prototipo nao referencia especificar"),
+            ("skills/medir-tela/SKILL.md", "`especificar`", "sem pergunta",
+             "roteamento: medir-tela nao referencia especificar"),
+        ])
+
     def test_direct_request_routes_keep_owners_connected(self):
         # Structural routing only: removing the owner of the next step must not pass.
         self.assert_reports([

@@ -76,7 +76,7 @@ Conferir [as nove etapas](../../verificar/references/detalhes.md#execucao-das-no
 | Item | (a) Como conferir | (b) | (c) Reprova | Exemplo (Mixupa) |
 |---|---|---|---|---|
 | 5.1 Qual teste rodou, sobre qual revisao | Comando exato, saida e revisao testada | [declaracao] | PASSOU sem saida do comando; teste rodado antes da ultima alteracao do arquivo | `php tests/<arquivo>`; `FECHAMENTO_SEM_RESULTADO` aceita "PASSOU" escrito |
-| 5.2 Cada acao da tela tocada | Clicar, ver o efeito descrito no documento da tela, recarregar e ver que ficou; cancelar e ver que nao gravou; reflexo nas telas consumidoras | [leitura] | Botao, campo ou link que nao faz nada (ou conecta ou sai, com aviso ao responsavel); prova so por aviso de sucesso, print ou simulacao; gravacao sem releitura | Tela aberta na 8080 |
+| 5.2 Cada acao da tela tocada | Clicar, ver o efeito descrito no documento da tela, recarregar e ver que ficou; cancelar e ver que nao gravou; reflexo nas telas consumidoras | [leitura] | Botao, campo ou link que nao faz nada (corrigir no alcance ou registrar o legado pendente); prova so por aviso de sucesso, print ou simulacao; gravacao sem releitura | Tela aberta na 8080 |
 | 5.2a Utilidade e equivalencia | Comparar [efeitos e alvos](../../especificar/references/detalhes.md#utilidade-e-equivalencia-das-acoes) em cada contexto, antes e depois, inclusive menus abertos | [leitura] | Duplicata nova sem justificativa aprovada, controle sem tarefa, acao perdida ou uma intencao com efeito duplicado | Salvar e Confirmar gravam o mesmo pedido |
 | 5.3 Cancelar, recusa e permissao negada, onde o contrato exigir | Provocar a condicao e ver o resultado | [leitura] | Regra "se X entao Y" sem X provocado | |
 | 5.4 Dados de ensaio limpos | Identificadores proprios removidos ou rollback confirmado | [leitura] | Dado de ensaio sobrando alem do limite do projeto; dado alheio tocado | No maximo 3 exemplos por tipo |
@@ -127,6 +127,7 @@ Regra em `fila-de-pedidos`.
 | 8.2 Estado do pedido | Ficha confrontada ponto por ponto com o diff: esperado, observado, evidencia | [leitura] | Item entregue em parte marcado como concluido; parcial sem feito, falta e proximo passo | |
 | 8.3 Pedido nao some | Fila antes/depois e origem da decisao | [leitura] | Retirada sem aceite/marco exigidos ou sem cancelamento/substituicao autorizados; proveniencia perdida | |
 | 8.4 Encerramento pelo marco exigido | Push e integracao/publicacao quando fizerem parte do alcance; proveniencia preservada | [maquina*] se instrumentado; resultado e [leitura] | Ficha encerrada antes do ultimo marco exigido; prova unica apagada; push confundido com merge/deploy | `node scripts/documentacao/lote.js encerrar`; `PUSH_NAO_CONFIRMADO`; `/health.php` |
+| 8.4a Criação ou mudança de tela ou função | [Entrevista e resumo aprovado](../../verificar/references/detalhes.md#controle-da-entrevista) na revisão anterior à construção, incluindo finalidade, botões, texto, remoção, correção e protótipo | [leitura] e auxiliar quando disponível | Mapa omitido, entrevista pulada ou acima do limite, opções sem fundamento, aprovação presumida, ligação sem destino | Chat e ficha do pedido |
 | 8.5 Perguntas e decisoes de todo o lote | Criterio aplicavel, pergunta enviada ou ordem previa, original/resposta, alcance/revisao e resultado | [leitura] | Aprovacao inferida; recusado executado; pergunta obrigatoria omitida; resposta de outra revisao; AUTO usado para commit/push | Fila e fonte protegida; contrato de proveniencia |
 
 ## Verificadores que mais valem
@@ -142,7 +143,7 @@ Sugestao ao projeto: cada um troca um item de leitura por recusa de maquina. O p
 | Peso | Arquivo novo acima do teto; arquivo alterado so avisa | 3.10 |
 | Citacao | Ponteiro para arquivo ou secao que nao existe | 6.3 |
 | Numero com ficha | Commit que cita pedido sem ficha na fila | 1.7 |
-| Especificacao ausente | Tela nova sem especificacao aprovada no documento da tela (`especificar`) | 1.5 |
+| Especificacao ausente | Criação ou mudança de tela ou função sem especificação aprovada no documento dono (`especificar`) | 8.4a |
 | Mapa parcial | Linha do mapa do mobile alterada pela metade | 3.11 |
 
 ## Formato do laudo
@@ -181,7 +182,7 @@ substituir checks/revisoes exigidos pelo repositorio.
 - Proposta de divergencia visual/documental cobre locais, esperado/observado, fonte, DE/PARA, consumidores/documentos, risco e verificacao. Corrigir o alcance autorizado; achado independente fora dele permanece explicito, sem reprovar ajuste independente nem afirmar tela inteira conforme.
 - Tela ou regra substituida: conferir a revisao de fato servida, a continuidade depois de reabrir e reiniciar, o de-para e os restos; confirmar o estagio autorizado antes de retirar a anterior (`prototipo-real`).
 - Aceite visual: conferir a pergunta de fato enviada, a resposta original do responsavel e a evidencia da mesma revisao. Status ou resumo do executor nao bastam. Alegacao de aceite sem essa cadeia e FALHOU. Espera registrada com honestidade nao e falha nem aceite: a pendencia fica. APROVADO_AUTO (`fila-de-pedidos`, passo 14) tambem nao e aceite nem falha de 7.5 e 8.3: conferir modo ligado no alcance, evidencia e nada commitado, publicado ou retirado da fila.
-- EDICAO_PEQUENA (`medir-tela`): conferir primeiro se cumpre todas as condicoes e tem prova; dispensa de pergunta previa nao e aceite.
+- EDICAO_PEQUENA (`medir-tela`): conferir primeiro se cumpre todas as condicoes e tem prova; dispensa de imagem prévia preserva a pergunta de finalidade e o aceite final.
 - Recorte visual, mesmo de um campo: seguir do identificador ate o token ou componente de fato carregado. Aparencia igual obtida por copia, cor ou medida local, ou override sem pedido, e FALHOU. Cada suposta excecao e comparada com a instrucao original do responsavel.
 
 | Efeito | O fiscal confronta |

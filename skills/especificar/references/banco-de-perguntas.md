@@ -1,12 +1,16 @@
 # Banco de perguntas
 
-Usado por `especificar`. Copiar o texto, trocar os colchetes pelo nome real e manter a primeira opcao como "(Recomendado)". [ref] = tela de referencia do catalogo do projeto (`tipos-de-tela`). Toda pergunta aceita "Outra: descreva". So perguntar o que ficou `PRECISA_DECISAO` no preparo.
+Escolher perguntas conforme a [entrevista no chat](detalhes.md#entrevista-no-chat). Estes são temas alternativos. Cada escolha consome uma vaga do mesmo pedido. Não enviar o banco inteiro. Substituir marcadores por termos da operação. Oferecer “Outra resposta”. Os rótulos “Recomendado” dos exemplos só permanecem se o pedido ou uma referência verificada der fundamento à opção.
 
-Pacote por referencia (classe 2): "Colunas A, B, C; filtros D, E; botoes F, G, como em [ref]. Faco igual?" Opcoes: Igual (Recomendado) / Igual, tirando algo: diga o que / Diferente: descreva.
+## Possibilidades para qualquer criação
 
-Formato de cada linha: codigo, pergunta e as opcoes separadas por " / ".
+- P1 “O que você precisa resolver em [local]?” Ver [resultado] / Também realizar [ação que leva ao resultado].
+- P2 “Como quer ver [informação]?” Resumo na lista atual / Detalhes no modal de [nome] / Tela completa com [diferença útil].
+- P3 “Qual caminho prefere para [tarefa]?” Aproveitar [comando atual] / Alterar [comando] para [novo efeito] / Criar [ação distinta] porque [diferença]. Eliminar opções equivalentes.
+- P4 “O que [verbo] deve fazer de fato?” Alterar apenas [registro] / Também enviar a [módulo] e mostrar [resultado]. Declarar o que existe e o que precisa ser desenvolvido.
+- P5 “Se [falha concreta], como a pessoa continua?” Manter [edição] e mostrar a causa / Registrar pendência em [local autorizado].
 
-## Tipo de tela (sempre a primeira)
+## Tipo de tela quando houver dúvida
 
 - T1 "Pedido N: [resumo]. Que tipo de tela e esta?" Opcoes: [tipo da referencia mais parecida], igual a [tela ref] (Recomendado) / [outro tipo do catalogo] / Nao e tela: e regra ou dado / Outra: descreva.
 
@@ -43,7 +47,7 @@ Formato de cada linha: codigo, pergunta e as opcoes separadas por " / ".
 ## Relatorio
 
 - R1 "Que pergunta este relatorio responde?" Opcoes: [entendimento em uma frase] (Recomendado) / Outra: descreva.
-- R2 "Agrupa por que e em que periodo?" Opcoes: Por [X], mes atual (Recomendado) / Outro: diga.
+- R2 “Como agrupar os resultados?” Por [X] como em [ref] / Por [Y]. Período indefinido é outra decisão.
 - R3 "Os numeros vem de onde?" Opcoes: Do que ja esta lancado em [modulo] (Recomendado) / Precisa de dado que ainda nao e lancado: diga qual.
 - R4 "Precisa exportar?" Opcoes: So ver na tela (Recomendado) / Exportar o filtrado, como nas listas.
 - R5 "Clicar num numero abre os lancamentos dele?" Opcoes: Sim, leva a lista de origem (Recomendado) / Nao precisa.
@@ -73,11 +77,11 @@ Formato de cada linha: codigo, pergunta e as opcoes separadas por " / ".
 
 ## Intencao desconhecida (item existente sem explicacao)
 
-- I1 "Para que [item] serve e quem precisa da informacao dele?" Opcoes: [o que o codigo indica, dito como deducao] / Nao serve mais: pode sair / Outra: descreva. Sem "(Recomendado)": deducao nao e decisao.
+- I1 "Qual tarefa [item] precisa resolver?" Opcoes: [o que o codigo indica, dito como deducao] / Nao serve mais: pode sair / Outra: descreva. Sem "(Recomendado)": deducao nao e decisao.
 
 ## Offline e app
 
-As perguntas X1 a X5, a arvore de tecnologia e o que o resumo cita sao da skill `offline-app` ("Perguntas do offline e arvore de decisao" no detalhe dela). Entram na mesma contagem de 10 do pedido.
+As perguntas X1 a X5, a arvore de tecnologia e o que o resumo cita sao da skill `offline-app` ("Perguntas do offline e arvore de decisao" no detalhe dela). Usar apenas lacunas aplicáveis dentro do mesmo limite da entrevista.
 
 ## Corte e resumo
 

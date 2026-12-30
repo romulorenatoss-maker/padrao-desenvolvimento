@@ -9,10 +9,10 @@ A forma geral das perguntas e do resumo e de `especificar`.
 ### Regras do bloco
 
 - Gatilho: "offline", "sem internet", "modo aviao", "app", "APK", "instalar no celular/no computador", ou pedido que torna tela ou acao utilizavel sem rede, cria app instalavel ou muda como o app atualiza.
-- Uma pergunta por vez, com a tela aberta no ambiente local do projeto; so o ok do resumo libera construir.
+- Usar a entrevista no chat com a tela aberta no ambiente local quando disponível. Só o ok do resumo libera construir.
 - Antes de perguntar: ler o documento da tela, a linha dela no Mapa do mobile e `desempenho-mobile`.
 - Pergunta ja respondida em documento ou no proprio pedido nao e feita; aparece no resumo como "voce ja disse: Android e Windows" ou "ja decidido em [documento]".
-- Bloco fixo: 4 perguntas, mais 1 so se o destino incluir celular, mais a pergunta de corte de `especificar`. O teto de 10 e do pedido inteiro.
+- Conferir todos os temas aplicáveis, inclusive recursos do celular, alcance do mapa e corte. Só dúvidas entram na [entrevista única](../../especificar/references/detalhes.md#entrevista-no-chat). Sem vaga, manter a parte crítica pendente. Nunca presumir política de conflito ou permissão.
 - "(Recomendado)" so quando o documento da tela ou a referencia indicar; nas perguntas 1 e 2 a opcao indicada pelo documento da tela vem primeiro e marcada.
 - Resposta que contraria regra ja documentada do projeto (ex.: "sem sessao guardada no aparelho") muda aquele documento no mesmo lote, com o ok do responsavel no resumo.
 

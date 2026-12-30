@@ -6,15 +6,14 @@ Redacao completa dos passos da skill `especificar`. A skill e o sumario; aqui fi
 
 | Situacao | O que fazer |
 |---|---|
-| Cria item de menu, rota, aba, modal, relatorio, tabela ou coluna de banco, regra de negocio, engrenagem ou efeito em outro modulo que nao existe | Perguntas, corte, resumo e ok antes de construir |
-| Campo, botao, coluna de lista, texto ou cor em tela que existe | Direto: `medir-tela` e `construir` |
-| Correcao de defeito, texto ou visual que volta ao contrato aprovado | Direto: consulta curta, informar a diferenca, corrigir; sem entrevista nem redesenho |
-| A decisao ja esta no documento dono, na fila ou no catalogo | Nao pergunta; cita a fonte no resumo |
-| Outra IA ja gravou a "Especificacao aprovada" do item | Nao pergunta de novo; constroi por ela, depois de conferir em `duas-ias` que ela nao esta construindo a mesma coisa |
-| Duvida se e novo ou ajuste | E novo so se cria um item da primeira linha. Botao ou campo em tela existente e ajuste, mesmo criando permissao |
+| Nova capacidade, mesmo num protótipo ou em tela existente, inclusive botão, campo, filtro, link, coluna, permissão, regra ou destino novo | Investigar, entrevista no chat com possibilidades, resumo e ok antes de implementar |
+| Qualquer mudança de tela ou função, incluindo texto, aparência, remoção, correção e efeito indireto | Mapear e confirmar no chat a finalidade e o resultado antes de alterar, ainda que tudo caiba numa pergunta |
+| Decisão já tomada sobre parte do pedido | Citar a fonte e levar ao resumo. Não repetir a pergunta nem dispensar a confirmação do novo conjunto |
+| Mesma especificação já aprovada para o mesmo pedido e revisão | Conferir validade, alcance e trabalho concorrente em `duas-ias`. Retomar sem refazer a entrevista |
+| Dúvida entre restaurar e ampliar | Comparar o efeito com o contrato anterior. Tratar a possível ampliação como nova até esclarecer |
 | Pedido de ideia, sugestao, analise, planejamento ou "como ficaria?" sem ordem de executar | So proposta (secao 5); nao construir |
 
-Pedido imperativo e claro de ajuste ou correcao: informar o entendimento em uma a tres linhas e prosseguir na mesma execucao; nunca encerrar em "entendi", "vou fazer" ou "posso construir?".
+Pedido direto de ajuste ou correção também exige confirmação. Mostrar o que muda, o que continua funcionando e qual problema se pretende resolver. Depois do ok, prosseguir sem repetir a entrevista a cada correção interna do mesmo escopo.
 
 Ordem direta nao autoriza locais adicionais, alteracao alheia, dado oficial, permissao nem publicacao.
 
@@ -24,7 +23,7 @@ Ordem direta nao autoriza locais adicionais, alteracao alheia, dado oficial, per
 2. Nao trocar em silencio a solucao pedida por outra: explicar a equivalencia e pedir o ok quando mudar a experiencia.
 3. Ler, nesta ordem: sumario do projeto, documento da pagina e da aba, regra ou contrato dono, paginas consumidoras, codigo e dados pertinentes. Seguir as dependencias encontradas.
 4. Nao inventar comportamento porque o modulo tem nome familiar. Capacidade usada numa tela continua sendo do modulo dono da regra.
-5. Abrir a tela pedida e a referencia no ambiente local e rastrear cada elemento atingido: eventos, modais, acoes, servicos, contratos, dados, regras de disponibilidade e consumidores em outras telas e aparelhos.
+5. Abrir a tela pedida e a referencia no ambiente local e rastrear cada controle da tela, inclusive fora do trecho pedido, com `medir-tela`: eventos, modais, acoes, servicos, contratos, dados, regras de disponibilidade e consumidores em outras telas e aparelhos.
 6. Projeto ou capacidade nova: confrontar o pedido com os contratos do projeto (briefing visual, fluxo do app, requisitos tecnicos), conforme `documentacao`. Descobrir quais telas, cliques e transicoes levam ao resultado e quais modulos, contratos e dados o sustentam.
 7. Reconstrucao fiel preserva o contrato de origem; diferenca pedida e evolucao, sem presumir redesenho.
 8. Codigo existente e evidencia de comportamento, nao de aprovacao. Divergencia entre codigo, documento e decisao: reconciliar; nunca documentar o defeito como regra nova.
@@ -38,14 +37,14 @@ A investigacao e profunda; o que vai ao responsavel e curto.
 - Remover um botao, mover uma aba e encerrar a capacidade sao pedidos distintos. Tirar da tela nao autoriza interromper dados ou consumidores.
 - Procurar tambem consumidores nao registrados, pelos identificadores, chamadas e contratos. Documento parcial ou desatualizado nao permite afirmar impacto completo.
 - Antes de mudanca que rompa comportamento ou conexao, dizer curto: o que deixa de existir, quem recebe ou devolve essa informacao, o efeito em cada local e onde a funcao continua. Pedir so a decisao ausente e aguardar antes da parte dependente.
-- Faltou explicacao: investigar antes de perguntar. Continuou desconhecida: pergunta I1 do banco ("Para que este item serve e quem precisa da informacao dele?"). A resposta completa o documento dono (`documentacao`).
+- Faltou explicacao: investigar antes de perguntar. Continuou desconhecida: considerar I1 do banco dentro do limite da entrevista. A resposta completa o documento dono (`documentacao`).
 - Deducao do codigo nao vira intencao atribuida ao responsavel.
 
 ### Decisao anterior vem primeiro
 
 Antes de perguntar sobre pagina, capacidade ou conexao nova, buscar ideias, decisoes e vinculos futuros ja registrados sobre as entidades envolvidas (fila, sumarios, documento dono, regras e contratos), pelos identificadores e pelos termos do pedido.
 
-Achou: apresentar primeiro, com a fonte: "Voce havia explicado X para Y; esta registrado em Z como previsto/aprovado/construido. Este pedido acrescenta ou muda o que?". Usar as palavras comprovadas. Sugestao da IA nao vira pedido nem aprovacao do responsavel.
+Achou: apresentar primeiro, com a fonte: “Você havia explicado X para Y. Está registrado em Z como previsto/aprovado/construído.” Só perguntar pela diferença se ainda indefinida. Usar as palavras comprovadas. Sugestao da IA nao vira pedido nem aprovacao do responsavel.
 
 - Vale a especificacao vigente e ideias futuras ainda validas; versao substituida e sugestao descartada nao voltam.
 - Conversa antiga so esclarece lacuna real; o que for confirmado vai para o documento dono e a conversa deixa de ser dependencia. A marcacao de contexto consolidado do recorte e de `documentacao`.
@@ -74,8 +73,30 @@ Regras das perguntas:
 - Nao repetir resposta conhecida. Limite de acesso se resolve investigando ou pedindo autorizacao, nao pedindo que o responsavel invente fato tecnico.
 - Dado: reutilizar primeiro dado e contrato compativel (`banco-de-dados`). Perguntar so a decisao de significado: mesma identidade ou papel distinto, finalidade, preservacao de historico, retencao e destino dos vinculos.
 - Tela x aba x modal: tela para tarefa com identidade ou fluxo proprio; aba para contexto da mesma entidade; modal para acao curta no contexto; ampliar ou reutilizar quando a responsabilidade e compativel.
-- Uma por vez, com a tela aberta, comecando por "Pedido N: <resumo em uma frase>". A pergunta se explica sozinha.
-- Teto fixo de 10, contando T1 e a pergunta de corte; o resumo nao conta. Classes e estouro: passo 4 da skill.
+
+### Entrevista no chat
+
+**Um pacote por pedido de criação ou alteração de tela ou função.** Preparar após a leitura e o [mapa de ações](../../medir-tela/references/detalhes.md#mapa-de-acoes). Apresentar no próprio chat antes de criar código, layout, prévia executável ou banco. Não criar questionário dentro do produto. Reunir o que já foi decidido e montar alternativas específicas para esse contexto. Não devolver uma lista genérica de campos ao responsável.
+
+1. Abrir com a tarefa em uma frase, achados, referência e limitações. Classificar cada alternativa como reaproveitar, adaptar, criar ou deixar de fora. Preferir a solução mais simples que resolve o pedido. Distinguir ligação real verificada de integração que ainda teria de ser construída. Nenhuma hipótese vira botão.
+2. Se a finalidade ainda não estiver clara, perguntar primeiro qual tarefa a pessoa precisa resolver. Se estiver clara, incluí-la na confirmação. Para cada mudança, escolher entre possibilidades que mudem algo de verdade. Mostrar verbos usados na operação e o que a pessoa verá depois do clique. Se um único fluxo é viável, oferecer esse fluxo, ajuste livre e cancelamento. Nunca pedir que a pessoa escolha código, API, tabela ou tecnologia.
+3. Compartilhar uma contagem de **1 a 5 perguntas no total**, não cinco por componente ou especialidade. Pode enviar as independentes juntas. Só apresentar escolha dependente quando souber a anterior. Uma decisão por item, sem perguntas compostas, rodadas extras ou reinício na retomada. Reusar a ficha e contar cada pergunta enviada, inclusive sem resposta. Um pedido com várias novidades cobre todas no pacote. Pedidos novos distintos recebem pacotes próprios. Nenhum desmembramento artificial para furar o teto.
+4. Reservar uma pergunta para confirmar o resumo atualizado. As demais resolvem lacunas prioritárias, como resultado, entrada, informação exibida, fluxo, perfis, condição de uso, acionamento, destino e falha. Tipo, molde, carga inicial, ações offline, conflitos, alcance entre cópias e corte disputam as mesmas vagas. Reaproveitar o que já está decidido. Mostrar padrões visuais de baixo risco no resumo. Sem referência, dizer isso. Só recomendar com fundamento. Sem extras pertinentes, declarar os cortes sem perguntar.
+5. Resumir a opção resultante, comandos mantidos e novos, quem usa, quando, origem, destino real ou a criar, resultado observável, falha, cancelamento, exclusões e teste. Incluir as decisões técnicas exigidas pelo projeto em linguagem breve. Mesmo totalmente especificada, a criação ou alteração recebe a confirmação no chat. Só uma resposta explícita ao resumo vigente libera a construção daquele escopo. A opção marcada por padrão, silêncio, resposta parcial, “Ajustar” e mudança de assunto não aprovam. “Cancelar” encerra sem executar.
+6. Se faltar espaço para resolver dúvida essencial, retirar apenas o trecho independente que possa ficar de fora e indicar a pendência no resumo. Se a dúvida impedir todo o pedido, mostrar o bloqueio e aguardar os detalhes. Nunca escolher por conta própria regras financeiras, estoque, exclusão, permissões, persistência ou efeito externo. Ajuste após a quinta pergunta permite apresentar o resumo revisto como informação e aguardar aprovação espontânea, sem sexta pergunta. Isso não dispensa o aceite da entrega nem as autorizações de operações protegidas.
+7. Anotar na ficha a contagem, decisões, revisão, escopo e evidência da aprovação conforme `fila-de-pedidos`. Ao retomar, recuperar a contagem antes de perguntar. Fiscalizar a ordem e a correspondência do resumo com o mapa antes de editar. O [controle da entrevista](../../verificar/references/detalhes.md#controle-da-entrevista) auxilia a conferência.
+
+**Exemplo fictício de tela e modal.** “Pedido 12 — enviar pedidos à produção. A lista já tem ‘Detalhes’ que abre a conferência. ‘Ver pedido’ abre a mesma conferência. Proponho aproveitar ‘Detalhes’ e manter os dois acessos existentes até decidir sobre a retirada. O serviço de produção já recebe pedidos confirmados. A lista ainda não chama esse serviço.”
+
+| Nº | Pergunta na caixa do chat | Opções ilustrativas, além da resposta livre |
+|---|---|---|
+| 1/5 | Que pedidos devem aparecer? | Prontos para envio / Todos com situação visível |
+| 2/5 | Como prefere conferir os itens? | Usar o modal de Detalhes / Abrir uma página com histórico |
+| 3/5 | Quando a produção deve receber o pedido? | Só ao tocar em Enviar à produção / Automaticamente ao confirmar, sem botão adicional |
+| 4/5 | Se a produção recusar, o que deve ficar visível? | Motivo no modal aberto / Pendência na lista com motivo |
+| 5/5 | Posso construir assim? | Construir assim / Ajustar / Cancelar |
+
+Na quinta, após as primeiras opções, mostrar antes da pergunta o resumo real. “Vou listar os pedidos prontos da primeira página. O atendente abre Detalhes e vê os itens. Enviar à produção chama o serviço de produção uma vez e atualiza a situação após a confirmação. Se recusar, o modal mostra o motivo. Fechar não envia. Não criarei outro Ver pedido nem apagarei os existentes. Registro no documento de pedidos e testo envio, recusa, duplo clique e reabertura.” Se a terceira resposta for automática, o resumo elimina o botão de envio e especifica o gatilho. Se a opção 2 mudar o contexto, adaptar a pergunta seguinte.
 
 ## 5. Proposta (quando o pedido e de ideia ou analise)
 
@@ -97,7 +118,7 @@ Toda acao criada ou alterada responde:
 
 Essas respostas viram a linha da acao na tabela da `## Especificacao aprovada`.
 
-- `SEM_TAREFA_COMPROVADA` nao entra na pergunta, no resumo nem no codigo: exportar, dashboard, cartoes de indicadores, filtros, CRUD completo, configuracoes ou atalhos por costume, simetria ou para preencher espaco. Se a IA acha util, vai para a pergunta de corte.
+- `SEM_TAREFA_COMPROVADA` fica fora da construção. Não oferecer exportação, indicadores, filtros, CRUD completo ou atalhos por costume. Relatar achados existentes. Só levar uma alternativa ao corte quando houver necessidade identificada e ainda não autorizada.
 - Cancelar, voltar, fechar, tentar de novo e acessibilidade podem ser necessarios ao fluxo sem pedido individual; isso nao serve para acrescentar capacidade de negocio.
 - Revisao nos dois sentidos: todo requisito aprovado tem solucao; todo elemento proposto tem razao. Botao tecnicamente ligado pode continuar sem utilidade.
 - Nao esconder acao essencial em menu para parecer enxuto. Priorizar a tarefa principal pelo contexto, sem numero fixo de botoes.
@@ -135,8 +156,10 @@ Cenarios para revisar esta skill (avaliacao de comportamento, por leitura):
 | Pedido | Comportamento esperado |
 |---|---|
 | "Financeiro no cliente" | Localizar dono e contratos; perguntar a ligacao (grupo F); nao criar financeiro paralelo |
-| "Corrigir o salvar" | Rastrear e restaurar a cadeia aprovada; nenhuma pergunta de especificacao |
-| "Criar tela nova" | Preparo, T1, ate 10 perguntas, corte, resumo, ok, gravar a secao e so entao construir |
+| "Corrigir o salvar" | Rastrear a cadeia, confirmar finalidade, resultado e o que preservar em uma pergunta se estiver claro. Aguardar o ok antes de restaurar |
+| Criar tela nova ou adicionar um botão a um modal | Inventário, possibilidades, entrevista com resumo, ok, registro e só então construção |
+| Pedido completamente definido | Mostrar o fluxo e as ligações numa só pergunta de confirmação |
+| Mesmo pedido retomado com quatro perguntas | Só resta o resumo. Sem ok vigente, nenhuma implementação |
 | "Adicionar exportar porque cabe no cabecalho" | Nao incluir; no maximo item da pergunta de corte, sem tirar requisito legitimo |
 | "Reaplicar o padrao" | Preservar peculiaridade aprovada e perguntar antes de muda-la (`medir-tela`) |
 | Segunda IA recebe o mesmo pedido | Le a "Especificacao aprovada" e nao pergunta de novo |
@@ -146,27 +169,3 @@ Cenarios para revisar esta skill (avaliacao de comportamento, por leitura):
 - Perguntar pelo nome a ligacao com outra tela ou modulo somente quando houver efeito que o pedido nao autorizou (grupo F do banco). Detalhe tecnico indispensavel dentro do pedido nao pede nova autorizacao.
 - Separar evidencia de hipotese ao descrever a ligacao.
 - Toda ligacao aprovada aparece na coluna "Efeito em outro modulo" da tabela. O registro nos dois lados, com estados e rastro, e de `documentacao`.
-
-## Redacao completa dos trechos encurtados no SKILL.md
-
-Nao usar:
-
-- Campo, botao, coluna de lista, texto ou correcao em tela existente (mesmo criando permissao): direto por `medir-tela` e `construir`.
-- Decisao ja escrita no documento dono, na fila ou no catalogo: citar a fonte e construir.
-- Pedido de ideia, analise ou "como ficaria?": responder so com proposta, sem construir (detalhes, secao 1).
-
-4. **Escolha das 10.**
-   - Classe 1, entra sempre: tabela ou coluna de banco, dinheiro, estoque, permissao, item de menu, efeito em outro modulo.
-   - Classe 2, se sobrar vaga: abas, colunas, filtros, botoes, tela x modal; juntar em um pacote por referencia.
-   - Classe 3, nunca: cor, tamanho, posicao, borda (vem do tema).
-   - Passou de 10: o resto segue a referencia e aparece no resumo em "Assumi igual a".
-
-Nao perguntar o que da para descobrir (arquivo, tabela, endpoint, tamanho). Decisao anterior achada: apresentar primeiro, com a fonte.
-
-Tipo sem referencia: dizer isso e nao marcar recomendado por referencia.
-
-: exportar, dashboard, indicadores, filtros, CRUD completo, configuracao ou atalho por costume.
-
-| Pergunta pendente | So no chat e na ficha do pedido (`fila-de-pedidos`); nenhum arquivo por tarefa |
-| Item "depois" | Ficha nova em `fila-de-pedidos` |
-| Feito ou nao feito | Ficha do pedido; nao repetir estado na especificacao |

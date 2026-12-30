@@ -157,6 +157,89 @@ print(sys.argv[1])
                        "from pathlib import Path; Path('rodou').touch()", ":::", outro, sys.executable, "-V")
             self.assertFalse((self.cwd / "rodou").exists())
 
+    def test_mapear_exemplo_acha_equivalencia_e_candidato_sem_prova(self):
+        resultado = self.cli(1, exemplo(2), "mapear")
+        self.assertEqual([c["alertas"] for c in resultado["controles"]],
+                         [["POSSIVEL_DUPLICATA"], ["POSSIVEL_DUPLICATA"], ["NAO_VERIFICADO"]])
+
+    def test_mapear_alvos_distintos_e_fechar_modal_local(self):
+        d = exemplo(2)
+        d["vinculos"]["confirmar"]["alvo"] = "B"
+        d["vinculos"]["@3"] = dict(tarefa="sair", funcao="fechar", destino="lista",
+                                    alvo="modal", efeito="fechar", prova="teste-3")
+        self.assertFalse(self.cli(0, d, "mapear")["revisar"])
+
+    def test_mapear_controles_sem_copiar_valores_ou_executar_codigo(self):
+        html = """<input type=hidden value=privado><button>privado</button>
+          <select></select><input type=submit><i onclick='privado()'></i>
+          <summary></summary><a href='/privado'>texto</a><div role=menuitem></div>
+          <span data-controle='acao'></span><div onkeydown='privado()'></div>
+          <script>privado('<button>')</script>"""
+        r = self.cli(1, {"html": html}, "mapear")
+        self.assertNotIn("privado", str(r))
+        self.assertEqual([c["tag"] for c in r["controles"]],
+                         ["button", "select", "input", "i", "summary", "a", "div", "span", "div"])
+
+    def test_mapear_nao_funde_ids_iguais_nem_ignora_vinculo_orfao(self):
+        d = exemplo(2)
+        d["html"] = "<button data-testid='salvar'></button>" * 2
+        r = self.cli(1, d, "mapear")
+        self.assertEqual(r["vinculos_sem_controle"], 1)
+        self.assertEqual(len(r["controles"]), 2)
+        self.assertTrue(all("IDENTIFICADOR_REPETIDO" in c["alertas"] for c in r["controles"]))
+
+    def test_mapear_separa_tarefa_efeito_vinculo_e_prova(self):
+        for campo, alerta in [("tarefa", "SEM_TAREFA_COMPROVADA"), ("funcao", "VINCULO_INCOMPLETO"),
+                              ("destino", "VINCULO_INCOMPLETO"), ("prova", "NAO_VERIFICADO"),
+                              ("sem_efeito", "SEM_EFEITO")]:
+            with self.subTest(campo=campo):
+                d = exemplo(2)
+                d["vinculos"]["salvar"][campo] = True if campo == "sem_efeito" else ""
+                self.assertIn(alerta, self.cli(1, d, "mapear")["controles"][0]["alertas"])
+
+    def test_mapear_rejeita_marcador_de_efeito_ambiguo(self):
+        for valor in ("true", 1, None):
+            d = exemplo(2)
+            d["vinculos"]["salvar"]["sem_efeito"] = valor
+            self.cli(2, d, "mapear")
+
+    def test_mapear_vazio_exige_revisao_e_entrada_invalida_falha(self):
+        self.assertTrue(self.cli(1, {"html": "<main></main>"}, "mapear")["revisar"])
+        for d in ({}, {"html": 42}, {"html": "<button>", "vinculos": []}):
+            self.cli(2, d, "mapear")
+
+    def test_entrevista_de_uma_a_cinco_contando_resumo(self):
+        d = exemplo(3)
+        decisao, resumo = d["perguntas"]
+        for n in range(1, 6):
+            d["perguntas"] = [decisao] * (n - 1) + [resumo]
+            self.assertEqual(self.cli(0, d, "entrevista", "--revisao", "r1"),
+                             {"total": n, "bloqueios": []})
+
+    def test_entrevista_nao_pula_confirmacao_e_nao_aceita_sexta(self):
+        d = exemplo(3)
+        decisao, resumo = d["perguntas"]
+        for perguntas in ([], [decisao], [decisao] * 5 + [resumo]):
+            d["perguntas"] = perguntas
+            self.assertTrue(self.cli(1, d, "entrevista", "--revisao", "r1")["bloqueios"])
+
+    def test_entrevista_sem_ok_ou_ajuste_na_quinta_nao_libera(self):
+        d = exemplo(3)
+        decisao, resumo = d["perguntas"]
+        for resposta in ("ajustar", "cancelar", "AUTO", "", None):
+            d["perguntas"] = [decisao] * 4 + [dict(resumo, resposta=resposta)]
+            self.assertIn("SEM_OK_VIGENTE", self.cli(1, d, "entrevista", "--revisao", "r1")["bloqueios"])
+
+    def test_entrevista_bloqueia_lacuna_revisao_errada_e_falta_de_prova(self):
+        d = exemplo(3)
+        decisao, resumo = d["perguntas"]
+        for campos in ({"finalidade": ""}, {"pendencias": ["estoque"]},
+                       {"perguntas": [dict(decisao, resposta=""), resumo]},
+                       {"perguntas": [dict(resumo, revisao="r0")]},
+                       {"perguntas": [dict(resumo, evidencia="")]}):
+            self.assertTrue(self.cli(1, {**d, **campos}, "entrevista", "--revisao", "r1")["bloqueios"])
+        self.cli(2, {"perguntas": [None], "pendencias": []}, "entrevista", "--revisao", "r1")
+
     def test_exemplo_botoes_mesmo_efeito_e_alvo(self):
         d = exemplo(1)
         r = self.cli(1, d, "acoes")
